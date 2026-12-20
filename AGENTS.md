@@ -6,12 +6,14 @@ This repository publishes WORD FLIP! (翻个词) as a self-contained GitHub Page
 
 Find the vocabulary in `const cards=`, painters in `const scenes=`, and exercises in `const lessonBank=`. Use `advanceDrill` to trace turn order and `createQuestStore` to trace saved progress.
 
+For PLAY, inspect `makeArcadeCore` and `arcadeCases`. Keep scores and resumable rounds separate from pack inventory, ownership, and review dates.
+
 ## Build, Test & Development Commands
 
 Run commands from the repository root. The checked-in page runs directly without a build or package installation.
 
 - `Start-Process .\index.html` opens the offline game in the default browser from PowerShell.
-- `node --test` checks the catalog, practice, review scheduling, and rewards using Node.js built-ins.
+- `node --test` checks the catalog, practice, arcade rounds, music, review scheduling, and rewards using Node.js built-ins.
 - `git diff --check` flags whitespace errors before staging.
 
 Maintainers with the separate production workspace can run `node random-build.cjs` in `../星夜词典·精绘卡牌/制作/`. Verify the generated `../翻个词.html` relative to the repository root before copying it to `index.html`.

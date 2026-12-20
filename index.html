@@ -1511,6 +1511,716 @@ body.still #tearGuide:before{animation:none;display:none}
  #study .studyHeading{font-size:15px}
  #study .studyHeading .sidekick{display:none}
 }
+/* 拆卡和游戏共用首页，沿用卡片库的按钮和实体投影。 */
+#homeLaunch,#homeLibrary{display:grid;grid-template-columns:1.83fr 1fr;gap:16px;align-items:stretch}
+#homeLaunch #startPack{width:100%}
+#playButton{font-size:26px;color:white;background:var(--purple);padding:8px 16px;gap:10px;border:3px solid var(--ink);box-shadow:5px 5px var(--ink);transition:transform .11s steps(2),box-shadow .11s steps(2)}
+#playButton b{font:17px var(--pixel)}
+#playButton svg{width:30px;height:25px;shape-rendering:crispEdges;color:var(--gold)}
+#playButton:hover{transform:translate(-2px,-3px);box-shadow:7px 8px var(--ink)}
+#playButton:hover svg{rotate:-9deg}
+#playButton:active{transform:translate(4px,4px);box-shadow:1px 1px var(--ink)}
+#homeLibrary :is(#browse,#homeStock){border-width:2px;box-shadow:4px 4px var(--ink)}
+#arcade,#arcGuide{--toneArc:var(--purple);padding:0;width:min(96vw,1000px);max-width:100vw;max-height:94dvh;overflow:hidden;border:3px solid var(--ink);font-family:var(--pixel);color:var(--ink);background:#fff;box-shadow:7px 7px var(--ink);isolation:isolate}
+#arcade[open]{display:flex;flex-direction:column}
+#arcade[data-kind=double]{width:min(94vw,790px)}
+#arcade::backdrop,#arcGuide::backdrop{background:#201b3d47}
+#arcade:not([open]),#arcGuide:not([open]){display:none}
+#arcade p,#arcGuide p{font:17px/1.55 var(--pixel);color:var(--ink);margin:0}
+#arcade b,#arcGuide b,#arcade strong{font-weight:400}
+#arcade .sr{pointer-events:none}
+#arcFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#arcade :is(button,input):focus-visible,#arcGuide button:focus-visible{outline:3px dashed var(--purple);outline-offset:3px}
+#arcade :is(button,input):disabled{cursor:default}
+.arcHead,.arcHead h2,.arcToggles,.arcActions,.arcHud,.arcCount,.arcStars,.cartGo,.arcTools,.arcEntryMode,.arcStep,.caseLead,.replyScore,.replyWord,.arcResult,.resultStats,.wonGroup,.arcScore{display:flex;align-items:center}
+.arcHead{border-bottom:2px solid var(--ink);position:relative;z-index:4;padding:16px 24px;gap:15px;background:white;flex:none}
+.arcHead h2{gap:12px;color:var(--ink);font-size:26px;line-height:1;letter-spacing:.015em;white-space:nowrap}
+#arcTitle{text-shadow:.6px 0 var(--ink)}
+#arcCN{font-size:17px;border-left:1px solid #adaaba;padding:2px 0 2px 12px}
+#arcLogo{color:var(--purple);width:36px;height:30px;shape-rendering:crispEdges}
+.arcToggles{gap:11px;margin-left:auto}
+#arcade .icon,#arcGuide .icon{width:37px;min-width:37px;height:37px;box-shadow:2px 2px var(--ink)}
+#arcHelp{font-size:22px}
+#arcScroll{overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin}
+#arena{padding:25px 29px 31px}
+#arcade[data-step=menu] #arena{padding:33px 33px 37px;background-size:30px 30px;background-image:linear-gradient(#f1f0f6 1px,transparent 1px),linear-gradient(90deg,#f1f0f6 1px,transparent 1px)}
+#cartList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.cart{--paperArc:#eee8ff;position:relative;display:flex;background:white;border:2px solid var(--ink);box-shadow:5px 5px var(--ink);transition:transform .16s steps(3),box-shadow .16s steps(3)}
+.cart-shift{--paperArc:#d3fcf2}
+.cart-double{--paperArc:#ffe1da}
+.pickGame{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:0;white-space:normal;text-align:left}
+.cartArt{position:relative;aspect-ratio:176 / 112;border-bottom:2px solid var(--ink);display:grid;overflow:hidden}
+.cartArt canvas{width:100%;height:100%;image-rendering:pixelated;position:absolute;inset:0}
+.cartId{position:absolute;top:0;left:0;color:white;letter-spacing:.08em;background:var(--ink);padding:3px 8px 5px;font:16px var(--pixel);clip-path:polygon(0 0,100% 0,100% 82%,88% 82%,88% 100%,0 100%)}
+.cartText{display:flex;flex-direction:column;align-items:stretch;padding:20px 18px 18px;flex:1}
+.cartText strong{font-size:clamp(20px,2.55vw,27px);text-shadow:.6px 0 var(--ink);line-height:1.15;letter-spacing:.01em}
+.cartText>b{font-size:17px;margin-top:5px;color:#514b61}
+.cartBest{margin:18px 0 14px;font-size:16px;display:flex;align-items:center;justify-content:space-between;color:#514b61;gap:5px}
+.arcStars{gap:3px}
+#arcade .arcStars svg{width:18px;height:18px;fill:currentColor;color:#e4e1ec;stroke:none}
+#arcade .arcStars .lit{color:#ffbf0a;filter:drop-shadow(1px 1px 0 var(--ink))}
+.cartGo{justify-content:center;gap:9px;font-size:20px;margin-top:auto;min-height:44px;background:var(--paperArc);border:2px solid var(--ink)}
+.cartGo b{font-size:16px}
+#arcade .cartGo svg{width:18px;height:18px}
+.cart:has(.cartReset) .cartGo{margin-right:51px}
+.cartReset{position:absolute;bottom:18px;right:18px;width:43px;height:44px;border:2px solid var(--ink);background:white}
+@media(hover:hover){
+ .cart:has(.pickGame:hover){transform:translate(-2px,-5px);box-shadow:7px 10px var(--ink)}
+ .pickGame:hover .cartGo,.cartReset:hover{background:var(--gold)}
+}
+.pickGame:active .cartGo{background:var(--gold);transform:translateY(2px)}
+.arcHud{gap:15px;padding:0 0 17px}
+.arcCount{color:#514966;white-space:nowrap;font-size:17px}
+.arcMeter{flex:1;display:flex;gap:4px;align-items:center;height:14px}
+.arcMeter i{height:8px;flex:1;background:#eae8f2}
+.arcMeter .gold{background:#ffc421;box-shadow:inset 0 -2px #ea8917}
+.arcMeter .silver{background:#a2a3bb;box-shadow:inset 0 -2px #696b8e}
+.arcScore{min-width:90px;justify-content:center;gap:6px;border:2px solid var(--ink);padding:3px 8px;background:#fff6d5;line-height:1.1;font-size:18px}
+#arcade .arcScore svg{height:18px;width:18px;color:#ffba04;filter:drop-shadow(1px 1px 0 #73370a)}
+.arcCombo{background:var(--gold);font-size:19px;line-height:1;padding:5px 8px}
+.playSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,38px);align-items:center}
+.gridMat{position:relative;display:grid;justify-items:center;overflow:hidden;align-items:center;border:2px solid var(--ink);padding:20px 16px 23px;background:linear-gradient(45deg,#e7e2ff 25%,transparent 25% 75%,#e7e2ff 75%) 0 0/36px 36px,linear-gradient(45deg,#e7e2ff 25%,#f4f1ff 25% 75%,#e7e2ff 75%) 18px 18px/36px 36px}
+#playBoard{width:min(100%,clamp(202px,calc((94dvh - 210px) * .725),366px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate}
+#playBoard.shortRow{margin-block:clamp(25px,6svh,86px)}
+.flipSlot{width:100%;aspect-ratio:5/7;position:relative;display:grid;place-items:center;transition:transform .12s steps(2);isolation:isolate}
+.slotBack,.slotFace{position:absolute;inset:4.5% 6%;display:grid;place-items:center}
+.slotBack{background:white;box-shadow:3px 3px var(--ink);border:2px solid var(--ink);overflow:hidden}
+.slotBack:before,.slotBack:after{content:"";position:absolute}
+.slotBack:before{inset:5% 6%;border:1px solid var(--ink);clip-path:polygon(0 0,40% 0,40% 4%,60% 4%,60% 0,100% 0,100% 100%,0 100%)}
+.slotBack:after{width:14%;aspect-ratio:1;top:12%;right:14%;background:#704cff;clip-path:polygon(36% 0,64% 0,64% 35%,100% 35%,100% 65%,64% 65%,64% 100%,36% 100%,36% 65%,0 65%,0 35%,36% 35%)}
+.slotBack b{width:70%;height:39%;background:var(--ink);color:white;display:grid;place-items:center;font-size:clamp(19px,4.5svh,39px);line-height:1;padding-bottom:7%;transform:rotate(-9deg);clip-path:polygon(0 20%,9% 20%,9% 9%,20% 9%,20% 0,80% 0,80% 9%,91% 9%,91% 20%,100% 20%,100% 61%,91% 61%,91% 72%,81% 72%,81% 81%,45% 81%,27% 100%,27% 81%,18% 81%,18% 72%,9% 72%,9% 61%,0 61%)}
+.posNum{position:absolute;font:15px/1 var(--pixel);bottom:13%;left:19%;color:#555069}
+.cooling .slotBack{background:#cfccdd;box-shadow:2px 2px #46435a}
+.cooling .slotBack b{color:#ffe9ee;background:#6d6582}
+.flipSlot.isTurn:not(.cleared) .slotBack{background:var(--gold);transform:translate(-1px,-3px);box-shadow:4px 6px var(--ink)}
+.flipSlot:enabled:hover .slotBack,.flipSlot:focus-visible .slotBack{background:#fff0b2}
+.flipSlot:enabled:active{transform:translate(2px,3px)}
+.slotFace>canvas,[data-photo] canvas{width:100%;height:auto;display:block;filter:drop-shadow(2px 3px 0 #130e2752)}
+.medal,.wonFlag{position:absolute;top:1%;right:1.4%;background:var(--ink);display:grid;place-items:center;padding:3px;z-index:2;box-shadow:1px 1px white}
+.m2{color:#ffd337}.m1{color:#bfc8ec}
+#arcade :is(.medal,.wonFlag) svg{width:17px;height:17px}
+.winLines{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
+.winLines line{stroke:#ffce14;stroke-width:.063;stroke-linecap:round}
+.linked .slotFace{outline:3px solid #ffbc05;outline-offset:1px}
+.lineIntro{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px}
+.lineEmblem{display:grid;width:120px;grid-template-columns:repeat(3,1fr);gap:5px;transform:rotate(-7deg);margin-bottom:14px}
+.lineEmblem i{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:2px 2px var(--ink);background:#ece7ff}
+.lineEmblem i:has(svg){background:var(--gold)}
+#arcade .lineEmblem svg{width:23px;height:23px}
+.lineIntro strong{font-size:clamp(23px,3vw,33px);letter-spacing:.015em;color:var(--purple)}
+.lineIntro .arcAlt{margin-top:9px}
+.arcActions{gap:12px;margin-top:19px;justify-content:space-between}
+.arcActions .arcGo{flex:1}
+.arcGo,.arcAlt,.arcUndo,.arcKey,.swapTile{border:2px solid var(--ink);box-shadow:3px 3px var(--ink);min-height:44px;font-size:19px;background:white;color:var(--ink);padding:6px 12px;gap:8px}
+.arcGo{background:var(--gold);font-size:21px;min-height:50px}
+.arcGo b{font-size:16px}.arcGo:disabled{box-shadow:2px 2px #838298;color:#777487;background:#ebeaf2;border-color:#8b899e}
+.arcAlt{min-height:49px}.arcText,.arcLight{font-size:16px;color:#514d66;text-decoration:underline;text-underline-offset:4px;min-height:38px;padding-inline:5px}
+.arcLight{color:var(--purple);gap:4px;text-decoration:none}
+#arcade .arcLight svg{width:17px;height:17px}
+.arcGo:enabled:hover,.arcAlt:hover,.cartReset:hover,.arcUndo:hover,.arcKey:enabled:hover{color:white;background:var(--purple)}
+.arcGo:enabled:active,.arcAlt:active,.arcKey:enabled:active,.swapTile:active,.arcUndo:active{box-shadow:none;transform:translate(3px,3px)}
+.playSide,.routeSide,.editSide,.arcExplain,.caseDesk,.soloPanel{min-width:0}
+.arcStep{font-size:18px;gap:6px;line-height:1.45;color:#4732bf}
+.arcStep svg,.linkOK svg{width:20px;height:20px}
+.arcExample{font:clamp(23px,2.1vw,29px)/1.25 var(--pixel);margin:13px 0 9px;overflow-wrap:anywhere;text-wrap:pretty}
+.arcGap{white-space:nowrap;color:#5332f0;letter-spacing:-1px}
+.arcTrans{color:#57536c;font:17px/1.42 var(--pixel);display:block}
+.arcTools{margin-top:16px;gap:8px;justify-content:space-between}
+.arcEntryMode{border:2px solid var(--ink)}
+.arcEntryMode button{min-height:32px;font-size:15px;padding:4px 11px}
+.arcEntryMode button[aria-pressed=true]{background:var(--ink);color:white}
+.arcEntryMode button[aria-pressed=false]:hover{background:#ede8ff}
+#arcEntry{display:flex;gap:8px;align-items:stretch;margin:10px 0 0}
+#arcAnswer{min-width:0;flex:1;appearance:none;background:#fff;border:2px solid var(--ink);border-radius:0;color:var(--ink);font:26px/1 var(--pixel);padding:9px 13px;height:53px;caret-color:var(--purple)}
+#arcAnswer:focus{border-color:var(--purple);outline:2px solid #dcd5ff;outline-offset:1px}
+#arcAnswer[readonly]{background:#f6f5fc}
+#arcAnswer::placeholder{color:#808090;font-size:17px}
+.arcUndo{font:20px var(--sans);box-shadow:none;padding:2px 10px}
+#arcKeys,#swapChoices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#arcKeys{margin-top:13px}
+.arcKey{padding:2px 5px;min-width:39px;min-height:39px;font-size:20px;line-height:1}
+.arcKey:disabled{color:#a4a0b6;background:#efecf2;box-shadow:none;border-color:#d5d2e0}
+#arcNote{margin-top:11px;color:#5f5782;line-height:1.25;font-size:16px;min-height:1.2em}
+.playSide #arcNote:empty,.caseDesk #arcNote:empty,.soloPanel #arcNote:empty{display:none}
+.soloPanel,.caseDesk{width:min(100%,625px);margin:auto}
+.soloPanel{padding:16px 4px 12px}
+.replyScore{gap:14px;color:var(--purple);font-size:20px;flex-wrap:wrap}
+.replyScore strong{font-size:30px;line-height:1}
+.replyScore span{background:var(--gold);color:var(--ink);padding:2px 7px;font-size:18px}
+.arcMiss{color:#bd243e}
+.replyWord{margin-top:14px;gap:5px 12px;align-items:baseline;flex-wrap:wrap}
+.replyWord b{font-size:29px;line-height:1.13;overflow-wrap:anywhere}
+.replyWord span{font-size:16px;color:#4a4662}
+#arcade mark{background:linear-gradient(transparent 62%,var(--gold) 62%);color:var(--ink)}
+.arcFeedback.withArt{display:grid;grid-template-columns:minmax(105px,32%) minmax(0,1fr);gap:28px;align-items:center}
+#arcReveal{isolation:isolate;position:relative;min-width:0;width:min(100%,34svh,227px);margin:auto}
+#arcReveal:before{content:'';inset:-23%;position:absolute;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 8deg,var(--toneArc) 0 6deg,transparent 6deg 14deg);opacity:.25;mask-image:radial-gradient(ellipse,black 22%,transparent 71%)}
+#arcReveal .front,#arcReveal .back{filter:drop-shadow(3px 4px 2px #21174740)}
+.lineLayout .arcFeedback.withArt{display:flex;flex-direction:column;gap:13px}
+.lineLayout .arcFeedback.withArt .arcExplain{width:100%}
+.lineLayout #arcReveal{width:min(18svh,135px)}
+.lineLayout .withArt .arcExample{font-size:23px}
+.arcTrack{max-width:684px;margin:2px auto 23px;display:flex;justify-content:space-between;gap:8px;position:relative;align-items:center}
+.arcTrack:before{content:'';height:6px;position:absolute;top:calc(50% - 3px);left:10%;right:10%;background:repeating-linear-gradient(90deg,#322b49 0 7px,transparent 7px 12px)}
+.waypoint{position:relative;display:grid;place-items:center;width:min(13%,10svh,84px);aspect-ratio:5/7;flex:none;border:2px dashed #aba9ba;background:#f5f5fa;color:#8e899e;font-size:24px}
+.waypoint>span{position:absolute;inset:0}
+.waypoint>svg{width:50%;max-width:26px;height:auto;color:var(--ink)}
+.waypoint.reached{border:none;box-shadow:none}
+.currentPoint{transform:rotate(4deg);outline:3px solid #15caa9;outline-offset:3px}
+.shiftLayout{padding:20px 0 0;border-top:1px solid var(--rule,#dedce9);gap:24px}
+.shiftLayout .arcStep{color:#006955}
+.forkList{display:grid;gap:10px;margin-top:11px}
+.arcFork,.caseNote{position:relative;display:flex;justify-content:flex-start;text-align:left;white-space:normal;align-items:center;border:2px solid var(--ink);padding:12px;gap:11px;width:100%;min-width:0;background:white;font-size:20px;line-height:1.25}
+.arcFork>i,.caseNote>i{display:grid;place-items:center;flex:none;background:var(--ink);color:white;width:27px;height:27px;font:17px var(--pixel)}
+.arcFork b,.caseNote b{font-size:15px;margin-top:5px;color:#535064;display:block}
+.arcFork[aria-pressed=true]{background:#d6fff4;box-shadow:3px 3px var(--ink)}
+.arcFork[aria-pressed=true] i{background:#057961}
+.arcFork:enabled:hover{border-color:#007b69}
+.arcFork>span,.caseNote>span{min-width:0;overflow-wrap:anywhere}
+.editSide{padding:20px 19px;border:2px solid var(--ink);background:#effff9}
+#swapWord{display:flex;gap:9px;align-items:center;justify-content:center;margin:0 auto 18px}
+.swapTile{text-transform:uppercase;font-size:clamp(24px,3vw,39px);line-height:1;min-width:0;width:60px;height:65px;padding:4px 0;flex-shrink:1;box-shadow:0 5px var(--ink);position:relative}
+.swapTile[aria-pressed=true]{transform:translateY(-5px);background:var(--gold);box-shadow:0 9px var(--ink)}
+.swapTile.hintKey:before{content:'';position:absolute;top:-11px;border-top:7px solid var(--ink);border-left:6px solid transparent;border-right:6px solid transparent}
+#swapWord .replaced{background:#41e9c6}
+#swapChoices .arcKey{min-width:0;flex:1;font-size:22px;text-transform:uppercase}
+#swapChoices .arcKey[aria-pressed=true]{background:var(--purple);color:white}
+#arcade[data-kind=shift] .arcGo{background:#4ae6bf}
+#arcade[data-kind=shift] .arcGo:hover{background:var(--ink)}
+#arcade[data-kind=shift] .arcGo:disabled{background:#dbe7e6}
+.shiftPrize,.casePrize{max-width:695px;margin:0 auto;padding:17px 0 9px}
+.solvedShift{font-size:24px;margin:7px 0 0;color:#006955}
+.solvedShift mark{color:var(--ink)}
+.caseDesk,.casePrize{padding:0 4px 4px}
+.caseLead{justify-content:space-between;gap:10px}
+.caseLead .arcStep{color:var(--ink)}
+#pairCount,.linkOK{font:18px var(--pixel);background:#ffe2df;color:#9f1831;padding:4px 8px;flex:none}
+.linkOK{display:inline-flex;align-items:center;gap:6px;color:#006254;background:#cefff2}
+#arcNotes,.caseAnswer{display:grid;gap:13px;margin:14px 0}
+.caseNote{box-shadow:3px 3px var(--ink);padding:14px 16px 14px 13px;min-height:72px;font-size:clamp(20px,2.3vw,24px);gap:14px}
+.caseNote i{font-size:18px}
+.caseNote[aria-pressed=true]{background:#fff1e8;box-shadow:3px 3px #ff736d}
+.caseNote:enabled:hover{transform:translateY(-1px);border-color:#d24a49}
+.caseNote[aria-pressed=true] i{background:#b5303b}
+.ticketMark{display:grid;place-items:center;margin-left:auto;width:25px;height:25px;flex:none;border:2px solid var(--ink);background:white}
+#arcade .ticketMark svg{visibility:hidden;width:18px;height:18px}
+#arcade .caseNote[aria-pressed=true] .ticketMark{background:var(--coral)}
+#arcade .caseNote[aria-pressed=true] .ticketMark svg{visibility:visible}
+#arcade[data-kind=double] .arcGo:enabled{background:#ff8279}
+#arcade[data-kind=double] .arcGo:enabled:hover{background:var(--ink)}
+.caseNote:disabled{opacity:1;color:var(--ink)}
+.caseAnswer{gap:9px}
+.caseAnswer>div{background:#fff0e6;border-left:4px solid var(--coral);padding:9px 12px;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.caseAnswer>div.decoy{background:#efeff5;border-color:#948eaa}
+#arcade .caseAnswer b{display:block;color:#97263c;font-size:17px;margin:0 0 4px}
+#arcade .decoy b{color:#575069}
+.caseAnswer span{display:block;font-size:14px;color:#535067;margin-top:3px}
+.arcResult{flex-direction:column;gap:14px;text-align:center;padding:4px 0}
+.resultTag{background:var(--toneArc);padding:3px 12px;font-size:17px;box-shadow:3px 3px var(--ink);color:var(--ink);border:2px solid var(--ink);transform:rotate(-3deg)}
+#arcade[data-kind=line] .resultTag{color:white;background:#5332f0}
+.arcResult h3{font:clamp(34px,4.6vw,56px)/1.12 var(--pixel);margin:2px 0 0;text-shadow:3px 3px var(--gold)}
+#arcade .arcResult .arcStars svg{width:35px;height:35px;margin:0 4px}
+#arcade .arcResult .arcStars svg:nth-child(2){transform:translateY(-6px)}
+.resultStats{background:#f2f1f9;padding:9px 0;justify-content:space-evenly;width:min(100%,504px);font-size:15px}
+.resultStats>span{flex:1}
+.resultStats b{display:block;font-size:21px;color:var(--purple)}
+.wonGroup{gap:11px;justify-content:center;max-width:100%;width:100%;margin:6px 0;flex-wrap:wrap}
+.arcWon{position:relative;flex:none;width:min(21vw,13svh,calc(100% / var(--n) - 11px),115px);align-self:flex-start}
+.arcWon>span:first-child{display:block;aspect-ratio:5/7}
+#arcade .arcWon>b{font-size:15px;overflow-wrap:anywhere}
+.arcResult .arcActions{width:min(100%,436px);margin-top:2px}
+#arcGuide{padding:21px 24px;width:min(93vw,475px);overflow:auto}
+#guideTitle{font-size:23px}
+#guideText ol{padding-left:24px;line-height:1.6;margin:16px 0}
+#guideText li+li{margin-top:7px}
+#arcGuide #guideText p{font-size:15px;border-top:1px solid #e3e1ec;margin:12px 0;padding-top:11px;color:#565069}
+#guideKeep:only-child,#guideKeep:has(+[hidden]){flex:1}
+@keyframes cartDrop{0%{opacity:0;translate:0 18px;rotate:-2deg}80%{translate:0 -3px}100%{translate:0}}
+@keyframes arcTurn{0%{transform:perspective(580px) rotateY(-105deg) scale(.87)}72%{transform:perspective(580px) rotateY(12deg) scale(1.045)}100%{transform:perspective(580px) rotateY(0deg)}}
+@keyframes arcHop{0%,65%,100%{translate:0}78%{translate:0 -6px}90%{translate:0 2px}}
+@keyframes arcLit{0%,100%{background:#ece7ff}24%,70%{background:#ffda53;translate:0 -2px}}
+@keyframes arcFlash{0%{opacity:.18;scale:.3}63%{opacity:1;scale:1.15;rotate:-4deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes arcConnect{from{stroke-dashoffset:8}to{stroke-dashoffset:0}}
+@keyframes arcGleam{0%,100%{opacity:.5}35%,65%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) #playButton svg{animation:arcHop 2.8s steps(5) infinite}
+ body:not(.still) #cartList .cart,body:not(.still) .caseDesk.picking .caseNote,body:not(.still) .arcWon{animation:cartDrop .25s steps(7) backwards;animation-delay:calc(var(--i,0)*36ms)}
+ body:not(.still) #cartList .cart:nth-child(2){--i:2}body:not(.still) #cartList .cart:nth-child(3){--i:4}
+ body:not(.still) .lineEmblem i:has(svg){animation:arcLit 2.3s steps(4) infinite}
+ body:not(.still) .lineEmblem i:nth-child(5){animation-delay:.22s}
+ body:not(.still) .lineEmblem i:last-child{animation-delay:.44s}
+ body:not(.still) .isTurn .slotFace,body:not(.still) #arcReveal,body:not(.still) .currentPoint{animation:arcTurn .38s cubic-bezier(.25,.8,.35,1) both}
+ body:not(.still) .arcCombo,body:not(.still) .replyScore,body:not(.still) .arcResult h3,body:not(.still) .arcResult .arcStars svg{animation:arcFlash .34s steps(9) backwards}
+ body:not(.still) #arcade[data-step=line] .winLines line{stroke-dasharray:8;animation:arcConnect .55s ease-out both,arcGleam 1.2s steps(7) infinite}
+ body:not(.still) #arcade[data-step=line] .linked .medal{animation:arcFlash .44s steps(7) backwards;animation-delay:calc(var(--i)*49ms)}
+ body:not(.still) .caseDesk.writing .caseNote{animation:cartDrop .23s steps(6)}
+}
+body.still :is(.cart,#playButton,.flipSlot){transition:none}
+
+#arcade #arcAnswer:focus-visible{outline:2px solid #d3c9ff;outline-offset:1px}
+@media(max-width:1000px){
+ #arena{padding:19px 22px 25px}
+ #arcade[data-step=menu] #arena{padding:25px 22px 28px}
+ #cartList{gap:17px}
+ .cartText{padding:16px 12px}
+ .cartReset{right:12px;bottom:16px}
+ .cartText strong{font-size:23px}
+ .playSplit{gap:22px}
+ .editSide{padding:17px 13px}
+ #swapChoices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+ #swapChoices .arcKey{min-height:35px}
+ .arcFork{padding:9px 8px;gap:8px}
+ .arcFork>span{font-size:18px}
+ .swapTile{font-size:28px;height:52px}
+ .caseNote{padding:12px}
+}
+@media(max-width:800px){
+ .startActions{width:min(94vw,472px)}
+ #homeLaunch,#homeLibrary{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:13px}
+ #homeLaunch #startPack{min-height:54px;gap:8px;padding-inline:6px;font-size:22px}
+ #playButton{font-size:22px;gap:7px;padding-inline:4px}
+ #playButton b{font-size:16px}
+ #playButton svg{width:26px}
+ .arcHead{padding:13px 16px;gap:10px}
+ .arcHead h2{font-size:22px;gap:9px}
+ .arcToggles{gap:8px}
+ #arcade .icon{width:34px;min-width:34px;height:35px}
+ .cartText strong{font-size:19px}
+ .cartText>b,.cartGo b{font-size:15px}
+ .cartBest{font-size:14px}
+ .cartText{padding:12px 10px}
+ .cartReset{right:10px;bottom:12px}
+ .cartGo{font-size:18px;gap:5px}
+ #arcade .cartBest svg{width:14px;height:14px}
+ .arcActions{gap:10px;margin-top:14px}
+ .arcGo,.arcAlt{min-height:43px;gap:5px;font-size:17px;padding:6px 10px}
+ .arcGo b{font-size:15px}
+ .arcExample{font-size:22px}
+ .arcTrans{font-size:16px}
+ .arcKey{min-height:37px;min-width:35px}
+ .gridMat{padding:15px 12px 18px}
+ .arcMeter{gap:3px}
+ .arcHud{gap:11px}
+ .arcFeedback.withArt{gap:18px}
+ #arcade #arcNote{font-size:15px}
+ .wonGroup{gap:9px}
+}
+@media(max-width:700px){
+ #arcade,#arcade[data-kind=double]{width:calc(100% - 24px);max-height:calc(100dvh - 28px);border-width:2px;box-shadow:4px 4px var(--ink)}
+ #arcade[data-step=menu] #arena{padding:20px 17px 22px}
+ #cartList{grid-template-columns:1fr;gap:16px}
+ .cart{box-shadow:3px 3px var(--ink)}
+ .pickGame{flex-direction:row}
+ .cartArt{width:46%;aspect-ratio:auto;min-height:124px;border-bottom:0;border-right:2px solid var(--ink);flex:none;align-items:center;background:#7045ef}
+ .cart-shift .cartArt{background:#6de6cc}
+ .cart-double .cartArt{background:#ff8863}
+ .cartText strong{font-size:clamp(17px,4.9vw,24px)}
+ .cartGo{min-height:35px}
+ .cartBest{margin:10px 0;gap:2px}
+ .cartReset{width:31px;height:35px}
+ .cart:has(.cartReset) .cartGo{margin-right:37px}
+ .cartId{font-size:13px}
+ .arcToggles{gap:7px}
+ #arcLogo{width:28px}
+ .arcHead{gap:9px;padding:11px 13px}
+ .arcHead h2{font-size:20px;gap:7px}
+ #arcCN{font-size:15px;padding-left:8px}
+ #arena{padding:16px 15px 20px}
+ .arcCount,.arcScore{font-size:15px}
+ .arcScore{min-width:70px}
+ .arcCombo{font-size:16px;padding:4px}
+ .arcMeter i{height:6px}
+ .arcHud{gap:8px;padding-bottom:13px}
+ .arcStep{font-size:16px}
+ .lineIntro strong{font-size:21px}
+ .arcFork>span{font-size:17px}
+ .caseNote{font-size:19px;min-height:58px;gap:9px}
+ #arcade .caseNote i{width:23px;height:23px;font-size:16px}
+ .ticketMark{width:22px;height:22px}
+ .caseDesk{padding:0 2px}
+ .arcResult{gap:11px}
+ .resultStats b{font-size:18px}
+ #arcade .arcWon>b{font-size:14px}
+ .wonGroup{max-width:445px;gap:7px}
+ .arcWon{width:min(18vw,13svh,80px)}
+ .replyScore strong{font-size:25px}
+ .replyWord b{font-size:24px}
+}
+@media(max-width:700px) and (min-height:521px),(max-width:539px){
+ .playSplit{grid-template-columns:100%;gap:14px}
+ #playBoard{width:min(100%,clamp(180px,calc((100dvh - 395px)*.67),267px))}
+ #arcade[data-step=pick] #playBoard{width:min(100%,clamp(188px,calc((100dvh - 250px)*.7),300px))}
+ #playBoard.shortRow{margin-block:2px}
+ .gridMat{padding:8px 0 11px}
+ .lineIntro{gap:6px}
+ .lineIntro .lineEmblem{display:none}
+ .lineIntro>strong{font-size:22px}
+ .lineIntro .arcAlt{margin-top:3px}
+ #arcade p{font-size:16px}
+ .slotBack{box-shadow:2px 2px var(--ink)}
+ .slotBack b{font-size:clamp(19px,3.2svh,28px)}
+ .posNum{font-size:13px}
+ .medal{padding:2px}
+ #arcade :is(.medal,.wonFlag) svg{width:13px;height:13px}
+ #arcade .lineLayout .arcFeedback.withArt{display:grid;grid-template-columns:minmax(65px,26%) minmax(0,1fr);gap:17px}
+ .lineLayout #arcReveal{width:100%}
+ .replyScore{gap:9px}
+ .replyScore strong{font-size:23px}
+ .replyScore span{font-size:16px}
+ .arcExample,.lineLayout .withArt .arcExample{font-size:21px;line-height:1.21;margin:8px 0 5px}
+ .arcTrans,.replyWord span{font-size:15px}
+ .replyWord{margin-top:6px}
+ .arcTools{margin-top:8px}
+ #arcEntry{margin-top:6px}
+ #arcAnswer{height:44px;font-size:23px;padding:6px 10px}
+ .arcEntryMode button{min-height:29px}
+ .arcTrack{margin:4px auto 15px}
+ .shiftLayout{padding-top:10px;gap:15px}
+ .arcFork{min-height:51px;padding:7px 9px}
+ .arcFork>span{font-size:18px}
+ .arcFork b,.caseNote b{margin-top:2px;font-size:14px}
+ .forkList{gap:8px;margin-top:6px}
+ .editSide{padding:14px 12px 12px}
+ #swapWord{gap:8px;margin-bottom:16px}
+ #swapChoices{display:flex;gap:7px}
+ #swapChoices .arcKey{padding:0 3px;min-height:35px;font-size:18px}
+ .caseNote{padding:11px 9px;line-height:1.2}
+ .casePrize .withArt,.shiftPrize .withArt{display:flex;flex-direction:column;gap:12px}
+ .casePrize .arcExplain,.shiftPrize .arcExplain{width:100%}
+ .casePrize #arcReveal,.shiftPrize #arcReveal{width:min(31vw,17svh,145px)}
+ .caseAnswer{gap:7px;margin-top:10px}
+ .caseAnswer>div{padding:6px 9px;font-size:17px}
+ #arcade .caseAnswer b{font-size:15px;margin-bottom:2px}
+ .arcActions{margin-top:12px}
+ .casePrize,.shiftPrize{padding:4px 0}
+ .arcResult .arcActions{flex-wrap:wrap}
+ .arcResult .arcGo{font-size:17px}
+ .arcResult .arcAlt{font-size:16px}
+}
+@media(max-width:510px){
+ .startActions{width:calc(100% - 40px);max-width:410px;gap:12px}
+ #homeLaunch,#homeLibrary{gap:10px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+ #homeLaunch #startPack{font-size:clamp(17px,4.8vw,22px);gap:6px;min-height:49px;box-shadow:3px 4px var(--ink);border-width:2px}
+ #homeLaunch #startPack svg{width:13px}
+ #startPack b,#playButton b{font-size:14px}
+ #playButton{font-size:19px;gap:5px;box-shadow:3px 4px var(--ink);border-width:2px}
+ #playButton svg{width:22px}
+ #homeLibrary :is(#browse,#homeStock){padding-inline:5px;box-shadow:3px 3px var(--ink)}
+ #arcade:not([data-step=menu]) #arcCN{display:none}
+ .cartText{padding:11px}
+ .cartReset{right:11px;bottom:11px}
+ .cartArt{width:43%}
+ #arcade .icon{width:31px;min-width:31px;height:32px}
+ #arcade .icon svg{width:19px;height:19px}
+ #arcHelp{font-size:19px}
+ #arcade .arcHead{padding:11px 10px;gap:8px}
+ .arcToggles{gap:6px}
+ .arcHead h2{font-size:clamp(15px,4.35vw,20px)}
+ .arcHead #arcLogo{width:23px}
+ #arcade .arcScore{padding-inline:5px}
+ #pairCount,.linkOK{font-size:15px}
+ #arcGuide{padding:15px}
+ #arcade .musicLevel{right:-39px}
+ .arcResult h3{font-size:32px}
+ .arcWon{width:min(26vw,10.6svh,87px)}
+}
+@media(max-width:374px){
+ .startActions{width:calc(100% - 25px)}
+ #homeLaunch #startPack{font-size:16px;gap:5px}
+ #homeLaunch #startPack svg{width:11px}
+ #startPack b,#playButton b{font-size:13px}
+ #playButton{font-size:16px}
+ #playButton svg{width:18px}
+ #arcade,#arcade[data-kind=double]{width:calc(100% - 12px);max-height:calc(100dvh - 12px);box-shadow:2px 2px var(--ink)}
+ #arena,#arcade[data-step=menu] #arena{padding:13px 11px 16px}
+ #arcade .arcHead{gap:5px;padding-inline:7px}
+ .arcToggles{gap:5px}
+ #arcade .icon{width:28px;min-width:28px;height:30px}
+ .arcHead h2{font-size:14px}
+ #arcade[data-step=menu] #arcTitle{font-size:17px}
+ .cartBest{font-size:13px;margin:6px 0}
+ .cartText{padding:9px}
+ .cartReset{right:9px;bottom:9px}
+ .cart:has(.cartReset) .cartGo b{display:none}
+ .arcMeter{gap:2px}
+ .arcActions{gap:7px}
+ .arcScore{min-width:62px}
+ .arcActions :is(.arcAlt,.arcGo){font-size:16px;padding-inline:7px}
+ .arcFork>span{font-size:16px}
+ #swapChoices{gap:5px}
+ .caseNote{font-size:17px;gap:7px}
+ .caseLead .arcStep{font-size:15px}
+ #arcGuide #guideText p{font-size:14px}
+}
+@media(max-height:680px) and (min-width:701px),(max-height:520px){
+ .arcHead{padding-block:9px}
+ #arena,#arcade[data-step=menu] #arena{padding:14px 16px 17px}
+ .arcHud{padding-bottom:9px}
+ .cartText{padding:10px}
+ .cartReset{bottom:10px;right:10px}
+ .cartBest{margin:6px 0}
+ .cartGo{min-height:36px}
+ .arcTrack{margin:1px auto 15px}
+ .lineLayout #arcReveal{width:min(14svh,105px)}
+ .gridMat{padding:9px}
+ .shiftPrize,.casePrize{padding:0}
+ .arcActions{margin-top:11px}
+ .arcExample{font-size:21px;margin:8px 0}
+ .arcTools{margin-top:6px}
+ .arcResult{gap:10px}
+ .caseNote{min-height:48px;font-size:18px;padding:8px 11px}
+ .caseAnswer{gap:6px;margin:7px 0}
+ .caseAnswer>div{font-size:17px;padding:6px 8px}
+ #arcade .caseAnswer b{font-size:15px}
+ #arcNotes{gap:9px;margin:9px 0}
+ .arcResult h3{font-size:33px}
+ #arcAnswer{height:44px}
+}
+@media(max-height:520px) and (min-width:540px){
+ #arcade,#arcade[data-kind=double]{max-height:100dvh;width:min(100%,1000px);border-width:2px;box-shadow:none}
+ #arcade .arcHead{padding:7px 13px}
+ #arcade .icon{width:30px;min-width:30px;height:30px}
+ #arcade .arcHead h2{font-size:19px}
+ #arena,#arcade[data-step=menu] #arena{padding:9px 15px 12px}
+ #cartList{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .pickGame{flex-direction:column}
+ .cartArt{width:100%;border-right:0;border-bottom:2px solid var(--ink)}
+ .cartArt{height:clamp(75px,calc(100dvh - 209px),28vh);min-height:0;aspect-ratio:auto}
+ .cartText{padding:8px 9px}
+ .cartText strong{font-size:18px}
+ .cartText>b{font-size:14px;margin:1px 0}
+ .cartReset{bottom:8px;right:9px;min-height:35px;height:35px;width:32px}
+ .cart:has(.cartReset) .cartGo{margin-right:40px}
+ .cartGo{font-size:16px;min-height:35px}
+ .cartBest{margin:4px 0;font-size:13px}
+ #arcade .cartBest svg{width:13px;height:13px}
+ .arcHud{padding:0 0 7px}
+ .arcCount{font-size:14px}
+ .arcScore{font-size:15px;min-width:68px;padding:1px 3px}
+ .lineLayout{grid-template-columns:minmax(158px,39%) minmax(0,1fr);gap:17px}
+ #playBoard{width:clamp(135px,calc((100dvh - 126px)*.735),239px)}
+ .gridMat{padding:6px}
+ #playBoard.shortRow{margin:3px 0}
+ .slotBack{border-width:1px;box-shadow:1px 2px var(--ink)}
+ .posNum{font-size:11px}
+ .arcStep,.arcTrans,#arcade .replyWord span{font-size:14px}
+ .lineEmblem{width:76px}
+ .arcEntryMode button,.arcText,.arcLight{font-size:14px;min-height:26px;padding:3px 7px}
+ .arcActions{margin-top:8px}
+ .arcActions .arcAlt,.arcActions .arcGo{font-size:16px;min-height:35px;padding:4px 8px}
+ .arcExample,.lineLayout .withArt .arcExample{font-size:19px;line-height:1.15;margin:6px 0 3px}
+ #arcEntry{margin:6px 0 0}
+ #arcAnswer{height:36px;font-size:20px}
+ #arcKeys{gap:6px;margin-top:6px}
+ .arcKey{min-height:30px;min-width:30px;font-size:17px}
+ .arcTrack{max-width:380px;margin:0 auto 8px}
+ .waypoint{width:7.4svh;font-size:13px}
+ .waypoint>svg{width:14px}
+ .shiftLayout{padding-top:6px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:13px}
+ .arcFork{gap:6px;padding:4px 6px}
+ .arcFork>span{font-size:16px;line-height:1.1}
+ .arcFork i{font-size:14px;width:20px;height:20px}
+ .arcFork b,.caseNote b{font-size:13px;margin-top:1px}
+ .forkList{gap:6px;margin-top:5px}
+ .editSide{padding:9px}
+ #swapWord{margin-bottom:10px;gap:6px}
+ .swapTile{font-size:20px;height:36px;min-height:36px}
+ #swapChoices{display:flex;gap:5px}
+ #swapChoices .arcKey{font-size:16px;min-height:28px;padding:0}
+ #arcade #arcNote{font-size:14px;margin-top:6px}
+ .shiftPrize,.casePrize,.caseDesk,.soloPanel{margin:auto;padding:0}
+ .shiftPrize #arcReveal{width:27svh}
+ .casePrize #arcReveal{width:32svh}
+ .lineLayout .arcFeedback.withArt{display:grid;grid-template-columns:25% 1fr;gap:12px}
+ .lineLayout #arcReveal{width:100%}
+ .arcFeedback.withArt{grid-template-columns:25% 1fr;gap:16px}
+ .caseNote{min-height:35px;padding:6px 9px;font-size:16px}
+ .caseNote>i,.caseNote .ticketMark{width:18px;height:18px;font-size:14px}
+ .caseLead .arcStep,#pairCount,.linkOK{font-size:15px}
+ .caseAnswer>div{font-size:15px;padding:4px 7px}
+ .caseAnswer span{font-size:13px;margin-top:1px}
+ #arcade .caseAnswer b{font-size:14px;display:inline;margin-right:6px}
+ .caseAnswer>div>div{display:inline}
+ .replyScore strong{font-size:19px}
+ .replyScore span{font-size:14px}
+ .replyWord{margin-top:6px}
+ .replyWord b,.solvedShift{font-size:19px}
+ .arcResult{gap:5px}
+ .arcResult h3{font-size:24px}
+ .resultStats{padding:4px 0}
+ .resultStats b{font-size:16px}
+ .resultTag{font-size:14px;padding:2px 5px}
+ #arcade .arcResult .arcStars svg{height:20px;width:20px}
+ .arcWon{width:min(10svh,8vw)}
+ .arcWon b{display:none}
+ .wonGroup{margin:3px 0}
+}
+@media(max-height:680px) and (max-width:539px){
+ #arcade .arcHead{padding-block:8px}
+ #arena,#arcade[data-step=menu] #arena{padding:11px 11px 14px}
+ .arcHud{padding-bottom:8px}
+ .playSplit{gap:9px}
+ #playBoard{width:clamp(145px,31svh,207px)}
+ #arcade[data-step=pick] #playBoard{width:min(86%,44svh)}
+ .slotBack{border-width:1px}
+ .arcExample{font-size:19px}
+ .arcStep,.arcTrans{font-size:14px}
+ .arcTools{margin-top:5px}
+ #arcade .arcActions{margin-top:8px}
+ .arcActions :is(.arcGo,.arcAlt){min-height:37px}
+ .arcEntryMode button{min-height:26px}
+ .arcText,.arcLight{min-height:30px}
+ #arcKeys{margin-top:7px;gap:6px}
+ .arcKey{min-height:32px;min-width:30px}
+ #arcAnswer{height:37px}
+ .caseAnswer>div{padding-block:5px;font-size:16px}
+ .caseAnswer span{font-size:13px}
+ .casePrize #arcReveal{width:14svh}
+ .arcResult{gap:7px}
+}
+#arcade.withKeyboard{max-height:none}
+#arcade.withKeyboard[data-step=ask] .gridMat{display:none}
+#arcade.withKeyboard[data-step=ask] .playSplit{display:block}
+#arcade.withKeyboard .arcHead{padding-block:7px}
+#arcade.withKeyboard #arena{padding-block:10px}
+#arcade.withKeyboard .arcTools{margin-top:4px}
+#arcade.withKeyboard .arcExample{font-size:19px}
+#arcade.withKeyboard .arcHud{display:none}
+@media(prefers-reduced-motion:reduce){#arcade *,#playButton{animation:none!important;transition:none!important}}
+
+.arcCorrection{display:block;color:#a81737;font-size:16px;margin-top:6px}
+.liveFace .front{filter:drop-shadow(1px 2px 1px #25214356)}
+.liveFace .sky{pointer-events:none}
+#arcade .liveFace .stock{display:none}
+@media(max-width:700px) and (min-height:521px),(max-width:539px){
+ #arcade[data-step=ask] #playBoard{width:min(100%,clamp(145px,calc((100dvh - 442px)*.645),236px))}
+ #arcade:has(#arcKeys:not([hidden])) #playBoard{width:min(100%,clamp(117px,calc((100dvh - 563px)*.63),182px))}
+ #arcade:has(#arcKeys:not([hidden])) .slotBack b{font-size:18px}
+ #arcade:has(#arcKeys:not([hidden])) .posNum{display:none}
+ #arcade[data-step=miss] #playBoard{width:min(100%,clamp(137px,calc((100dvh - 409px)*.68),247px))}
+ .caseDesk.writing #arcNote{margin-top:6px}
+ .arcKey{box-shadow:2px 2px var(--ink)}
+}
+@media(max-width:700px) and (max-height:670px){
+ #arcade:has(#arcKeys:not([hidden])) .gridMat{display:none}
+ #arcade[data-kind=double] .casePrize #arcReveal{width:min(23vw,12svh)}
+ #arcade[data-kind=double] .arcFeedback.withArt{gap:6px}
+ #arcade[data-step=miss] .lineLayout .arcExample{font-size:17px}
+}
+@media(max-width:700px) and (min-height:521px) and (max-height:610px){
+ .caseAnswer .decoy span{display:none}
+ .caseAnswer>div{font-size:15px}
+ #arcade[data-kind=double] .caseAnswer{margin-block:7px}
+}
+@media(min-width:540px) and (max-height:520px){
+ #arcade[data-step=shift] .arcTrack{display:none}
+ #arcade[data-step=shift] .shiftLayout{border-top:0;padding-top:0}
+ #arcade .cartArt{height:clamp(75px,calc(100dvh - 202px),29vh)}
+ #arcade[data-kind=line]:has(#arcKeys:not([hidden])) .gridMat{display:none}
+ #arcade[data-kind=line]:has(#arcKeys:not([hidden])) .playSplit{display:block}
+ #arcade :is(.lineLayout,.soloPanel,.caseDesk):has(#arcKeys:not([hidden])) :is(.playSide,.soloPanel){display:block}
+ #arcade:has(#arcKeys:not([hidden])) .arcHud{display:none}
+ #arcade:has(#arcKeys:not([hidden])) #arcKeys{margin-top:5px}
+ #arcade .arcFeedback.withArt{grid-template-columns:20% minmax(0,1fr)}
+ #arcade .caseAnswer{margin-top:4px;gap:4px}
+ .arcTrack .waypoint{font-size:12px}
+}
+@media(max-width:640px) and (max-height:352px){
+ #arcade[data-step=shift] .arcHud{display:none}
+ #arcade[data-kind=double][data-step=hit] .arcHud,#arcade[data-kind=double][data-step=miss] .arcHud{display:none}
+}
+@media(max-height:540px) and (min-width:500px){
+ #homeLaunch #startPack{min-height:41px;font-size:19px}
+ #homeLaunch #playButton{min-height:41px;padding-block:3px;font-size:19px}
+ #homeLaunch #playButton svg{width:24px}
+}
+
+#swapChoices .arcKey,.ticketMark{touch-action:none;cursor:grab}
+#swapChoices .arcKey.dragging{opacity:.5}
+#arcade .letterGhost{position:fixed;display:grid;place-items:center;width:47px;height:49px;font:28px var(--pixel);color:#161524;background:#49e3bc;border:2px solid var(--ink);box-shadow:3px 3px var(--ink);transform:translate(-50%,-85%) rotate(-8deg);z-index:10;pointer-events:none;text-transform:uppercase}
+#swapWord .swapTile.dropOver{background:var(--gold);outline:3px dashed #157965;outline-offset:3px}
+#arcNotes{position:relative}
+.caseDesk .ticketMark{position:relative;z-index:2}
+#arcade .caseNote:is(.dropOver,.dragging){background:#ffe3de;box-shadow:3px 3px #f5575b}
+#arcade .noteWire{position:absolute;inset:0;width:100%;height:100%;display:none;overflow:visible;pointer-events:none}
+.noteWire path{stroke:#e33954;fill:none;stroke-width:3;stroke-linejoin:bevel;stroke-linecap:round}
+.caseNote.dragging{cursor:grabbing}
+@media(max-width:700px){.caseDesk{padding-inline:0 6px}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .caseDesk.writing .noteWire path{animation:arcGleam 1s ease 1}}
+
+.arcWon{display:block;white-space:normal;line-height:1.13}
+.arcWon>span:first-child{width:100%;margin-bottom:7px}
+.arcWon:hover>span:first-child{transform:translateY(-4px)}
+.arcWon:hover>b{color:var(--purple)}
+.roundReview{width:min(690px,100%);margin:10px auto}
+.roundReview .caseAnswer>div{background:#f3efff;border-color:var(--toneArc)}
+#arcade .roundReview .caseAnswer b{color:#4b32ba}
+@media(max-width:539px),(max-width:700px) and (min-height:521px){
+ .roundReview .arcFeedback.withArt{display:flex;flex-direction:column;gap:13px}
+ .roundReview .arcExplain{width:100%}
+ .roundReview #arcReveal{width:min(36vw,22svh)}
+}
+@media(max-height:520px) and (min-width:540px){.roundReview{margin:0}}
+
+.cartGo{white-space:nowrap}
+@media(max-width:920px){
+ .cart:has(.cartReset) .cartGo{font-size:16px;gap:5px}
+ #arcade .cart:has(.cartReset) .cartGo svg{display:none}
+}
+@media(max-width:719px){
+ .cart:has(.cartReset) .cartGo b{display:none}
+}
+@media(max-width:700px) and (min-width:385px) and (min-height:521px){
+ .cart:has(.cartReset) .cartGo b{display:inline;font-size:14px}
+}
+@media(max-width:690px) and (max-height:520px){
+ .cart:has(.cartReset) .cartGo b{display:none}
+}
+
+@media(max-width:760px) and (min-height:521px){
+ .wonGroup:has(.arcWon:nth-child(5)){gap:10px 7px}
+ .wonGroup:has(.arcWon:nth-child(5)) .arcWon{width:min(17%,14svh,80px)}
+ .wonGroup:has(.arcWon:nth-child(5)) .arcWon>b{display:none}
+ .wonGroup:has(.arcWon:nth-child(5)) .arcWon>span:first-child{margin-bottom:0}
+}
+@media(max-width:539px) and (max-height:735px){
+ .shiftLayout .arcFork[aria-pressed=false] b{display:none}
+ #arcade[data-step=shift] .arcTrack{margin-bottom:10px}
+ #arcade[data-step=shift] .waypoint{width:min(12.3%,6.3svh)}
+ #arcade .shiftLayout{gap:10px}
+ #arcade .shiftLayout .arcFork{min-height:41px}
+}
+@media(max-width:539px) and (max-height:620px){
+ #arcade[data-step=shift] .arcHud{display:none}
+ #arcade .shiftLayout .editSide{padding:9px}
+ .shiftLayout #swapWord{margin-bottom:11px}
+ .shiftLayout .swapTile{height:40px;font-size:23px}
+ .shiftLayout .arcFork{padding-block:5px}
+ .shiftLayout .forkList{gap:6px}
+ .shiftLayout .arcKey{min-height:30px}
+}
+@media(min-width:540px) and (max-height:520px){
+ .caseDesk.writing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-content:start;width:100%;align-items:start}
+ .caseDesk.writing .caseLead{grid-area:1/1}
+ .caseDesk.writing #arcNotes{grid-area:2/1/7/2;margin-block:6px;gap:7px}
+ .caseDesk.writing .arcTools{grid-area:1/2;margin:0}
+ .caseDesk.writing #arcEntry{grid-area:2/2}
+ .caseDesk.writing #arcKeys{grid-area:3/2}
+ .caseDesk.writing #arcNote{grid-area:4/2}
+ .caseDesk.writing .arcActions{grid-area:5/2}
+ .caseDesk.writing .caseNote{gap:6px;padding:6px}
+ .caseDesk.writing .linkOK{font-size:13px}
+ .caseDesk.writing .arcStep{font-size:14px}
+ .caseDesk.writing .ticketMark{width:16px;height:18px}
+ #arcade .arcUndo{min-height:36px}
+ #arcKeys{gap:5px}
+ #arcKeys .arcKey{min-width:28px;height:30px}
+}
+@media(min-width:540px) and (max-height:357px){
+ #arcade[data-kind=double] .arcHud{display:none}
+ .caseDesk #arcNotes{margin-block:5px;gap:6px}
+ .caseDesk .arcActions{margin-top:6px}
+}
 </style></head>
 <body class="home" data-phase="sealed">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="librarySymbol" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 5H4V2H15V5H7V7H4V17H1ZM7 7H23V23H7ZM10 10V20H20V10ZM14 11H16V13H18V16H16V18H14V16H12V13H14Z"/></symbol><symbol id="questSymbol" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 2H8V0H16V2H21V24H3ZM6 5V21H18V5H16V7H8V5ZM7 12H10V14H12V12H14V10H17V14H15V16H13V18H10V16H8V14H7Z"/></symbol>
@@ -1558,7 +2268,10 @@ body.still #tearGuide:before{animation:none;display:none}
 </div>
 <div class="sub">这是一个不一样的拆卡游戏。</div>
 <div class="startActions">
+<div id="homeLaunch">
 <button id="startPack" disabled><svg viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 0H3V2H6V4H9V6H12V10H9V12H6V14H3V16H0Z"/></svg><span>OPEN A PACK</span><b>拆一包</b></button>
+<button id="playButton" disabled aria-haspopup="dialog" aria-controls="arcade"><svg aria-hidden="true"><use href="#playPad"/></svg><span>PLAY</span><b>游戏</b></button>
+</div>
 <div id="homeLibrary"><button id="homeStock" aria-label="我的卡包" disabled><svg><use href="#open"/></svg>卡包<b id="stockCount">3</b></button></div>
 </div>
 </div></main>
@@ -2203,6 +2916,42 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="studyActions"><button id="cancelRestore" class="plainBtn">取消</button><button id="restoreSave" class="taskBtn">替换当前存档</button></div>
  </div>
  <div class="saveLinks"><button id="backupSave" hidden>导出替换前的存档</button><button id="showLicense">词表与字体许可</button></div>
+</dialog>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+ <symbol id="playPad" viewBox="0 0 32 24">
+  <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 2H13V4H19V2H27V4H29V9H31V20H29V22H24V20H22V17H10V20H8V22H3V20H1V9H3V4H5ZM8 6V9H5V12H8V15H11V12H14V9H11V6ZM19 11V14H22V11ZM23 7V10H26V7Z"/>
+ </symbol>
+ <symbol id="arcStar" viewBox="0 0 24 24">
+  <path fill="currentColor" stroke="none" d="M10 1H14V5H16V8H23V11H21V13H19V16H20V22H16V20H14V19H10V20H8V22H4V16H5V13H3V11H1V8H8V5H10Z"/>
+ </symbol>
+ <symbol id="arcFlag" viewBox="0 0 24 24">
+  <path fill="currentColor" stroke="none" d="M3 2H6V22H3ZM6 3H21V15H6ZM7 4V9H12V4ZM12 9V14H17V9ZM17 4V9H20V4Z" fill-rule="evenodd"/>
+ </symbol>
+ <symbol id="arcTick" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 10H6V13H9V16H10V13H13V10H16V7H19V4H23V10H20V13H17V16H14V19H11V21H7V18H4V15H2Z"/></symbol>
+ <symbol id="arcHint" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M8 1H16V3H19V5H21V13H19V15H17V18H7V15H5V13H3V5H5V3H8ZM8 20H16V23H8ZM8 5V7H6V11H8V8H10V5Z"/></symbol>
+</defs></svg>
+<dialog id="arcade" aria-labelledby="arcTitle" data-step="menu">
+ <div class="arcHead">
+  <button id="arcBack" class="icon" aria-label="保存并返回游戏大厅" hidden><svg><use href="#lt"/></svg></button>
+  <h2><svg id="arcLogo" aria-hidden="true"><use href="#playPad"/></svg><span id="arcTitle">PLAY</span><b id="arcCN">游戏</b></h2>
+  <div class="arcToggles">
+   <button class="icon" id="arcHelp" aria-label="玩法" title="玩法">?</button>
+   <button class="icon" id="arcMotion" aria-label="暂停动效"><svg><use href="#pause"/></svg></button>
+   <button class="icon" id="arcSound" aria-label="关闭音效"><svg><use href="#audio"/></svg></button>
+   <button class="icon" id="arcClose" aria-label="保存并关闭游戏"><svg><use href="#cross"/></svg></button>
+  </div>
+ </div>
+ <div id="arcScroll">
+   <div class="storageAlert" role="status" hidden>浏览器存储不可用，本局仅保留在当前页面</div>
+   <div id="arena"></div>
+ </div>
+ <div id="arcStatus" class="sr" role="status" aria-live="polite"></div>
+ <canvas id="arcFx" aria-hidden="true"></canvas>
+</dialog>
+<dialog id="arcGuide" aria-labelledby="guideTitle">
+ <div class="bar"><h2 id="guideTitle"></h2><button id="guideClose" class="icon" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+ <div id="guideText"></div>
+ <div class="arcActions"><button id="guideKeep" class="arcAlt">返回</button><button id="guideReset" class="arcGo">重新开始</button></div>
 </dialog>
 
 <script>"use strict"
@@ -38614,6 +39363,37 @@ function makePackScore(ctx,output=ctx.destination){
      emit(s+.081,d*.97,a*.195,f*.998,f,'sine',-p,.014,1,.56)
    }
    switch(kind){
+     // 游戏大厅、棋盘、字块和信件各自使用不同的节奏。
+     case 'arcMenu':case 'enterGame':{
+       const line=kind==='arcMenu'?[392,523.25,659.26]:[[523.25,659.26,783.99,1046.5],[392,440,587.33,880],[493.88,587.33,659.26,987.77]][level]
+       line.forEach((f,j)=>emit(j*.061,.24,.061,f*.988,f,'triangle',j*.11-.18,.005,1,.42))
+       bellNote(.196,line.at(-1),.35,.032)
+       break
+     }
+     case 'arcPick':
+       knock(0,.056,245);emit(.01,.152,.045,435+level*27,603+level*32,'triangle');break
+     case 'arcNext':
+       paper(0,.13,.084,2450,740);emit(.02,.11,.029,523.25,392,'triangle');break
+     case 'arcLink':
+       paper(0,.11,.103,3400,910,-.36)
+       paper(.055,.095,.116,2940,850,.36)
+       knock(.063,.102,327);bellNote(.09,783.99,.36,.054);break
+     case 'arcShift':
+       emit(0,.135,.052,392,1046.5,'triangle',-.25)
+       knock(.079,.085,392)
+       ;[659.26,987.77,1318.51].forEach((f,j)=>bellNote(.095+j*.052,f,.31,.043,(j-1)*.26));break
+     case 'arcSolve':
+       knock(.01,.091,310);paper(.035,.15,.1,3450,800)
+       ;[392,587.33,783.99,1174.66].forEach((f,j)=>bellNote(.052*j,f,.39,.042,(j-1)*.22));break
+     case 'arcLine':case 'arcWin':{
+       const end=kind==='arcWin',notes=end?[392,523.25,659.26,784,1046.5,1318.51,1568]:[523.25,659.26,784,1046.5]
+       knock(.005,.14,360)
+       paper(.06,.46,.085,620,4550,.12,.083)
+       emit(.01,.5,.084,164.81,130.81,'sine',0,.014,1,.45)
+       notes.forEach((f,j)=>bellNote(.05+j*(end ? .08 : .09),f,.58,.066/(1+j*.105),.6*j/(notes.length-1)-.3))
+       if(end)for(const f of [523.25,659.26,784,1046.5])emit(.6,.78,.024,f,f,'triangle',0,.04,1,.42)
+       break
+     }
      case 'tap':emit(0,.105,.031,370+level%8*42,510+level%8*51,'triangle');break
      case 'chain':{
        const root=[523,587,659,784,880,988,1047,1175][min(7,level)]
@@ -38694,7 +39474,7 @@ function makePackScore(ctx,output=ctx.destination){
  return {play,silence}
 }
 function soundControls(){
- for(const id of ['sound','shelfSound','studySound'].filter(id=>$(id)))option(id,sound,sound?'audio':'mute',sound?'关闭音效':'开启音效')
+ for(const id of ['sound','shelfSound','studySound','arcSound'].filter(id=>$(id)))option(id,sound,sound?'audio':'mute',sound?'关闭音效':'开启音效')
 }
 function audioDevice(){
  try{
@@ -38706,7 +39486,7 @@ function audioDevice(){
    return context
  }catch{
    sound=false;soundControls()
-   for(const id of ['sound','shelfSound','studySound'].filter(id=>$(id))){$(id).disabled=true;$(id).title='此浏览器不支持音效'}
+   for(const id of ['sound','shelfSound','studySound','arcSound'].filter(id=>$(id))){$(id).disabled=true;$(id).title='此浏览器不支持音效'}
    return null
  }
 }
@@ -39714,13 +40494,13 @@ function makePocketMix(ctx,beat,output=ctx.destination){
  function scene(mode,at=ctx.currentTime){
    const [melody,piano,bass,beatLevel]={
      home:[1,1,1,1],cards:[.69,.92,.88,.72],browse:[.48,.9,.82,.52],
-     opening:[.19,.55,.45,.22],study:[0,.65,.48,.085]
+     opening:[.19,.55,.45,.22],arcade:[.27,.84,.68,.55],study:[0,.65,.48,.085]
    }[mode]
    const speed=mode==='opening' ? .044 : mode==='study' ? .095 : .26
    for(const [bus,amount] of [[tune,melody],[keys,piano],[low,bass],[rhythm,beatLevel]])fade(bus,amount,speed,at)
  }
  function accent(kind,at=ctx.currentTime){
-   const cue={grip:[.48,.24],rip:[.43,.19],foil:[.5,.32],reveal:[.24,.58],
+   const cue={arcLine:[.38,.43],arcWin:[.29,.75],arcSolve:[.44,.29],arcShift:[.5,.24],grip:[.48,.24],rip:[.43,.19],foil:[.5,.32],reveal:[.24,.58],
      earned:[.26,.62],grid:[.48,.24],peek:[.53,.2],chain:[.52,.16],miss:[.6,.14]}[kind]
    if(!cue)return
    fade(duck,cue[0],.018,at)
@@ -39792,6 +40572,7 @@ function installMusic(){
    }
  }
  function scene(){
+   if($('arcade').open)return $('arcade').dataset.step==='menu'?'cards':$('arcade').dataset.step==='result'?'home':'arcade'
    if(studyBox.open&&studyBox.dataset.step!=='recap')return 'study'
    if(document.querySelector('dialog[open]'))return 'browse'
    if(document.body.classList.contains('home'))return 'home'
@@ -39826,7 +40607,7 @@ function installMusic(){
    }
  }
  function unlock(e){
-   if(!e.isTrusted||e.target.closest?.('.musicControl,#sound,#shelfSound,#studySound')||e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
+   if(!e.isTrusted||e.target.closest?.('.musicControl,#sound,#shelfSound,#studySound,#arcSound')||e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
    if(e.type==='keydown'&&![' ','Enter'].includes(e.key))return
    if(!unlocked){unlocked=true;paint()}
    start()
@@ -39853,7 +40634,7 @@ function installMusic(){
      if(context?.state==='running')context.suspend().catch(()=>{if(document.hidden||leaving)mix?.volume(0)})
    }else start()
  }
- for(const [id,before] of [['music','sound'],['shelfMusic','shelfSound'],['studyMusic','studySound']]){
+ for(const [id,before] of [['music','sound'],['shelfMusic','shelfSound'],['studyMusic','studySound'],['arcMusic','arcSound']]){
    const box=document.createElement('span')
    box.className='musicControl'
    box.innerHTML='<button class="icon musicButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H14V2H21V17H19V19H15V17H13V14H15V12H18V7H15V8H11V19H9V21H5V19H3V16H5V14H8Z"/><path class="musicSlash" d="M1 3H5V6H8V9H11V12H14V15H17V18H20V21H23V24H19V22H16V19H13V16H10V13H7V10H4V7H1Z"/></svg></button>'+
@@ -41207,7 +41988,12 @@ function createQuestStore(){
    const row=daily(day)
    row.ms=(row.ms||0)+ms;commit()
  }
- return {storageKey,read,claim,begin,reveal,failed,solved,resume,progress,ticketList,unfinished,elapsed,supplies,bank,purchase,useTool,recall,resumeDrill,checkpoint}
+ function writeArcade(data){
+   const state=read()
+   state.arcade=JSON.parse(JSON.stringify(data))
+   commit()
+ }
+ return {storageKey,read,claim,begin,reveal,failed,solved,resume,progress,ticketList,unfinished,elapsed,supplies,bank,purchase,useTool,recall,resumeDrill,checkpoint,writeArcade}
 }
 // 只在前台翻词卡、看用法、练习和复习时累计。关页、切到后台、长时间无操作都暂停。
 function focusClock(store,refresh){
@@ -41657,6 +42443,7 @@ function initSaveManager(){
    ok(obj(data)&&data.format==='wordflip-1'&&obj(data.progress))
    for(const [key,value] of values(data.entries))ok(matchKey(key)&&typeof value==='string'&&/^\d{1,15}$/.test(value)&&+value>0)
    const {days,packs,tickets,mistakes,allowance,bank,memory,drills,results}=data.progress
+   if(data.progress.arcade!==undefined)ok(arcadeCore.valid(data.progress.arcade))
    if(memory!==undefined)for(const [w,v] of values(memory)){
      ok(names.has(w)&&obj(v)&&date(v.due)&&date(v.last)&&number(v.step)&&v.step<=5&&[0,1].includes(v.version)&&typeof v.rough==='boolean')
    }
@@ -41742,4 +42529,1138 @@ function initSaveManager(){
 }
 initSaveManager()
 
-homeUI();soundtrack=installMusic();init()</script></body></html>
+;const arcadeCases={"book":{"clues":[["I borrowed a _ on birds.","我借了一本关于鸟的书。","书"],["Let's _ a table for two.","我们订一张双人桌吧。","预订"],["The key turned in the _.","钥匙在锁里转动。","锁"]],"other":"lock"},"bear":{"clues":[["A polar _ crossed the ice.","一头北极熊穿过冰面。","熊"],["I can't _ the noise.","我受不了这噪声。","忍受"],["Put the _ back on the bottle.","把瓶盖盖回去。","瓶盖"]],"other":"cap"},"current":{"clues":[["What is your _ address?","你现在的住址是什么？","目前的"],["A strong _ swept us downstream.","一股强劲的水流把我们冲向下游。","水流"],["We took the _ to the coast.","我们坐火车去了海边。","火车"]],"other":"train"},"star":{"clues":[["A bright _ appeared in the night sky.","夜空中出现了一颗亮星。","星星"],["She became a tennis _ at sixteen.","她十六岁就成了网球明星。","明星"],["I borrowed a _ on birds.","我借了一本关于鸟的书。","书"]],"other":"book"},"letter":{"clues":[["I sent a _ to my uncle by post.","我给叔叔寄了一封信。","信件"],["The last _ of my name is silent.","我名字的最后一个字母不发音。","字母"],["Athletes _ every morning.","运动员每天早晨训练。","训练"]],"other":"train"},"cap":{"clues":[["He put a baseball _ on his head.","他戴上了一顶棒球帽。","帽子"],["Screw the _ back on the bottle.","把瓶盖拧回去。","瓶盖"],["I can't _ the noise.","我受不了这噪声。","忍受"]],"other":"bear"},"picture":{"clues":[["Draw a _ of your house.","画一幅你家的图。","图画"],["I can't _ him as a teacher.","我想象不出他当老师的样子。","想象"],["The last _ of my name is silent.","我名字的最后一个字母不发音。","字母"]],"other":"letter"},"issue":{"clues":[["We discussed the _ of parking.","我们讨论了停车问题。","议题"],["They will _ tickets at the door.","他们将在门口发放票券。","发放"],["These socks don't _.","这两只袜子不配对。","相配"]],"other":"match"},"train":{"clues":[["We caught the last _ at the station.","我们在车站赶上了末班火车。","火车"],["Athletes _ every morning.","运动员每天早晨训练。","训练"],["A strong _ swept us downstream.","一股强劲的水流把我们冲向下游。","水流"]],"other":"current"},"match":{"clues":[["The football _ ended in a draw.","这场足球比赛以平局结束。","比赛"],["These socks don't _.","这两只袜子不配对。","相配"],["The last _ of my name is silent.","我名字的最后一个字母不发音。","字母"]],"other":"letter"},"place":{"clues":[["Please _ the vase here.","请把花瓶放在这里。","放置"],["This is my favourite _ to walk.","这是我最喜欢散步的地方。","地点"],["A polar _ crossed the ice.","一头北极熊穿过冰面。","熊"]],"other":"bear"},"head":{"clues":[["He shook his _ in silence.","他默默地摇了摇头。","头"],["We should _ home now.","我们现在该动身回家了。","前往"],["A bright _ appeared above the trees.","树梢上方出现了一颗亮星。","星星"]],"other":"star"},"run":{"clues":[["I _ in the park each morning.","我每天早上在公园跑步。","跑步"],["They _ a small hotel in York.","他们在约克经营一家小旅馆。","经营"],["I found a recipe in this _.","我在这本书里找到了一份食谱。","书"]],"other":"book"},"sound":{"clues":[["Not a _ came from the empty room.","空屋里没有传来一点声音。","声音"],["You _ very tired on the phone.","电话里你听起来很累。","听起来"],["I put a new _ on the gate.","我给大门装了把新锁。","锁"]],"other":"lock"},"present":{"clues":[["He gave me a birthday _.","他送了我一份生日礼物。","礼物"],["All six members were _ at the meeting.","六名成员全部出席了会议。","在场的"],["Our players _ every Friday.","我们的队员每周五训练。","训练"]],"other":"train"},"type":{"clues":[["What _ of music do you prefer?","你更喜欢哪种音乐？","类型"],["Please _ your name on the keyboard.","请在键盘上输入姓名。","打字输入"],["A brown _ caught a fish.","一头棕熊抓住了一条鱼。","熊"]],"other":"bear"},"break":{"clues":[["Let's take a short _ after lunch.","午饭后我们休息一会儿吧。","休息"],["Be careful not to _ the glass.","小心别打碎玻璃杯。","打破"],["The kettle is full of _.","水壶里装满了水。","水"]],"other":"water"},"heart":{"clues":[["My _ was beating fast.","我的心跳得很快。","心脏"],["The hotel is in the _ of town.","酒店位于市中心。","中心"],["We _ for the race twice a week.","我们每周为比赛训练两次。","训练"]],"other":"train"},"state":{"clues":[["The bridge is in a poor _ of repair.","这座桥失修严重。","状态"],["Please _ your full name.","请说出你的全名。","陈述"],["He poured a _ of milk.","他倒了一杯牛奶。","杯"]],"other":"cup"},"plant":{"clues":[["The _ on my desk needs sunlight.","我桌上的植物需要阳光。","植物"],["We will _ a tree by the gate.","我们将在门边种一棵树。","种植"],["The next _ leaves from platform six.","下一班火车从六号站台发车。","火车"]],"other":"train"},"bank":{"clues":[["I opened a savings account at the _.","我在银行开了一个储蓄账户。","银行"],["We had lunch on the river _.","我们在河岸吃了午饭。","河岸"],["Those birds _ like whistles.","那些鸟叫起来像哨子。","听起来"]],"other":"sound"},"light":{"clues":[["The room was filled with natural _.","房间里洒满了自然光。","光"],["The bag is _ enough to carry easily.","这个包很轻，拎起来毫不费力。","轻的"],["Remember to _ the gate.","记得锁上大门。","上锁"]],"other":"lock"},"watch":{"clues":[["The hands of my _ have stopped.","我手表的指针停了。","手表"],["We _ the news after dinner.","我们晚饭后看新闻。","观看"],["I can't _ the smell of smoke.","我受不了烟味。","忍受"]],"other":"bear"},"right":{"clues":[["There is only one _ answer.","只有一个正确答案。","正确的"],["Turn _ at the traffic lights.","在红绿灯处右转。","右边"],["Let's _ a table for two.","我们订一张双人桌吧。","预订"]],"other":"book"},"ring":{"clues":[["He wore a gold _ on his finger.","他手指上戴着一枚金戒指。","戒指"],["Did you hear the phone _?","你听见电话铃响了吗？","响铃"],["Our swimmers _ every day.","我们的游泳运动员每天训练。","训练"]],"other":"train"},"trip":{"clues":[["How was your _ to Rome?","你的罗马之行怎么样？","旅行"],["Watch out or you may _ over that wire.","当心，别被那根线绊倒。","绊倒"],["She drank a _ of tea.","她喝了一杯茶。","杯"]],"other":"cup"},"suit":{"clues":[["He wore a grey _ and a tie.","他穿着灰色西装，打着领带。","西装"],["Would Friday _ you better?","星期五对你来说更合适吗？","合适"],["Did you _ the door?","你锁门了吗？","上锁"]],"other":"lock"},"lift":{"clues":[["We took the _ to the top floor.","我们乘电梯到顶楼。","电梯"],["Can you _ this box onto the desk?","你能把这个箱子抬到桌上吗？","抬起"],["The moon goes around the _.","月球绕着地球转。","地球"]],"other":"earth"},"branch":{"clues":[["A bird landed on a tree _.","一只鸟落在树枝上。","树枝"],["Botany is a _ of biology.","植物学是生物学的一个分支。","分支"],["I made a _ of coffee.","我泡了一杯咖啡。","杯"]],"other":"cup"},"mean":{"clues":[["What does that French word _?","那个法语单词是什么意思？","意思是"],["I didn't _ to hurt you.","我没打算伤害你。","打算"],["She became a film _ at sixteen.","她十六岁就成了电影明星。","明星"]],"other":"star"},"arm":{"clues":[["She wore a bandage on her left _.","她左臂上缠着绷带。","手臂"],["The museum has a research _ in Paris.","博物馆在巴黎设有一个研究分部。","分支"],["Did you _ a table?","你订桌了吗？","预订"]],"other":"book"},"bark":{"clues":[["The tree has rough grey _.","这棵树的树皮粗糙而灰白。","树皮"],["Why do dogs _ at strangers?","狗为什么会对陌生人吠叫？","吠叫"],["She broke a tea _.","她打碎了一个茶杯。","杯子"]],"other":"cup"},"park":{"clues":[["We had a picnic in the city _.","我们在城市公园野餐。","公园"],["May I _ my car here?","我能把车停在这里吗？","停放"],["The full _ lit up the night sky.","满月照亮了夜空。","月亮"]],"other":"moon"},"line":{"clues":[["Draw a straight _ with a ruler.","用尺子画一条直线。","线"],["I forgot my first _ in the play.","我忘了剧里的第一句台词。","台词"],["The full _ lit up the sky.","满月照亮了天空。","月亮"]],"other":"moon"},"change":{"clues":[["We need to _ our plans.","我们需要改变计划。","改变"],["Do you have any small _ for the bus?","你有坐公交车用的零钱吗？","零钱"],["He is a rising _ in tennis.","他是网坛的一颗新星。","明星"]],"other":"star"},"form":{"clues":[["Please fill out this application _.","请填写这张申请表。","表格"],["Three musicians decided to _ a band.","三名音乐家决定组建一支乐队。","组成"],["Prices continue to _.","价格持续上涨。","上升"]],"other":"rise"},"matter":{"clues":[["All _ is made up of particles.","所有物质都由粒子组成。","物质"],["Does it _ what I wear?","我穿什么很重要吗？","重要"],["The final chapter of this _ is short.","这本书的最后一章很短。","书"]],"other":"book"},"press":{"clues":[["Please _ the green button.","请按绿色按钮。","按下"],["Reporters gathered for a _ conference.","记者们聚集参加新闻发布会。","新闻界"],["Our hotel _ has a sea view.","我们的酒店房间可以看海。","房间"]],"other":"room"},"frame":{"clues":[["The painting has a wooden _.","这幅画有个木制画框。","画框"],["How should I _ the question?","我该如何组织这个问题的措辞？","斟酌措辞"],["There was a full _ last night.","昨晚是满月。","月亮"]],"other":"moon"},"pass":{"clues":[["I hope to _ my driving test.","我希望能通过驾照考试。","通过"],["Show your visitor's _ at the gate.","请在门口出示访客通行证。","通行证"],["Your ideas _ great.","你的想法听起来很棒。","听起来"]],"other":"sound"},"sign":{"clues":[["The road _ points to the airport.","路标指向机场。","标志"],["Where do I _ my name?","我在哪里签名？","签字"],["The fish live in fresh _.","这些鱼生活在淡水中。","水"]],"other":"water"},"space":{"clues":[["The rocket carried a satellite into _.","火箭把一颗卫星送入太空。","太空"],["Leave a _ between the two words.","在两个单词之间留一个空格。","空格"],["Please _ your arms.","请抬起双臂。","举起"]],"other":"raise"},"turn":{"clues":[["It's your _ to roll the dice.","轮到你掷骰子了。","轮次"],["Please _ the handle slowly.","请慢慢转动把手。","转动"],["I can't _ the noise.","我受不了这噪声。","忍受"]],"other":"bear"},"seal":{"clues":[["A baby _ swam beside its mother.","一只小海豹在妈妈身旁游泳。","海豹"],["Please _ the envelope before posting it.","寄出前请封好信封。","封住"],["Heavy _ flooded the road.","大雨淹了道路。","雨"]],"other":"rain"},"can":{"clues":[["She _ speak three languages.","她能说三种语言。","能"],["He opened a _ of beans.","他打开一罐豆子。","罐头盒"],["We met a film _ today.","今天我们遇到了一位电影明星。","明星"]],"other":"star"},"last":{"clues":[["I caught the _ bus home.","我赶上了回家的末班车。","最后的"],["How long will the show _?","演出将持续多久？","持续"],["A is the first _ of the alphabet.","A 是字母表的第一个字母。","字母"]],"other":"letter"},"store":{"clues":[["He works at a department _.","他在一家百货商店工作。","商店"],["Where do bees _ honey?","蜜蜂在哪里储存蜂蜜？","储存"],["Our game was cancelled because of heavy _.","我们因大雨取消了比赛。","雨"]],"other":"rain"},"case":{"clues":[["The violin is in its _.","小提琴放在它的盒子里。","箱子"],["The judge heard the _ in court.","法官在法庭上审理了这起案件。","案件"],["The _ rises in the east.","太阳从东方升起。","太阳"]],"other":"sun"},"point":{"clues":[["What is the main _ of the article?","这篇文章的要点是什么？","要点"],["Can you _ to the station on this map?","你能在地图上指出车站吗？","指向"],["She sent a _ by post.","她寄了一封信。","信件"]],"other":"letter"},"fall":{"clues":[["Leaves _ from the trees in October.","十月树叶从枝头落下。","落下"],["In the US, autumn is also called _.","在美国，秋季也称作这个词。","秋天"],["He wears a baseball _.","他戴着一顶棒球帽。","帽子"]],"other":"cap"},"close":{"clues":[["Please _ the window.","请关上窗户。","关上"],["She is a _ friend of mine.","她是我的一位挚友。","亲密的"],["It looks like heavy _.","看起来要下大雨。","雨"]],"other":"rain"},"lead":{"clues":[["Who will _ the team next year?","明年谁将带领这支队伍？","带领"],["Our team took the _ just before half-time.","我们队在中场休息前取得领先。","领先地位"],["Plants need _ to grow.","植物需要水才能生长。","水"]],"other":"water"},"subject":{"clues":[["History is my favourite school _.","历史是我最喜爱的科目。","科目"],["Find the _ and verb in this sentence.","找出这个句子的主语和动词。","主语"],["The _ orbits Earth.","月球绕着地球转。","月亮"]],"other":"moon"},"course":{"clues":[["I took a summer _ in design.","我参加了一门夏季设计课。","课程"],["Fish was the main _ at dinner.","晚餐的主菜是鱼。","一道菜"],["Always _ your front door.","记得锁好前门。","上锁"]],"other":"lock"},"term":{"clues":[["Our autumn _ starts in September.","我们的秋季学期九月开始。","学期"],["What is the medical _ for this condition?","这种病症的医学术语是什么？","术语"],["We must _ a room in advance.","我们得提前订房间。","预订"]],"other":"book"},"stand":{"clues":[["Please _ up when your name is called.","叫到名字时请站起来。","站立"],["I can't _ that awful smell.","我受不了那股难闻的气味。","忍受"],["The first _ appeared in the sky.","天空中出现了第一颗星。","星星"]],"other":"star"},"well":{"clues":[["They drew water from a deep _.","他们从一口深井中打水。","井"],["She plays the piano very _.","她钢琴弹得很好。","好地"],["You can _ a seat online.","你可以在线订座。","预订"]],"other":"book"},"note":{"clues":[["He left a _ on the fridge.","他在冰箱上留了一张便条。","便条"],["The singer held the final _ for ten seconds.","歌手把最后一个音唱了十秒。","音符"],["The heavy _ finally stopped.","大雨终于停了。","雨"]],"other":"rain"},"air":{"clues":[["Open the window to let in some fresh _.","开窗让新鲜空气进来。","空气"],["The channel will _ the final episode tonight.","频道将在今晚播出最后一集。","播出"],["The nearest _ to Earth is the sun.","离地球最近的恒星是太阳。","星星"]],"other":"star"},"wave":{"clues":[["A huge _ hit the boat.","一个巨浪打到了小船上。","海浪"],["The children _ goodbye every morning.","孩子们每天早晨挥手告别。","挥手"],["I borrowed a _ from the library.","我从图书馆借了一本书。","书"]],"other":"book"}};
+// 游戏只记录自己的局面和成绩，不调用收卡、购包、发币或间隔复习的结算入口。
+function makeArcadeCore(cards,cases,draw){
+ const kinds=['line','shift','double'],words=new Set(cards.map(c=>c.w))
+ const paths=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+ const allCases=Object.keys(cases)
+ const shuffle=list=>list.length?draw(list,list.length):[]
+ const flip=()=>draw([0,1],1)[0]
+ const distinct=list=>new Set(list).size===list.length
+ const records=()=>({best:0,wins:0,stars:0,recent:[]})
+ const blank=()=>({v:1,line:records(),shift:records(),double:records(),missed:[]})
+ const deck=(pool,n,focus=[],recent=[])=>{
+   const list=shuffle(pool),priority=new Set(focus),avoid=new Set(recent)
+   const rank=w=>(avoid.has(w)?1:0)+(priority.has(w)?0:2)
+   return list.sort((a,b)=>rank(a)-rank(b)).slice(0,n)
+ }
+ // 同长单词按一个通配位建邻接表，每个出口都先确认能走完，途中不重复。
+ const buckets=new Map(),neighbours=new Map()
+ for(const word of words){
+   if(!/^[a-z]{3,}$/.test(word))continue
+   neighbours.set(word,[])
+   for(let i=0;i<word.length;i++){
+     const key=word.slice(0,i)+'*'+word.slice(i+1)
+     if(!buckets.has(key))buckets.set(key,[])
+     const group=buckets.get(key)
+     for(const other of group){neighbours.get(word).push(other);neighbours.get(other).push(word)}
+     group.push(word)
+   }
+ }
+ const links=w=>neighbours.get(w)||[]
+ function reachable(w,steps,used){
+   if(!steps)return true
+   return links(w).some(v=>!used.includes(v)&&reachable(v,steps-1,used.concat(v)))
+ }
+ const starts=[...neighbours.keys()].filter(w=>reachable(w,4,[w]))
+ const viable=(list,n)=>links(list.at(-1)).filter(w=>!list.includes(w)&&reachable(w,n-list.length-1,list.concat(w)))
+ function fork(r){
+   const exits=viable(r.path,r.limit)
+   r.options=draw(exits,Math.min(exits.length,3))
+   r.choice=0
+ }
+ function won(r){
+   return (r.cells.length===3?paths.slice(0,1):paths).filter(row=>row.every(i=>r.cells[i].medal))
+ }
+ function selectable(r,i){
+   const cell=r.cells[i]
+   if(!cell||cell.medal)return false
+   if(!cell.wait)return true
+   return r.cells.every(c=>c.medal||c.wait>=cell.wait)
+ }
+ function intro(r){
+   r.help=false;r.hint=0;r.faults=0;r.translate=false;r.version=flip()
+   if(r.kind==='double'){
+     r.stage='pair';r.order=shuffle([0,1,2]);r.marked=[]
+   }else if(r.kind==='shift'){
+     if(r.path.length===r.limit){
+       const rows=r.answers.filter(v=>v.assisted)
+       r.recall=draw(rows.length?rows:r.answers,1)[0].w
+       r.version=1-r.answers.find(v=>v.w===r.recall).version
+       r.stage='recall'
+     }else{r.stage='shift';fork(r)}
+   }else{r.stage='pick';r.slot=-1}
+ }
+ function start(kind,data,owned=[],priority=[],previous=''){
+   const r={kind,score:0,combo:0,peak:0,answers:[]}
+   const rec=data[kind],recent=rec.recent.concat(previous?[previous]:[])
+   const focus=data.missed.concat(priority)
+   if(kind==='line'){
+     const trial=owned.length<3
+     const fallback='hello twelve eight three seven book apple water blue star green tree word school sun morning moon five music house black six red happy train bridge chair window white river'.split(' ').filter(w=>words.has(w))
+     const pool=trial?[...new Set([...owned,...fallback])]:owned
+     r.trial=trial
+     r.cells=shuffle(deck(pool,pool.length>=9?9:3,focus,recent)).map(w=>({w,version:flip(),medal:0,wait:0,tried:false}))
+   }else if(kind==='shift'){
+     const freshStarts=starts.filter(w=>w!==previous&&!rec.recent.includes(w))
+     const first=(previous||rec.wins||focus.some(w=>starts.includes(w)))?deck(freshStarts,1,focus)[0]:'back'
+     r.path=[first];r.limit=reachable(first,5,[first])?6:5
+   }else{
+     r.targets=deck(allCases.filter(w=>!recent.includes(w)),3,focus.concat(owned))
+   }
+   intro(r)
+   return r
+ }
+ function word(r){
+   if(r.kind==='line')return r.cells[r.slot]?.w
+   if(r.kind==='shift')return r.recall||r.options[r.choice]
+   return r.targets[r.answers.length-(r.stage==='hit'?1:0)]
+ }
+ function pick(r,i){
+   if(r.kind!=='line'||r.stage!=='pick'||!selectable(r,i))return false
+   const c=r.cells[i]
+   r.slot=i;r.version=c.version;r.help=c.tried;r.stage='ask'
+   return true
+ }
+ function mistake(r){
+   r.combo=0;r.faults++
+ }
+ function join(r){
+   if(r.stage!=='pair'||r.marked.length!==2||!distinct(r.marked))return false
+   if(r.marked.includes(2)){
+     mistake(r);r.marked=[]
+     return false
+   }
+   r.stage='ask'
+   return true
+ }
+ function credit(r,w,assisted){
+   r.combo=assisted?0:r.combo+1
+   r.peak=Math.max(r.peak,r.combo)
+   const points=assisted?50:100+Math.min(5,r.combo-1)*20
+   r.score+=points
+   r.answers.push({w,assisted,version:r.version,points})
+   return points
+ }
+ function respond(r,ok){
+   if(!['ask','shift','recall'].includes(r.stage))return false
+   const w=word(r)
+   if(!w)return false
+   if(!ok)mistake(r)
+   const assisted=r.help||r.faults>0
+   if(r.kind==='line'){
+     const lines=won(r).length,c=r.cells[r.slot]
+     for(const slot of r.cells)if(slot.wait)slot.wait--
+     if(ok){
+       c.medal=assisted?1:2
+       const bonus=150*(won(r).length-lines)
+       credit(r,w,assisted)
+       r.answers.at(-1).points+=bonus;r.score+=bonus
+       r.stage=bonus?'line':'hit'
+     }else{
+       c.tried=true;c.wait=2;c.version=1-c.version;r.stage='miss'
+     }
+   }else if(ok){
+     if(r.stage==='shift')r.path.push(w)
+     credit(r,w,assisted)
+     r.stage='hit'
+   }else r.stage='miss'
+   return true
+ }
+ function next(r){
+   if(r.stage==='miss'){
+     if(r.kind==='line')intro(r)
+     else if(r.kind==='shift')r.stage=r.recall?'recall':'shift'
+     else r.stage='ask'
+     return true
+   }
+   if(!['line','hit'].includes(r.stage))return false
+   if(r.kind==='line'&&r.answers.length===r.cells.length||r.kind==='shift'&&r.recall||r.kind==='double'&&r.answers.length===r.targets.length)return false
+   intro(r);return true
+ }
+ function settle(data,r){
+   const record=data[r.kind]
+   const pure=r.answers.filter(a=>!a.assisted).length,n=r.answers.length
+   const stars=pure===n?3:pure*3>=n*2?2:1,high=r.score>record.best
+   record.best=Math.max(record.best,r.score)
+   record.wins++;record.stars=Math.max(stars,record.stars)
+   record.recent=r.kind==='shift'?r.path:r.kind==='line'?r.cells.map(c=>c.w):r.targets
+   delete record.run
+   data.missed=[...new Set([...r.answers.filter(a=>a.assisted).map(a=>a.w),...data.missed.filter(w=>!r.answers.some(a=>a.w===w&&!a.assisted))])].slice(0,40)
+   return {pure,stars,high}
+ }
+ // 存档只包含词键、格位和数值，不保存用户键入的内容。
+ const num=(v,b=1000000000)=>Number.isSafeInteger(v)&&v>=0&&v<=b
+ const obj=v=>v&&Object.getPrototypeOf(v)===Object.prototype
+ const set=(a,n)=>Array.isArray(a)&&a.length<=n&&distinct(a)&&a.every(w=>words.has(w))
+ const bool=v=>typeof v==='boolean'
+ function validRun(r,kind){
+   if(!obj(r)||r.kind!==kind||!num(r.score,5000)||!num(r.faults)||!num(r.hint,2)||!num(r.combo,9)||!num(r.peak,9)||r.combo>r.peak||
+     !bool(r.help)||!bool(r.translate)||!num(r.version,1)||!Array.isArray(r.answers)||r.answers.length>9||
+     !r.answers.every(a=>obj(a)&&words.has(a.w)&&bool(a.assisted)&&num(a.version,1)&&num(a.points,1000))||
+     r.score!==r.answers.reduce((s,a)=>s+a.points,0))return false
+   const n=r.answers.length,stage=r.stage
+   if(kind==='line'){
+     if(!['pick','ask','miss','line','hit'].includes(stage)||!bool(r.trial)||!Array.isArray(r.cells)||
+        ![3,9].includes(r.cells.length)||!r.cells.every(c=>obj(c)&&words.has(c.w)&&num(c.medal,2)&&num(c.wait,2)&&num(c.version,1)&&bool(c.tried))||
+        !distinct(r.cells.map(c=>c.w))||!distinct(r.answers.map(a=>a.w))||n!==r.cells.filter(c=>c.medal).length||
+        !r.answers.every(a=>r.cells.some(c=>c.w===a.w&&c.medal)))return false
+     if(stage==='pick')return r.slot===-1&&n<r.cells.length
+     if(!num(r.slot,r.cells.length-1))return false
+     if(stage==='line'&&!won(r).length)return false
+     return ['hit','line'].includes(stage)?r.cells[r.slot].w===r.answers.at(-1)?.w:!r.cells[r.slot].medal
+   }
+   if(kind==='double'){
+     if(!['pair','ask','miss','hit'].includes(stage)||!set(r.targets,3)||r.targets.length!==3||
+        !r.targets.every(w=>Object.hasOwn(cases,w))||!Array.isArray(r.order)||r.order.length!==3||
+        !distinct(r.order)||!r.order.every(v=>num(v,2))||!Array.isArray(r.marked)||r.marked.length>2||
+        !distinct(r.marked)||!r.marked.every(v=>num(v,2))||stage!=='pair'&&(r.marked.length!==2||r.marked.includes(2)))return false
+     return (stage==='hit'?n>0&&n<=3:n<3)&&r.answers.every((a,i)=>a.w===r.targets[i])
+   }
+   if(!['shift','recall','miss','hit'].includes(stage)||![5,6].includes(r.limit)||!set(r.path,r.limit)||!r.path.length||
+      !r.path.every((w,i)=>!i||links(w).includes(r.path[i-1]))||!set(r.options,3)||!r.options.length||!num(r.choice,r.options.length-1))return false
+   const end=!!r.recall
+   if(end&&(r.path.length!==r.limit||!r.path.slice(1).includes(r.recall)||stage==='shift')||!end&&stage==='recall')return false
+   const shifted=stage==='hit'&&!end
+   if(r.path.length!==n+1-(end&&stage==='hit'?1:0))return false
+   if(!r.answers.every((a,i)=>a.w===(i===r.limit-1?r.recall:r.path[i+1])))return false
+   if(end)return true
+   const before=shifted?r.path.slice(0,-1):r.path
+   if(!before.length||before.length>=r.limit||shifted&&r.options[r.choice]!==r.path.at(-1))return false
+   const valid=viable(before,r.limit)
+   return r.options.every(w=>valid.includes(w))
+ }
+ function valid(data){
+   if(!obj(data)||data.v!==1||!set(data.missed,40))return false
+   return kinds.every(kind=>{
+     const row=data[kind]
+     return obj(row)&&num(row.best,5000)&&num(row.wins)&&num(row.stars,3)&&set(row.recent,9)&&
+       (row.run===undefined||validRun(row.run,kind))
+   })
+ }
+ // 仅用于这条具体句子的其他合理搭配。提示目标卡后再试，不能直接获得正确分。
+ const variants=new Map([
+   ['book',['','reserve']],['look',['seem appear','']],['begin',['start','start']],
+   ['start',['begin','beginning']],['big',['large','major serious']],
+   ['large',['big','big']],['tiny',['small little','small']],
+   ['small',['tiny','tiny little']],['current',['present','']],
+   ['difficult',['hard tough','hard']],['hard',['difficult tough','']],
+   ['buy',['purchase','purchase']],['present',['gift','']],
+   ['house',['home','home']],['car',['vehicle','automobile']],
+   ['hello',['hi','hi']],['grey',['gray','gray']],['centre',['center','center']],
+   ['storey',['story floor','story floor']],['behavior',['behaviour','behaviour']]
+ ])
+ function alternative(w,v,value){
+   const guess=value.trim().toLowerCase()
+   return !!guess&&!!variants.get(w)?.[v]?.split(' ').includes(guess)
+ }
+ return {blank,valid,validRun,kinds,starts,links,viable,start,won,selectable,word,pick,join,respond,next,settle,mistake,alternative}
+}
+
+;
+// 选择画面以 176 × 112 像素绘制。每个动画只使用整格位移，暗色描边沿用词卡油墨。
+function drawArcadeCover(canvas,kind,t){
+ const ratio=canvas.clientWidth/Math.max(1,canvas.clientHeight)
+ const w=Math.max(176,round(112*ratio)),h=Math.max(112,round(176/Math.max(.6,ratio))),z=t*TAU/4
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const P=penBox(spriteGrid(canvas.getContext('2d'),w,h)),dx=round((w-176)/2),dy=round((h-112)/2)
+ const p=(v,...c)=>P.p(v.map((x,i)=>x+(i%2?dy:dx)),...c)
+ const l=(x,y,u,v,c)=>P.l(x+dx,y+dy,u+dx,v+dy,c)
+ const offset=fn=>(x,y,...args)=>fn(x+dx,y+dy,...args)
+ const r=offset(P.r),row=offset(P.h),o=offset(P.o),q=offset(P.q)
+ const ink='#19152f',white='#fffcf3',yellow='#ffda50',coral='#ff5062',purple='#4d2ad9'
+ const themes={line:['#5124d8','#7045ef','#9674ff','#372098'],shift:['#44d4be','#73eace','#b4ffde','#149c9f'],double:['#ff685c','#ff8567','#ffb378','#e7445a']}
+ const [base,light,shine,dark]=themes[kind]
+ P.r(0,0,w,h,base)
+ for(let i=-1;i<18;i++){
+   const a=(i+.6)*TAU/16+.04*sin(z)
+   p([88,60,88+w*cos(a),60+w*sin(a),88+w*cos(a+.18),60+w*sin(a+.18)],light)
+ }
+ for(let i=0;i<6;i++)for(let j=0;j<15;j++){
+   const k=3-floor((i+j/2)*.29)
+   if(k>0){
+     P.r(j*5-1,i*5-1,k,k,dark)
+     P.r(w-1-j*5,h-1-i*5,k,k,dark)
+   }
+ }
+ function star(x,y,d,color){
+   const n=max(2,round(d))
+   p([x,y-n,x+round(n*.31),y-round(n*.31),x+n,y,x+round(n*.31),y+round(n*.31),x,y+n,x-round(n*.31),y+round(n*.31),x-n,y,x-round(n*.31),y-round(n*.31)],color,ink)
+   q(x,y,max(1,n-3),white)
+ }
+ function rays(x,y,s){
+   for(let n=0;n<3;n++){
+     const u=n*4
+     p([x+u*s,y+u,x+(u+3)*s,y+u-8,x+(u+6)*s,y+u-7],yellow,ink)
+   }
+ }
+ if(kind==='line'){
+   // 斜线经过三张亮牌，光点按拍子向前跳。
+   const ty=round(2*sin(z))
+   for(let m=0;m<3;m++)for(let n=0;n<3;n++){
+     const win=m===2-n,j=n*3+m,hit=sin(clamp(fract(t*.5+.11*n)*3)*PI)
+     const x=43+31*m+3*n,y=13+n*30-m*2+ty-(win?round(3*hit):0)
+     r(x+3,y+4,25,26,dark);r(x+1,y+2,25,26,ink)
+     r(x,y,24,26,ink);r(x+2,y+2,20,22,win?yellow:white)
+     row(x+2,y+2,20,white)
+     row(x+2,y+23,20,win?'#f0961c':'#ae9efb')
+     if(win)star(x+12,y+13,7+2*hit,white)
+     else{
+       r(x+5,y+8,14,8,ink);r(x+7,y+7,11,10,ink);r(x+7,y+17,3,3,ink)
+       for(let k=0;k<3;k++)r(x+8+3*k,y+11,2,2,white)
+     }
+   }
+   for(const [x,y] of [[22,86],[77,52],[105,22],[132,-8]]){
+     const a=x===22?40:18,b=y+ty+17
+     l(x,b,x+a,b-a,ink);l(x,b+1,x+a,b-a+1,yellow);l(x,b+2,x+a,b-a+2,yellow);l(x,b+3,x+a,b-a+3,ink)
+   }
+   const f=fract(t*.5),spark=round(112*f)
+   q(32+spark,97-spark*.8+ty,6,'#fffcb0',white)
+   star(27,32+ty,7+sin(2*z),yellow);star(146,71-ty,8-sin(z*2),yellow)
+   rays(140,27-ty,1)
+ }else if(kind==='shift'){
+   const type={C:[14,17,16,16,16,17,14],A:[14,17,17,31,17,17,17],U:[17,17,17,17,17,17,14],P:[30,17,17,30,16,16,16]}
+   function tile(x,y,letter,paper,shadow){
+     r(x+4,y+6,34,37,ink);r(x+2,y+4,34,37,ink)
+     r(x,y,35,39,ink);r(x+2,y+4,31,33,shadow);r(x+2,y+2,31,30,paper);row(x+2,y+2,31,white)
+     row(x+2,y+32,31,ink);r(x+4,y+4,3,2,white)
+     type[letter].forEach((v,j)=>{for(let i=0;i<5;i++)if(v&(16>>i))r(x+10+3*i,y+7+3*j,3,3,ink)})
+   }
+   const shift=fract(t/2),jump=round(32*sin(PI*shift)**4),mid=shift>.5?'U':'A'
+   p([8,86,163,86,176,102,0,102],dark)
+   for(let i=-1;i<9;i++){
+     const x=i*23-round(23*fract(t))
+     l(x,86,x-10,102,base)
+   }
+   r(0,102,176,2,ink);r(0,104,176,3,shine)
+   for(let i=0;i<4;i++){row(33-i*5,38+i*8,18,white);row(126+i*5,31+i*9,17,white)}
+   o(88,88,59,4,ink)
+   tile(26,47,'C',white,'#bcacff');tile(112,47,'P',white,'#bcacff')
+   for(const x of [74,83,94])l(x,80,x,74-jump,dark)
+   tile(69,42-jump,mid,yellow,'#ff9738')
+   const by=round(2*cos(2*z))
+   p([53,40+by,42,40+by,42,30+by,34,30+by,47,16+by,60,30+by,53,30+by],purple,ink)
+   p([128,14-by,138,14-by,138,24-by,145,24-by,133,38-by,121,24-by,128,24-by],coral,ink)
+   star(21,37-by,6,white);star(152,67+by,7,yellow)
+ }else{
+   // 两封带有同一枚火花印记的信。镜片跟随鼠标悬停时的节拍移动。
+   function mail(x,y,bg){
+     r(x+4,y+5,74,43,dark)
+     r(x,y,73,44,ink);r(x+2,y+2,69,40,bg)
+     p([x+2,y+41,x+36,y+14,x+70,y+41],white,ink)
+     p([x+2,y+3,x+36,y+29,x+70,y+3],white,ink)
+     r(x+30,y+21,13,12,ink);r(x+32,y+23,9,8,purple);q(x+36,y+26,3,white)
+   }
+   const dy=round(3*sin(z))
+   mail(28,14+dy,'#ffd494');mail(45,49-dy,'#ffe98b')
+   const x=110+round(6*cos(z)),y=45+round(4*sin(z*2))
+   p([x+12,y+21,x+23,y+11,x+52,y+41,x+40,y+53],ink,ink)
+   p([x+17,y+22,x+23,y+16,x+47,y+41,x+40,y+48],purple,ink)
+   l(x+28,y+22,x+45,y+39,'#b8acff')
+   o(x,y+2,30,30,ink);o(x,y,28,28,yellow);o(x,y,23,23,ink);o(x,y,21,21,'#4ee6ed')
+   o(x-3,y-3,17,17,'#b3fff3');r(x-8,y-10,16,13,ink);r(x-5,y-13,10,19,ink)
+   r(x-4,y-8,8,7,white);r(x-10,y+11,20,3,ink)
+   l(x-14,y-8,x-6,y-16,white);l(x-14,y-7,x-5,y-16,white)
+   star(x+21,y-15,6+2*sin(2*z),white)
+   star(23,70-dy,7,yellow);rays(33,87,-1)
+ }
+ for(let j=0;j<12;j++){
+   const x=j%2?10+j*23%26:141+j*13%29,y=8+j*17%92+round(sin(z*2+j)*3)
+   q(x,y,1+round(1+cos(2*z+j)),j%3?white:shine)
+ }
+ P.flush()
+}
+// 粒子以弹出的控件为坐标原点，离开弹窗或暂停时立即释放画布任务。
+function arcadeBurst(canvas){
+ const ctx=canvas.getContext('2d')
+ let frame=0,particles=[]
+ function stop(){
+   if(frame)cancelAnimationFrame(frame)
+   frame=0;particles=[];ctx.clearRect(0,0,canvas.width,canvas.height)
+ }
+ function draw(now){
+   frame=0
+   if(!playing||!$('arcade').open||document.hidden){stop();return}
+   ctx.clearRect(0,0,canvas.width,canvas.height)
+   const rect=canvas.getBoundingClientRect()
+   particles=particles.filter(b=>now<b.end)
+   for(const b of particles){
+     const f=(now-b.born)/(b.end-b.born)
+     if(f<0)continue
+     const x=round(b.x*rect.width+b.dx*(1-(1-f)**2.2)),y=round(b.y*rect.height+b.dy*f+b.drop*f*f)
+     const d=b.size
+     ctx.globalAlpha=clamp((1-f)*3)
+     ctx.fillStyle=b.color
+     if(b.star){
+       ctx.fillRect(x-d*1.5,y-d*.4,d*3,d*.8)
+       ctx.fillRect(x-d*.4,y-d*1.5,d*.8,d*3)
+       ctx.fillStyle='#fffde9';ctx.fillRect(x-d/2,y-d/2,d,d)
+     }else{
+       ctx.save();ctx.translate(x,y);ctx.rotate(f*b.spin)
+       ctx.fillRect(-d*.45,-d*.74,d,1.5*d);ctx.restore()
+     }
+   }
+   ctx.globalAlpha=1
+   if(particles.length)frame=requestAnimationFrame(draw)
+ }
+ function fire(target,color,major=false,delay=0){
+   if(!playing||!target?.isConnected||document.hidden)return
+   const box=canvas.getBoundingClientRect(),origin=target.getBoundingClientRect()
+   if(box.width<1||box.height<1)return
+   const dpr=min(2,devicePixelRatio||1)
+   if(canvas.width!==round(box.width*dpr)||canvas.height!==round(box.height*dpr)){
+     canvas.width=round(box.width*dpr);canvas.height=round(box.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)
+   }
+   const x=(origin.left+origin.width/2-box.left)/box.width,y=(origin.top+origin.height*.5-box.top)/box.height
+   const now=performance.now()+delay,span=min(box.width*.42,major?270:103)
+   const palette=[color,'#ffcb26','#6445fa','#ff596a','#00bcae','#1d192b']
+   const count=major?64:23
+   for(let i=0;i<count;i++){
+     const phase=(i+Math.random())*TAU/count,r=(.42+.6*Math.random())*span
+     const born=now+Math.random()*65
+     particles.push({born,end:born+400+(major?520:200)*Math.random(),x,y,dx:cos(phase)*r,dy:sin(phase)*r*.93-r*.69,
+       drop:r*(.91+Math.random()*.5),size:3+floor(Math.random()*6),star:i%4===0,spin:i%2?-8:11,color:palette[i%palette.length]})
+   }
+   if(!frame)frame=requestAnimationFrame(draw)
+ }
+ return {fire,stop}
+}
+
+;
+const arcadeCore=makeArcadeCore(cards,arcadeCases,drawWords)
+function installArcade(){
+ const modal=$('arcade'),arena=$('arena'),scroll=$('arcScroll'),guide=$('arcGuide')
+ const logic=arcadeCore,fx=arcadeBurst($('arcFx'))
+ const details={
+   line:{name:'FLIP LINE',cn:'翻牌连线',tone:'#7451f6',key:'line',ico:'arcStar',action:'点选卡背，拼出句中缺少的单词。',rules:['横、竖或对角连成三张即可结算，还可以继续清盘。独立答对得金星，重试或提示得银星。','答错会暂时锁住这一格，先去试两格。没有其他可选卡时可直接重试。','优先复习已得的到期词和错词。已收 3–8 张时先连一排，少于 3 张时开放九格体验局。']},
+   shift:{name:'WORD SHIFT',cn:'变字接龙',tone:'#13c8ad',key:'shift',ico:'arcFlag',action:'选一个字母，换掉它。',rules:['根据句意选一条路线，点选要改的位置，再点新字母，也能把字母直接拖到要改的位置。每步只换一个字母。','岔路都能到达终点。选中的路线决定这一站需要拼出的单词。','到终点后，收起整条路线，换一句完整拼出刚才经过的一个词。']},
+   double:{name:'DOUBLE TAKE',cn:'一词双面',tone:'#ff696d',key:'double',ico:'arcTick',action:'找出能填入同一个词的两句。',rules:['点选两句话，或从右侧方框拖线连接两句。确认配对后写出两句共用的那个单词。','同一个单词可以表示不同的意思。答对后可以对照两个义项和第三句的原词。','每局三案。点「看译文」能获得中文提示，成绩会按辅助作答记录。']}
+ }
+ const icon=(symbol,cls='')=>'<svg class="'+cls+'" aria-hidden="true"><use href="#'+symbol+'"/></svg>'
+ const pad=n=>String(n).padStart(2,'0')
+ const starBar=n=>'<span class="arcStars" aria-label="'+n+' 星">'+[1,2,3].map(i=>icon('arcStar',i<=n?'lit':'')).join('')+'</span>'
+ const button=(id,label,cls='arcGo',extra='')=>'<button type="button" class="'+cls+'" data-do="'+id+'" '+extra+'>'+label+'</button>'
+ const markGap=(text,w)=>text.split('_').join(w?'<mark>'+(text.startsWith('_')?w[0].toUpperCase()+w.slice(1):w)+'</mark>':'<span class="arcGap">_____</span>')
+ const hintText=(w,version)=>vocabularyTask(byWord.get(w),'spell',version)
+ const mode=()=>roundState?.kind
+ const userData=()=>{
+   const data=quests.store.read().arcade
+   return logic.valid(data)?JSON.parse(JSON.stringify(data)):logic.blank()
+ }
+ let roundState=null,finale=null,answerMode='keys',letterIndex=-1,change='',picked=[],tray=[],resetKind=null,paintId=0,miniCache=new Map()
+ let art=null,covers=[],lastPaint=-100,clock=0,wordField=null
+ function save(){
+   if(!roundState||finale)return
+   const profile=userData()
+   profile[mode()].run=roundState
+   quests.store.writeArcade(profile)
+ }
+ function say(text){$('arcStatus').textContent=text}
+ function drawMotion(ms,force=false){
+   paintId=0
+   if(!modal.open||guide.open||document.hidden)return
+   if(force||ms-lastPaint>(art?34:76)){
+     if(lastPaint>0&&playing)clock+=clamp((ms-lastPaint)/1000,0,.12)
+     lastPaint=ms
+     if(art&&!art.back)art.draw(clock%8)
+     for(const cover of covers)drawArcadeCover(cover,cover.dataset.illustration,clock)
+   }
+   if(playing&&(art||covers.length))paintId=requestAnimationFrame(drawMotion)
+ }
+ function motionView(){
+   cancelAnimationFrame(paintId);lastPaint=-100
+   if(!playing)fx.stop()
+   option('arcMotion',playing,playing?'pause':'play',playing?'暂停动效':'播放动效')
+   if(modal.open)drawMotion(performance.now(),true)
+ }
+ function clean(){
+   stopDrag()
+   cancelAnimationFrame(paintId);paintId=0;fx.stop()
+   for(const anim of arena.getAnimations?.({subtree:true})||[])anim.cancel()
+   art=null;covers=[];wordField=null;change='';letterIndex=-1;picked=[];tray=[]
+   clock=0;lastPaint=-100
+ }
+ function layout(html,step,kind){
+   clean()
+   modal.dataset.kind=kind||'menu'
+   modal.dataset.step=step
+   modal.style.setProperty('--toneArc',kind?details[kind].tone:'#5332f0')
+   $('arcTitle').textContent=kind?details[kind].name:'PLAY'
+   $('arcCN').textContent=kind?details[kind].cn:'游戏'
+   $('arcLogo').style.display=kind?'none':''
+   $('arcBack').hidden=!kind
+   arena.innerHTML=html
+   scroll.scrollTop=0
+ }
+ function focusOn(el){el?.focus({preventScroll:true})}
+ function cardPhoto(w){
+   if(!miniCache.has(w)){
+     const c=byWord.get(w)
+     if(miniCache.size>=16)miniCache.delete(miniCache.keys().next().value)
+     miniCache.set(w,picture(c,1))
+   }
+   const image=miniCache.get(w),copy=plate(360,504,1)
+   copy.getContext('2d').drawImage(image,0,0)
+   copy.setAttribute('aria-hidden','true')
+   return copy
+ }
+ function showArt(w,host){
+   if(!host)return
+   const card=byWord.get(w)
+   art=createCard(card,true,true)
+   const node=art,el=node.slot
+   clock=playing&&card.greeting?0:printFrame[w]??5.22
+   el.setAttribute('aria-label','翻转 '+w+' 词卡')
+   el.onclick=()=>{
+     labelCard(node,!node.back);signal('flip')
+     if(playing&&card.greeting&&!node.back)clock=0
+     el.setAttribute('aria-label','翻转 '+w+' 词卡')
+   }
+   if(matchMedia('(hover:hover)').matches){
+     el.onpointermove=e=>{
+       if(!playing||node.back)return
+       const r=el.getBoundingClientRect()
+       setDepth(node,clamp((e.clientX-r.x)/r.width-.5,-.5,.5)*1.15,clamp((e.clientY-r.y)/r.height-.5,-.5,.5)*1.15)
+     }
+     el.onpointerleave=()=>setDepth(node,0,0)
+   }
+   host.append(el)
+ }
+ function lobby(){
+   const profile=userData()
+   roundState=finale=null
+   const games=logic.kinds.map((k,j)=>{
+     const item=details[k],r=profile[k],saved=r.run
+     const label=saved?'RESUME <b>继续</b>':'START <b>开始</b>'
+     const progress=saved?pad(saved.answers.length)+' / '+pad(k==='line'?saved.cells.length:k==='double'?3:saved.limit):''
+     const best=saved?progress:r.wins?'BEST '+String(r.best).padStart(4,'0'):['3 × 3','A → B','× 3'][j]
+     return '<div class="cart cart-'+k+'"><button class="pickGame" data-do="start" data-kind="'+k+'" aria-label="'+item.name+' '+item.cn+(saved?' 继续':' 开始')+'">'+
+       '<span class="cartArt"><canvas data-illustration="'+k+'" aria-hidden="true"></canvas><span class="cartId">0'+(j+1)+'</span></span>'+
+       '<span class="cartText"><strong>'+item.name+'</strong><b>'+item.cn+'</b><span class="cartBest">'+best+starBar(r.stars)+'</span>'+
+       '<span class="cartGo">'+icon(saved?'play':'rt')+label+'</span></span></button>'+
+       (saved?button('new',icon('repeat'),'cartReset','aria-label="重新开始'+item.cn+'" data-kind="'+k+'"'):'')+'</div>'
+   }).join('')
+   layout('<div id="cartList">'+games+'</div>','menu')
+   covers=[...arena.querySelectorAll('[data-illustration]')]
+   motionView()
+   say('选择游戏')
+ }
+ function begin(kind,fresh=false){
+   const data=userData(),rec=data[kind]
+   const today=daysKey(new Date()),st=quests.store,raw=st.read()
+   const owned=study.list('owned')
+   const priority=owned.filter(c=>{
+     const mem=st.recall(c.w,study.earnedAt(c))
+     return mem?.due<=today||mem?.rough||raw.mistakes[c.w]
+   }).map(c=>c.w)
+   const previous=rec.run
+   const previousWord=previous?.path?.[0]||previous?.cells?.[0]?.w||previous?.targets?.[0]||''
+   roundState=!fresh&&previous?previous:logic.start(kind,data,owned.map(c=>c.w),priority,previousWord)
+   finale=null;answerMode='keys'
+   save();render()
+   signal('enterGame',logic.kinds.indexOf(kind))
+ }
+ function scoreboard(){
+   const r=roundState,n=r.answers.length
+   const total=mode()==='line'?r.cells.length:mode()==='double'?3:r.limit
+   const step=mode()==='line'?(r.trial?'体验局':'翻牌'):mode()==='double'?'案件':'接龙'
+   const progress=Array.from({length:total},(_,i)=>'<i class="'+(i<n?r.answers[i].assisted?'silver':'gold':'')+'"></i>').join('')
+   return '<div class="arcHud"><div class="arcCount">'+step+'　'+pad(n)+' / '+pad(total)+'</div><div class="arcMeter" aria-hidden="true">'+progress+'</div>'+
+    (r.combo>1?'<span class="arcCombo" aria-label="'+r.combo+' 连击">×'+r.combo+'</span>':'')+
+    '<span class="arcScore" aria-label="得分 '+r.score+'">'+icon('arcStar')+String(r.score).padStart(4,'0')+'</span></div>'
+ }
+ function sampleBox(w,v){
+   const task=hintText(w,v)
+   return '<div class="arcExample" lang="en">'+markGap(task.parts.join(''))+'</div><span class="arcTrans">'+task.cn+(writingStyles[w]?' · '+writingStyles[w]:'')+'</span>'
+ }
+ function answerBox(w){
+   const useTray=answerMode==='tiles'&&w.length>1
+   const options=w.length>1?'<div class="arcEntryMode">'+button('keys','键入','','aria-pressed="'+!useTray+'"')+button('tiles','拼字','','aria-pressed="'+useTray+'"')+'</div>':''
+   return '<div class="arcTools">'+options+button('hint',icon('arcHint')+'提示','arcLight')+'</div>'+
+    '<div id="arcEntry"><input id="arcAnswer" type="text" inputmode="text" lang="en" enterkeyhint="done" aria-label="拼出英文单词" autocapitalize="'+(w==='China'?'words':'none')+'" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="32" placeholder="输入单词" '+(useTray?'readonly':'')+'>'+
+    button('undo','⌫','arcUndo','aria-label="删除末尾字母"'+(useTray?'':' hidden'))+'</div>'+
+    '<div id="arcKeys" '+(useTray?'':'hidden')+'></div><div id="arcNote" role="status"></div>'+
+    '<div class="arcActions">'+button('pass','想不起来','arcText')+button('submit','CHECK <b>确认</b> '+icon('rt'))+'</div>'
+ }
+
+ function answerSetup(w){
+   wordField=$('arcAnswer')
+   if(!wordField)return
+   const group=$('arcKeys')
+   if(!group.hidden){
+     const extra=drawWords([...'abcdefghijklmnopqrstuvwxyz'].filter(k=>!w.toLowerCase().includes(k)),w.length<5?3:2)
+     tray=drawWords([...w,...extra],w.length+extra.length)
+     if(tray.join('').startsWith(w))tray.reverse()
+     group.innerHTML=tray.map((k,j)=>button('letter',k,'arcKey','data-index="'+j+'"')).join('')
+     roundState.help=true
+     save()
+   }else{
+     let lastKey=-100
+     wordField.oninput=e=>{
+       const now=performance.now()
+       if(e.isComposing||!wordField.value||now-lastKey<68)return
+       lastKey=now
+       signal('tap',wordField.value.length)
+     }
+   }
+   if(roundState.hint)showHint(w)
+   if(!wordField.readOnly)focusOn(wordField)
+   else focusOn(group.firstElementChild)
+ }
+ function showHint(w){
+   const text=w.length===1?'一个字母':roundState.hint===1?'首字母 '+w[0]+'　·　共 '+w.length+' 个字母':
+     [...w].map((v,i)=>i%2?'_':v).join(' ')
+   if($('arcNote'))$('arcNote').textContent=text
+ }
+ function addLetter(i){
+   if(!wordField||!wordField.readOnly||!tray[i]||picked.includes(i)||picked.length>=logic.word(roundState).length)return
+   picked.push(i);wordField.value+=tray[i]
+   $('arcKeys').children[i].disabled=true
+   signal('tap',picked.length)
+ }
+ function undo(){
+   if(!picked.length)return
+   $('arcKeys').children[picked.pop()].disabled=false
+   wordField.value=wordField.value.slice(0,-1);signal('tap')
+ }
+ function labelStep(text){return '<div class="arcStep">'+text+'</div>'}
+ function lineGame(){
+   const r=roundState,rows=logic.won(r),short=r.cells.length===3
+   const lit=new Set(rows.flat())
+   const slots=r.cells.map((cell,i)=>{
+     const solved=!!cell.medal,open=r.stage==='pick'&&logic.selectable(r,i)
+     const current=r.slot===i,wait=!solved&&!logic.selectable(r,i)
+     const label=solved?cell.w+' 已翻开':(i+1)+' 号位'+(wait?' 暂时锁定':'')
+     const glyph=solved?'<span class="slotFace"></span><i class="medal m'+cell.medal+'">'+icon('arcStar')+'</i>':
+       '<span class="slotBack"><b>'+(wait?cell.wait:'?')+'</b></span><i class="posNum">'+(i+1)+'</i>'
+     const classes='flipSlot'+(current?' isTurn':'')+(wait?' cooling':'')+(solved?' cleared':'')+(lit.has(i)?' linked':'')
+     return button('pick',glyph,classes,'data-index="'+i+'" aria-label="'+label+'" style="--i:'+i+'"'+(open?'':' disabled'))
+   }).join('')
+   const lines=rows.map(([a,,b])=>{
+     const x=i=>i%3*2+1,y=i=>floor(i/3)*2+1
+     return '<line x1="'+x(a)+'" y1="'+y(a)+'" x2="'+x(b)+'" y2="'+y(b)+'"/>'
+   }).join('')
+   const board='<div class="gridMat"><div id="playBoard" class="'+(short?'shortRow':'')+'" role="group" aria-label="选择卡位">'+slots+
+     '<svg class="winLines" aria-hidden="true" viewBox="0 0 6 '+(short?2:6)+'" preserveAspectRatio="none">'+lines+'</svg></div></div>'
+   let side=''
+   if(r.stage==='pick'){
+     side='<div class="lineIntro"><div class="lineEmblem" aria-hidden="true">'+Array.from({length:9},(_,i)=>'<i>'+(i%4===0?icon('arcStar'):'')+'</i>').join('')+'</div>'+
+       '<strong>'+(rows.length?'KEEP GOING':'PICK A CARD')+'</strong><p>'+(short?'选一格，翻开三张卡':'选一格，连成一条线')+'</p>'+
+       (rows.length?button('finish','结算 · '+rows.length+' 线','arcAlt'):'')+'</div>'
+   }else if(r.stage==='ask'){
+     side=labelStep('NO. '+pad(r.slot+1)+'　拼出缺少的单词')+sampleBox(logic.word(r),r.version)+answerBox(logic.word(r))
+   }else side=feedback()
+   return '<div class="playSplit lineLayout">'+board+'<div class="playSide">'+side+'</div></div>'
+ }
+ function shiftGame(){
+   const r=roundState,success=r.stage==='hit'
+   if(r.stage==='recall'||r.recall&&r.stage==='miss'){
+     if(r.stage==='miss')return '<div class="soloPanel">'+feedback()+'</div>'
+     return '<div class="soloPanel">'+labelStep(icon('arcFlag')+' FINAL　完整拼写')+sampleBox(r.recall,r.version)+answerBox(r.recall)+'</div>'
+   }
+   const w=r.path.at(-1),target=logic.word(r)
+   const path=Array.from({length:r.limit},(_,i)=>{
+     const v=r.path[i]
+     return '<div class="waypoint'+(v?' reached':'')+(i===r.path.length-1?' currentPoint':'')+'" style="--i:'+i+'">'+(v?'<span data-photo="'+v+'"></span>':i===r.limit-1?icon('arcFlag'):'?')+'</div>'
+   }).join('')
+   const rail='<div class="arcTrack" aria-label="接龙路线">'+path+'</div>'
+   if(['hit','miss'].includes(r.stage))return rail+'<div class="shiftPrize">'+feedback()+'</div>'
+   const choices=r.options.map((v,i)=>{
+     const text=hintText(v,r.version)
+     return button('fork','<i>'+String.fromCharCode(65+i)+'</i><span>'+markGap(text.parts.join(''))+'<b>'+text.cn+'</b></span>','arcFork','data-index="'+i+'" aria-pressed="'+(r.choice===i)+'"')
+   }).join('')
+   const cls=r.options.length>1?'选路线，换一个字母':'只换一个字母'
+   const blocks=Array.from(w,(letter,i)=>button('spot',letter,'swapTile','data-index="'+i+'" aria-label="第 '+(i+1)+' 个字母 '+letter+'" aria-pressed="false"')).join('')
+   return rail+'<div class="playSplit shiftLayout"><div class="routeSide">'+labelStep(icon('arcFlag')+' '+cls)+'<div class="forkList">'+choices+'</div></div>'+
+     '<div class="editSide"><div id="swapWord" aria-label="选择要替换的字母">'+blocks+'</div><div id="swapChoices"></div><div id="arcNote" role="status">点位置或拖入字母</div>'+
+     '<div class="arcActions">'+button('hint',icon('arcHint')+'提示','arcAlt')+button('swap','SHIFT <b>变字</b> '+icon('rt'),'arcGo','disabled')+'</div></div></div>'
+ }
+ function setupShift(){
+   if(!$('swapWord'))return
+   const r=roundState,w=r.path.at(-1)
+   const alphabet=[...'abcdefghijklmnopqrstuvwxyz'],key=logic.word(r).split('').find((l,i)=>l!==w[i])
+   const options=[key,...drawWords(alphabet.filter(c=>c!==key),7)]
+   $('swapChoices').innerHTML=drawWords(options,8).map(c=>button('change',c,'arcKey','data-key="'+c+'" aria-pressed="false"')).join('')
+   if(r.hint)shiftHint()
+   else focusOn($('swapWord').firstElementChild)
+ }
+ function shiftHint(){
+   const r=roundState,w=r.path.at(-1),target=logic.word(r)
+   const i=[...w].findIndex((a,j)=>a!==target[j])
+   setSpot(i)
+   $('arcNote').textContent=r.hint>1?'换成字母 '+target[i].toUpperCase():'替换第 '+(i+1)+' 个字母'
+   $('swapWord').children[i].classList.add('hintKey')
+ }
+ function setSpot(i){
+   if(!$('swapWord')||i<0||i>=roundState.path.at(-1).length)return
+   letterIndex=i;change=''
+   showEdit()
+   $('arcNote').textContent='选一个新字母'
+   signal('arcPick',i)
+ }
+ function replaceLetter(l){
+   if(letterIndex===-1){notice('请先选要换的位置');return}
+   if(l===roundState.path.at(-1)[letterIndex]){notice('这个字母和原来相同');return}
+   change=l;showEdit()
+   const el=$('swapWord').children[letterIndex]
+   pulse(el)
+   $('arcNote').textContent=roundState.path.at(-1)[letterIndex]+' → '+l
+   signal('tap',letterIndex+2)
+ }
+ function showEdit(){
+   for(const [i,el] of [...$('swapWord').children].entries()){
+     el.setAttribute('aria-pressed',String(i===letterIndex))
+     el.textContent=i===letterIndex&&change?change:roundState.path.at(-1)[i]
+     el.classList.toggle('replaced',i===letterIndex&&!!change)
+   }
+   for(const el of $('swapChoices').children)el.setAttribute('aria-pressed',String(el.dataset.key===change))
+   arena.querySelector('[data-do=swap]').disabled=!change
+ }
+ function doubleGame(){
+   const r=roundState,w=logic.word(r)
+   if(['miss','hit'].includes(r.stage))return '<div class="casePrize">'+feedback()+'</div>'
+   const {clues}=arcadeCases[w],pair=r.stage==='pair'
+   const notes=r.order.map((k,i)=>{
+     if(!pair&&k===2)return ''
+     const [en,zh]=clues[k],selected=r.marked.includes(k)
+     return button('note','<i>'+String.fromCharCode(65+i)+'</i><span class="evidence">'+markGap(en)+(r.translate?'<b>'+zh+'</b>':'')+'</span><span class="ticketMark">' +icon('arcTick')+'</span>','caseNote','aria-pressed="'+selected+'" data-index="'+k+'" style="--i:'+i+'"'+(!pair?' disabled':''))
+   }).join('')
+   const stamp=pair?'<span id="pairCount">'+r.marked.length+' / 2</span>':'<span class="linkOK">'+icon('arcTick')+' LINKED</span>'
+   return '<div class="caseDesk '+(pair?'picking':'writing')+'"><div class="caseLead">'+labelStep(pair?'选出共用一个词的两句':'拼出两句共用的词')+stamp+'</div>'+
+     '<div id="arcNotes">'+notes+'<svg aria-hidden="true" class="noteWire"><path/></svg></div>'+(pair?'<div id="arcNote" role="status"></div><div class="arcActions">'+
+       button('translation',r.translate?'收起译文':'看译文','arcAlt')+button('join','LINK <b>配对</b> '+icon('rt'),'arcGo',r.marked.length!==2?'disabled':'')+'</div>':answerBox(w))+'</div>'
+ }
+
+ function feedback(){
+   const r=roundState,w=logic.word(r),card=byWord.get(w),ok=r.stage!=='miss',isLine=r.stage==='line'
+   const last=r.answers.at(-1),which=r.kind
+   const badge=ok?(isLine?'LINE!':last.assisted?'NICE!':r.combo>=3?'COMBO!':'GREAT!'):'TRY AGAIN'
+   const heading='<div class="replyScore '+(ok?'':'arcMiss')+'"><strong>'+badge+'</strong>'+(ok?'<span>+'+last.points+'</span>':'')+'</div>'
+   let body='',actions=''
+   if(which==='double'){
+     const {clues,other}=arcadeCases[w]
+     body='<div class="caseAnswer">'+clues.map(([en,zh,meaning],i)=>{
+       const name=i===2?other:w
+       return '<div class="'+(i===2?'decoy':'')+'"><b>'+String.fromCharCode(65+r.order.indexOf(i))+' · '+name+'　'+meaning+'</b><div lang="en">'+markGap(en,name)+'</div><span>'+zh+'</span></div>'
+     }).join('')+'</div>'
+   }else{
+     const task=hintText(w,r.version)
+     const changed=which==='shift'&&!r.recall
+     let route=''
+     if(changed){
+       const a=r.path.at(ok?-2:-1)
+       route='<div class="solvedShift">'+a+' → '+[...w].map((c,i)=>c===a[i]?c:'<mark>'+c+'</mark>').join('')+'</div>'
+     }
+     body=route+'<div class="arcExample">'+markGap(task.parts.join(''),w)+'</div><div class="arcTrans">'+task.cn+'</div>'
+   }
+   if(isLine){
+     const more=r.answers.length<r.cells.length
+     actions=(more?button('finish','结算','arcAlt'):'')+button(more?'next':'finish',more?'继续清盘':'CLEAR <b>结算</b>')
+   }else{
+     const lastStep=ok&&(which==='double'?r.answers.length===3:which==='shift'?r.recall:r.answers.length===r.cells.length)
+     actions=button('next',lastStep?'FINISH <b>结算</b>':!ok&&which!=='line'?'RETRY <b>重试</b>':which==='shift'&&r.path.length===r.limit?'FINAL <b>默写</b>':'NEXT <b>继续</b> '+icon('rt'))
+   }
+   const unit=which==='line'&&ok?'':'<div id="arcReveal"></div>'
+   const label=which==='double'?'':('<div class="replyWord"><b>'+w+'</b><span>'+card.label+'</span></div>')
+   return '<div class="arcFeedback '+(unit?'withArt':'')+'">'+unit+'<div class="arcExplain">'+heading+label+body+
+     '<div class="arcActions">'+actions+'</div></div></div>'
+ }
+ function pulse(el,wrong=false){
+   if(!playing||!el||!el.animate)return
+   const frames=wrong?['0','-5px','5px','-3px','3px','0'].map(x=>({translate:x+' 0'})):[{scale:'1'},{scale:'1.15',rotate:'-4deg'},{scale:'1'}]
+   el.animate(frames,{duration:wrong?300:225,easing:'steps(7)'})
+ }
+ function notice(text){
+   $('arcNote').textContent=text
+   pulse($('arcNote'),true);signal('miss')
+ }
+ function render(special=false){
+   const r=roundState,k=r.kind,stage=r.stage
+   const page=k==='line'?lineGame():k==='shift'?shiftGame():doubleGame()
+   layout(scoreboard()+page,stage,k)
+   for(const el of arena.querySelectorAll('[data-photo]'))el.append(cardPhoto(el.dataset.photo))
+   if(k==='line'){
+     for(const el of arena.querySelectorAll('.slotFace')){
+       const i=+el.parentElement.dataset.index,w=r.cells[i].w
+       if(i===r.slot){
+         const c=byWord.get(w)
+         art=createCard(c,false,true)
+         clock=playing&&c.greeting?0:printFrame[w]??5.22
+         el.classList.add('liveFace')
+         el.append(...art.slot.childNodes)
+       }else el.append(cardPhoto(w))
+     }
+     if(stage==='pick')focusOn(arena.querySelector('.flipSlot:enabled'))
+   }
+   if($('arcReveal'))showArt(logic.word(r),$('arcReveal'))
+   if($('arcAnswer'))answerSetup(logic.word(r))
+   if(k==='shift')setupShift()
+   if(k==='double')connectNotes()
+   if(stage==='pair')focusOn(arena.querySelector('.caseNote'))
+   if(stage==='hit'||stage==='miss'||stage==='line'){
+     const next=arena.querySelector('[data-do=next]')||arena.querySelector('[data-do=finish]')
+     focusOn(next)
+     say((stage==='miss'?'正确词是 ':stage==='line'?'连线成功 ':'答对了 ')+logic.word(r))
+     if(special&&stage!=='miss'){
+       const major=stage==='line'
+       const target=arena.querySelector('.isTurn')||$('arcReveal')
+       fx.fire(target,details[k].tone,major,100)
+       if(major)for(const el of arena.querySelectorAll('.linked'))if(el!==target)fx.fire(el,'#ffda53',false,260)
+     }
+   }
+   motionView()
+ }
+ function submit(pass=false){
+   const r=roundState
+   if(!['ask','shift','recall'].includes(r.stage))return
+   const w=logic.word(r)
+   if(r.stage==='shift'){
+     if(letterIndex<0||!change)return
+     const candidate=[...r.path.at(-1)];candidate[letterIndex]=change
+     if(candidate.join('')!==w){
+       if(r.faults<2){
+         logic.mistake(r);save()
+         pulse($('swapWord'),true)
+         notice((r.path.at(-1)[letterIndex]===w[letterIndex]?'换一个位置试试':'位置正确，再换个字母')+'　·　'+candidate.join(''))
+         const combo=arena.querySelector('.arcCombo')
+         if(combo)combo.remove()
+         return
+       }
+       pass=true
+     }
+   }else if(!pass&&!wordField?.value.trim()){
+     notice('先输入英文单词');focusOn(wordField);return
+   }
+   if(!pass&&wordField&&r.kind!=='double'&&logic.alternative(w,r.version,wordField.value)){
+     r.help=true;r.hint=Math.max(r.hint,1);save()
+     $('arcNote').textContent='这句也说得通。要找的卡以 '+w[0]+' 开头，共 '+w.length+' 个字母。'
+     wordField.select()
+     signal('arcPick',3)
+     return
+   }
+   const correct=!pass&&(r.stage==='shift'||answerFits({step:'spell',answer:w},wordField.value))
+   const clue=!correct&&!pass&&wordField?spellingClue(w,wordField.value.trim()):''
+   if(!logic.respond(r,correct))return
+   save();render(true)
+   if(clue)arena.querySelector('.replyScore').after(create('span','arcCorrection',clue))
+   if(correct)signal(r.stage==='line'?'arcLine':r.kind==='shift'?'arcShift':r.kind==='double'?'arcSolve':'chain',Math.min(7,r.combo))
+   else signal('miss')
+ }
+ function finish(){
+   const r=roundState
+   if(finale||!r.answers.length||r.kind==='line'&&!logic.won(r).length)return
+   const data=userData()
+   finale=logic.settle(data,r)
+   quests.store.writeArcade(data)
+   resultPage()
+ }
+ function resultPage(previous=-1){
+   const r=roundState
+   const cards=r.answers.map((a,i)=>button('review','<span data-photo="'+a.w+'"></span><b>'+a.w+'</b>'+
+     '<span class="wonFlag m'+(a.assisted?1:2)+'">'+icon('arcStar')+'</span>','arcWon','style="--i:'+i+'" data-index="'+i+'" aria-label="回看 '+a.w+(a.assisted?'，用过提示或重试':'，独立答对')+'"')).join('')
+   const score=finale.high?'NEW BEST!':'ROUND CLEAR!'
+   const banner=r.kind==='line'?logic.won(r).length+' 条连线':r.kind==='shift'?'接龙完成':'案件解决'
+   layout('<div class="arcResult"><div class="resultTag">'+banner+'</div><h3>'+score+'</h3>'+starBar(finale.stars)+
+     '<div class="resultStats"><span>得分<b>'+r.score+'</b></span><span>独立答对<b>'+finale.pure+' / '+r.answers.length+'</b></span><span>最佳连击<b>×'+r.peak+'</b></span></div>'+
+     '<div class="wonGroup" style="--n:'+r.answers.length+'">'+cards+'</div><div class="arcActions">'+button('lobby','游戏大厅','arcAlt')+button('again',icon('repeat')+' PLAY AGAIN <b>再来一局</b>')+'</div></div>','result',r.kind)
+   for(const el of arena.querySelectorAll('[data-photo]'))el.append(cardPhoto(el.dataset.photo))
+   motionView()
+   if(previous!==-1){
+     focusOn(arena.querySelectorAll('.arcWon')[previous])
+     signal('arcNext')
+     return
+   }
+   focusOn(arena.querySelector('[data-do=again]'))
+   fx.fire(arena.querySelector('.arcResult h3'),details[r.kind].tone,true,70)
+   signal('arcWin',finale.stars)
+   say('完成，得分 '+r.score+'，独立答对 '+finale.pure+' 次')
+ }
+ function reviewCard(i){
+   if(!finale)return
+   const r=roundState,items=r.answers,a=items[i],c=byWord.get(a.w)
+   finale.index=i
+   const studyLine=([en,zh,sense])=>'<div><b>'+sense+'</b><div>'+markGap(en,c.w)+'</div><span>'+zh+'</span></div>'
+   const lines=mode()==='double'?arcadeCases[c.w].clues.slice(0,2):[0,1].map(v=>{
+     const clue=hintText(c.w,v)
+     return [clue.parts.join(''),clue.cn,v===a.version?'本题':'换个语境']
+   })
+   layout('<div class="roundReview"><div class="arcFeedback withArt"><div id="arcReveal"></div><div class="arcExplain">'+
+     '<div class="arcStep">'+pad(i+1)+' / '+pad(items.length)+'　'+(a.assisted?'提示或重试':'独立答对')+'　+'+a.points+'</div>'+
+     '<div class="replyWord"><b>'+c.w+'</b><span>'+c.label+'</span></div><div class="caseAnswer">'+lines.map(studyLine).join('')+'</div>'+
+     '<div class="arcActions">'+button('prior',icon('lt'),'arcAlt','aria-label="上一张"')+button('result','返回结算')+
+     button('later',icon('rt'),'arcAlt','aria-label="下一张"')+'</div></div></div></div>','review',mode())
+   showArt(c.w,$('arcReveal'));motionView();signal('flip');focusOn(arena.querySelector('[data-do=result]'))
+ }
+ function mark(index){
+   const r=roundState
+   if(r.stage!=='pair')return
+   const found=r.marked.indexOf(index)
+   if(found!==-1)r.marked.splice(found,1)
+   else{
+     if(r.marked.length===2)r.marked.shift()
+     r.marked.push(index)
+   }
+   for(const el of $('arcNotes').querySelectorAll('.caseNote'))el.setAttribute('aria-pressed',String(r.marked.includes(+el.dataset.index)))
+   $('pairCount').textContent=r.marked.length+' / 2'
+   arena.querySelector('[data-do=join]').disabled=r.marked.length!==2
+   $('arcNote').textContent=''
+   connectNotes();save();signal('arcPick',r.marked.length)
+ }
+ function join(){
+   const r=roundState
+   if(r.stage!=='pair'||r.marked.length!==2)return
+   const ok=logic.join(r)
+   if(!ok&&r.faults>=2){r.translate=true;r.help=true}
+   save();render()
+   if(ok){
+     signal('arcLink')
+     fx.fire(arena.querySelector('.linkOK'),details.double.tone)
+   }else{
+     const other=arcadeCases[logic.word(r)].clues[2]
+     notice(r.faults>1?'有一句的词义是「'+other[2]+'」':'这两句对不上，换一组试试')
+     pulse($('arcNotes'),true)
+   }
+ }
+ function advance(){
+   const r=roundState
+   if(!['line','hit','miss'].includes(r.stage))return
+   if(!logic.next(r)){finish();return}
+   answerMode='keys';save();render();signal('arcNext')
+ }
+
+ function rules(reset=null){
+   resetKind=reset
+   const k=reset||mode()
+   $('guideTitle').textContent=reset?'重新开始？':k?details[k].cn:'HOW TO PLAY · 玩法'
+   const lines=reset?['本局进度会被替换，历史最佳成绩保留。']:k?details[k].rules:[
+     '翻牌连线　拼对单词，翻出一整行、一列或一条对角线。',
+     '变字接龙　沿着语境线索，每次只换一个字母，最后完整默写。',
+     '一词双面　从三句中找出用同一个单词的两句，再写出它。']
+   $('guideText').innerHTML='<ol>'+lines.map(line=>'<li>'+line+'</li>').join('')+'</ol>'+
+     (reset?'':'<p>独立答对 +100，连续答对每次多得 20，单次最多 200。提示或重试后答对 +50。每条连线额外 +150。</p><p>成绩在游戏内单独记录。游戏不扣卡包，收卡仍需完成拆包练习。</p>')
+   $('guideReset').hidden=!reset
+   $('guideKeep').textContent=reset?'保留本局':'知道了'
+   guide.showModal();focusOn($('guideKeep'))
+   cancelAnimationFrame(paintId);fx.stop()
+ }
+ function show(){
+   if(!document.body.dataset.ready||modal.open||!document.body.classList.contains('home')||document.querySelector('dialog[open]'))return
+   modal.showModal();lobby();fitKeyboard()
+   focusOn(arena.querySelector('.pickGame'))
+   signal('arcMenu')
+ }
+ function leave(){
+   if(guide.open)guide.close()
+   if(!modal.open)return
+   clean();modal.close();arena.replaceChildren();miniCache.clear()
+   roundState=finale=null
+   focusOn($('playButton'))
+   signal('arcNext')
+ }
+ function back(){
+   if(modal.dataset.step==='review'){resultPage(finale.index);return}
+   const k=mode()
+   if(!k){leave();return}
+   lobby()
+   focusOn(arena.querySelector('[data-kind="'+k+'"]'))
+   signal('arcNext')
+ }
+ function fitKeyboard(){
+   if(!modal.open)return
+   const viewport=window.visualViewport
+   const compressed=!!(viewport&&viewport.scale===1&&viewport.height<innerHeight-90)
+   modal.classList.toggle('withKeyboard',compressed)
+   if(compressed){
+     modal.style.height=Math.floor(viewport.height)+'px'
+     modal.style.top=Math.round(viewport.offsetTop)+'px'
+     modal.style.margin='0 auto'
+     if(wordField&&document.activeElement===wordField){
+       const bottom=arena.querySelector('[data-do=submit]')?.getBoundingClientRect().bottom
+       if(bottom>scroll.getBoundingClientRect().bottom)scroll.scrollTop+=bottom-scroll.getBoundingClientRect().bottom+10
+     }
+   }else{
+     modal.style.removeProperty('height');modal.style.removeProperty('top');modal.style.removeProperty('margin')
+   }
+ }
+ // 触摸拖拽与逐项点击走同一个选择流程。信件右侧的连接点可拖动，其余区域保留纵向滚动。
+ let drag=null,skipClick=false
+ function connectNotes(pointer){
+   const notes=$('arcNotes')
+   if(!notes)return
+   const wire=notes.querySelector('.noteWire')
+   if(!wire)return
+   const nodes=pointer?[drag.source]:[...notes.querySelectorAll('.caseNote[aria-pressed=true]')]
+   if(!pointer&&nodes.length!==2){wire.style.display='none';return}
+   const right=notes.clientWidth+5
+   const center=el=>{const pin=el.querySelector('.ticketMark');return [el.offsetLeft+pin.offsetLeft+pin.offsetWidth/2+2,el.offsetTop+el.offsetHeight/2]}
+   const [x,y]=center(nodes[0]),[toX,toY]=pointer||center(nodes[1])
+   wire.style.display='block'
+   const d=pointer?'M'+x+' '+y+' Q'+(Math.max(x,toX)+28)+' '+(y+toY)/2+' '+toX+' '+toY:
+     'M'+x+' '+y+' H'+right+' V'+toY+' H'+toX
+   wire.querySelector('path').setAttribute('d',d)
+ }
+ function stopDrag(){
+   if(!drag)return
+   drag.source.classList.remove('dragging')
+   drag.target?.classList.remove('dropOver')
+   drag.ghost?.remove()
+   if(drag.source.hasPointerCapture(drag.pointer))drag.source.releasePointerCapture(drag.pointer)
+   drag=null;connectNotes()
+ }
+ arena.addEventListener('pointerdown',e=>{
+   skipClick=false
+   if(e.button!==0||!e.isPrimary||drag||!roundState)return
+   const source=e.target.closest('#swapChoices .arcKey,.caseDesk.picking .caseNote')
+   if(!source||source.disabled)return
+   const link=source.classList.contains('caseNote')
+   if(link&&e.pointerType!=='mouse'&&!e.target.closest('.ticketMark'))return
+   drag={source,link,pointer:e.pointerId,x:e.clientX,y:e.clientY,active:false}
+   source.setPointerCapture(e.pointerId)
+ })
+ arena.addEventListener('pointermove',e=>{
+   const a=drag
+   if(!a||a.pointer!==e.pointerId)return
+   if(!a.active){
+     if(hypot(e.clientX-a.x,e.clientY-a.y)<6)return
+     a.active=true;a.source.classList.add('dragging')
+     if(!a.link){
+       a.ghost=create('span','letterGhost',a.source.textContent)
+       a.ghost.setAttribute('aria-hidden','true');modal.append(a.ghost)
+     }
+     signal('arcPick',1)
+   }
+   const at=document.elementFromPoint(e.clientX,e.clientY)
+   const target=at?.closest(a.link?'.caseDesk.picking .caseNote':'#swapWord .swapTile')
+   a.target?.classList.remove('dropOver')
+   a.target=target!==a.source?target:null
+   a.target?.classList.add('dropOver')
+   if(a.link){
+     const rect=$('arcNotes').getBoundingClientRect()
+     connectNotes([e.clientX-rect.left,e.clientY-rect.top])
+   }else{
+     a.ghost.style.left=e.clientX+'px';a.ghost.style.top=e.clientY+'px'
+   }
+ })
+ arena.addEventListener('pointerup',e=>{
+   const a=drag
+   if(!a||a.pointer!==e.pointerId)return
+   stopDrag()
+   if(!a.active)return
+   skipClick=true
+   if(!a.target)return
+   if(a.link){
+     roundState.marked=[+a.source.dataset.index]
+     mark(+a.target.dataset.index)
+     fx.fire(a.target.querySelector('.ticketMark'),'#ff6672')
+   }else{
+     setSpot(+a.target.dataset.index)
+     replaceLetter(a.source.dataset.key)
+     fx.fire(a.target,'#13c8ad')
+   }
+ })
+ for(const type of ['pointercancel','lostpointercapture'])arena.addEventListener(type,e=>{if(e.pointerId===drag?.pointer)stopDrag()})
+ arena.addEventListener('touchmove',e=>{
+   if(drag?.active&&e.cancelable)e.preventDefault()
+ },{passive:false})
+ arena.addEventListener('click',e=>{
+   if(skipClick&&e.detail){
+     skipClick=false;e.preventDefault();e.stopImmediatePropagation()
+   }
+ },true)
+ arena.addEventListener('click',e=>{
+   const b=e.target.closest('button[data-do]')
+   if(!b||b.disabled||!modal.open||guide.open)return
+   const {do:what,index,kind}=b.dataset,r=roundState,i=+index
+   switch(what){
+     case 'start':begin(kind);break
+     case 'new':rules(kind);break
+     case 'again':begin(mode(),true);break
+     case 'review':reviewCard(i);break
+     case 'prior':case 'later':reviewCard((finale.index+(what==='later'?1:-1)+r.answers.length)%r.answers.length);break
+     case 'result':resultPage(finale.index);break
+     case 'lobby':back();break
+     case 'pick':if(logic.pick(r,i)){save();render();signal('arcPick',i)}break
+     case 'submit':case 'swap':submit();break
+     case 'pass':submit(true);break
+     case 'next':advance();break
+     case 'finish':finish();break
+     case 'letter':addLetter(i);break
+     case 'undo':undo();break
+     case 'keys':case 'tiles':if(answerMode!==what){answerMode=what;render();signal('arcPick')}break
+     case 'hint':
+       r.help=true;r.hint=Math.min(2,r.hint+1);save()
+       if(r.stage==='shift')shiftHint()
+       else{showHint(logic.word(r));if(!wordField.readOnly)focusOn(wordField)}
+       signal('enable');break
+     case 'spot':setSpot(i);break
+     case 'change':replaceLetter(b.dataset.key);break
+     case 'fork':if(r.stage==='shift'&&r.choice!==i){
+       r.choice=i;r.hint=0;save();render();signal('arcPick',i+2)
+     }break
+     case 'note':mark(i);break
+     case 'join':join();break
+     case 'translation':
+       r.translate=!r.translate;r.help=true;save();render();signal('flip');break
+   }
+ })
+ modal.addEventListener('keydown',e=>{
+   if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||guide.open||e.target.type==='range')return
+   const key=e.key.toLowerCase(),r=roundState
+   const use=fn=>{e.preventDefault();if(!e.repeat)fn()}
+   if(modal.dataset.step==='review'&&['arrowleft','arrowright'].includes(key)){
+     use(()=>reviewCard((finale.index+(key==='arrowright'?1:-1)+r.answers.length)%r.answers.length))
+   }
+   if(!r||finale||e.target.closest('.arcHead'))return
+   if(e.repeat&&(key==='enter'||key===' ')){e.preventDefault();return}
+   if(r.stage==='pick'&&/^[1-9]$/.test(key))use(()=>arena.querySelectorAll('.flipSlot')[Number(key)-1]?.click())
+   if(r.stage==='pair'){
+     if(/^[abc123]$/.test(key))use(()=>mark(r.order['abc123'.indexOf(key)%3]))
+     if(key==='enter'&&r.marked.length===2&&!e.target.closest('[data-do=translation]'))use(join)
+     return
+   }
+   if(r.stage==='shift'){
+     const w=r.path.at(-1)
+     if(key==='arrowright'||key==='arrowleft')use(()=>setSpot(letterIndex===-1?0:(letterIndex+(key==='arrowright'?1:-1)+w.length)%w.length))
+     else if(/^[1-9]$/.test(key))use(()=>setSpot(Number(key)-1))
+     else if(/^[a-z]$/.test(key))use(()=>replaceLetter(key))
+     else if(key==='enter'&&change)use(()=>submit())
+     return
+   }
+   if(wordField){
+     if(key==='enter'&&e.target===wordField)use(()=>submit())
+     else if(wordField.readOnly){
+       if(key==='backspace')use(undo)
+       if(/^[a-z]$/.test(key))use(()=>addLetter(tray.findIndex((v,i)=>v.toLowerCase()===key&&!picked.includes(i))))
+       if(key==='enter'&&wordField.value)use(()=>submit())
+     }
+   }
+ })
+ $('playButton').onclick=show
+ $('arcBack').onclick=back
+ $('arcClose').onclick=leave
+ $('arcHelp').onclick=()=>rules()
+ $('arcSound').onclick=toggleSound
+ $('arcMotion').onclick=()=>run(!playing)
+ $('guideKeep').onclick=$('guideClose').onclick=()=>guide.close()
+ $('guideReset').onclick=()=>{
+   const k=resetKind
+   guide.close();if(k)begin(k,true)
+ }
+ guide.addEventListener('close',()=>{resetKind=null;motionView()})
+ modal.oncancel=e=>{e.preventDefault();back()}
+ modal.addEventListener('click',e=>{
+   if(e.target!==modal)return
+   const b=modal.getBoundingClientRect()
+   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)leave()
+ })
+ window.visualViewport?.addEventListener('resize',fitKeyboard)
+ window.visualViewport?.addEventListener('scroll',fitKeyboard)
+ document.addEventListener('visibilitychange',motionView)
+ window.addEventListener('resize',()=>{if(modal.open){motionView();connectNotes()}})
+ new MutationObserver(motionView).observe(document.body,{attributes:true,attributeFilter:['class']})
+ $('playButton').disabled=false
+ if(location.hash==='#play')show()
+}
+
+homeUI();soundtrack=installMusic();init().then(installArcade)</script></body></html>

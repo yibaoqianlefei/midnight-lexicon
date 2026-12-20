@@ -6,7 +6,7 @@ This repository publishes WORD FLIP! (翻个词) as a self-contained GitHub Page
 
 Find the vocabulary in `const cards=`, painters in `const scenes=`, and exercises in `const lessonBank=`. Use `advanceDrill` to trace turn order and `createQuestStore` to trace saved progress.
 
-For PLAY, inspect `makeArcadeCore` and `arcadeCases`. Keep scores and resumable rounds separate from pack inventory, ownership, and review dates.
+For PLAY, see `makeArcadeCore`, `makePlayStations`, and `echoClips`. Settle games once through `finishArcade`. Preserve pack inventory, ownership, and review dates.
 
 ## Build, Test & Development Commands
 
@@ -28,7 +28,7 @@ Preserve case-sensitive word keys such as `China` and append new cards in order.
 
 Name Node test files `tests/<feature>.test.cjs`. Run `node --test` for the full suite. No percentage coverage threshold is configured. Cover changed behavior and update expected catalog totals deliberately.
 
-For UI changes, check desktop and narrow mobile layouts. Open a pack, answer one question, reload, and confirm that resuming retains the checkpoint without charging twice. Check both input modes and answer orders. Use a disposable profile for save imports.
+For UI changes, check desktop and narrow mobile layouts. Open a pack, answer one question, reload, and confirm that resuming retains the checkpoint without charging twice. Check taps, dragging, keyboard input, speech fallback, and coin payouts. Use a disposable profile for save imports.
 
 ## Commit & Pull Request Guidelines
 

@@ -27,7 +27,7 @@ function saved(r) {
 test('Flip Line chooses owned words first and offers a playable practice board with an empty collection', () => {
   assert.equal(start('line').r.cells.length, 9)
   assert.equal(start('line', words.slice(0, 2)).r.trial, true)
-  for (const n of [3, 8, 9, 10, 40, 1018]) {
+  for (const n of [3, 8, 9, 10, 40, 1018, words.length]) {
     const owned = words.slice(0, n)
     const { r } = start('line', owned, [owned.at(-1)])
     assert.equal(r.trial, false)
@@ -94,7 +94,7 @@ test('a miss defers a cell, changes the sentence, and cannot deadlock the last t
 })
 
 test('Word Shift never offers a dead end or a repeated card and ends with full recall in a different sentence', () => {
-  assert.equal(core.starts.length, 206)
+  assert.equal(core.starts.length, 214)
   let branches = 0
   function walk(path, limit) {
     if (path.length === limit) return

@@ -39,6 +39,11 @@ test('all cards have one keyed answer and two separate, translated recall prompt
         assert.ok(token.test(question.parts.join('')))
         assert.ok(!question.cn)
         assert.ok(!question.choices.some(x => /[()（）]/.test(x)))
+      } else if (question.mode === 'MATERIAL') {
+        assert.equal(c.material, true)
+        assert.equal(question.cn, '')
+        assert.ok(!token.test(question.parts.join(' ')), c.w)
+        assert.equal(question.translation, c.zh)
       } else {
         assert.ok(!token.test(question.parts.join(' ')), c.w)
         assert.match(question.cn, /[\u4e00-\u9fff]/)
@@ -57,13 +62,13 @@ test('all cards have one keyed answer and two separate, translated recall prompt
       assert.equal(answerFits(q, ' ' + c.w + ' '), true)
     }
   }
-  assert.equal(sentences.size, 2036)
+  assert.equal(sentences.size, cards.length * 2)
   assert.equal(pairs.size, 204)
 })
 
 test('contrast drills use a specific foil, not an unrelated random translation', () => {
   const group = cards.filter(c => c.other || lessonBank[c.w][5])
-  assert.equal(group.length, 884)
+  assert.equal(group.length, 896)
   for (const card of group) {
     const foil = card.other || lessonBank[card.w][5]
     const question = vocabularyTask(card, 'match', 0, true)

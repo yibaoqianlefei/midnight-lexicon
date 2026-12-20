@@ -15,18 +15,20 @@ function section(start, end) {
 // Exercise the actual release code without running the browser bootstrap.
 const cards = JSON.parse(section('const cards=', ',stock=').slice('const cards='.length))
 const source = [
+  section('function cut(', 'const outline='),
   section('const foilInks=', 'function getArt('),
   section('const scenes={"', 'const painters=['),
   section('const packSize=', 'function initShelf('),
   section('const lessonBank=', 'function readCollection('),
   section('const foilEditions=', 'const daysKey='),
-  'return { scenes, dealEdition, foilEditions, packSize, vocabularyTask, questList, lessonBank, digitQuery, numeralPrint, helloPrint, penScripts }'
+  'return { scenes, dealEdition, foilEditions, packSize, vocabularyTask, questList, lessonBank, digitQuery, numeralPrint, helloPrint, penScripts, materialPrint }'
 ].join('\n')
-const game = new Function('cards', 'crypto', source)(cards, webcrypto)
+// The material renderer builds one outline at load time. Node only needs its SVG path string here.
+const game = new Function('cards', 'crypto', 'Path2D', source)(cards, webcrypto, String)
 
-test('the release parses and all 1,018 cards have distinct words and artwork entries', () => {
+test('the release parses and all 1,030 cards have distinct words and artwork entries', () => {
   assert.doesNotThrow(() => new Function(section('<script>', '</script>').slice(8)))
-  assert.equal(cards.length, 1018)
+  assert.equal(cards.length, 1030)
   for (const key of ['w', 'num', 'title']) {
     assert.equal(new Set(cards.map(c => String(c[key]).toLowerCase())).size, cards.length, key)
   }
@@ -44,7 +46,7 @@ test('the release parses and all 1,018 cards have distinct words and artwork ent
     if (card.key === -1) assert.equal(typeof game.scenes[card.w], 'function', card.w)
     if (card.key >= 0 && card.key < 6) assert.equal(card.w, originals[card.key])
   }
-  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [442, 254, 156, 97, 42, 27])
+  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [444, 256, 158, 99, 44, 29])
   assert.equal(cards[0].w, 'China')
   assert.equal(cards[0].code, 'SP')
   assert.equal(cards[1009].w, 'drift')
@@ -63,6 +65,42 @@ test('the twelve swatches have different inks and two cards per tier', () => {
     assert.equal(task.mode, 'COLOUR')
     assert.equal(task.answer, ink.w)
   }
+})
+
+test('material cards keep the appended sequence, two per tier and a texture-only first task', () => {
+  const names = 'wood stone cotton clay steel ice marble silk jade diamond silver gold'.split(' ')
+  const series = cards.filter(c => c.material)
+  assert.deepEqual(series.map(c => c.w), names)
+  for (const [index, card] of series.entries()) {
+    assert.equal(card.id + 1, 1019 + index)
+    assert.equal(card.i, Math.floor(index / 2))
+    assert.equal(game.scenes[card.w], game.materialPrint)
+    const task = game.vocabularyTask(card)
+    assert.equal(task.mode, 'MATERIAL')
+    assert.equal(task.answer, card.w)
+    assert.equal(task.cn, '')
+    assert.equal(new Set(task.choices).size, 4)
+    assert.ok(task.choices.every(w => names.includes(w)))
+    assert.ok(task.choices.includes(card.w))
+    assert.equal(game.vocabularyTask(card, 'match', 1).mode, 'WORD PAIR')
+    assert.equal(game.vocabularyTask(card, 'spell').answer, card.w)
+  }
+})
+
+test('the offline material album matches the game and keeps the quiz separate from saves', () => {
+  const album = readFileSync(join(__dirname, '..', 'materials.html'), 'utf8')
+  const script = album.split('<script>')[1].split('</script>')[0]
+  assert.doesNotThrow(() => new Function(script))
+  assert.doesNotMatch(script, /\b(localStorage|sessionStorage|indexedDB|fetch)\b/)
+  const entries = JSON.parse(script.split('const cards=')[1].split(',recordings=')[0])
+  const voices = JSON.parse(script.split(',recordings=')[1].split(',printFrame=')[0])
+  assert.deepEqual(entries, cards.filter(c => c.material))
+  assert.deepEqual(Object.keys(voices).sort(), entries.map(c => c.w).sort())
+  for (const c of entries) {
+    const bytes = Buffer.from(voices[c.w], 'base64')
+    assert.ok(bytes.length > 1100 && bytes[0] === 255 && (bytes[1] & 224) === 224, c.w)
+  }
+  assert.ok(script.includes(section('const materialKit=', 'const materialPrint=')))
 })
 
 test('the number series uses one numeral per card with stable identities and two practice stages', () => {
@@ -85,7 +123,7 @@ test('the number series uses one numeral per card with stable identities and two
 })
 
 test('hello reuses the HELLO! reverse and the three signed cards have individual pen paths', () => {
-  const hello = cards.at(-1)
+  const hello = cards[1017]
   assert.equal(hello.w, 'hello')
   assert.equal(hello.greeting, true)
   assert.equal(game.scenes.hello, game.helloPrint)
@@ -109,12 +147,14 @@ test('hello reuses the HELLO! reverse and the three signed cards have individual
 
 test('every face and caption use the same four-digit serial', () => {
   const serial = new Function(section('const serial=', 'function drawWords(') + '\nreturn serial')()
-  assert.equal(new Set(cards.map(serial)).size, 1018)
+  assert.equal(new Set(cards.map(serial)).size, 1030)
   assert.equal(serial(cards[0]), 'No. 0001')
   assert.equal(serial(cards[999]), 'No. 1000')
   assert.equal(serial(cards[1009]), 'No. 1010')
   assert.equal(serial(cards[1016]), 'No. 1017')
   assert.equal(serial(cards[1017]), 'No. 1018')
+  assert.equal(serial(cards[1018]), 'No. 1019')
+  assert.equal(serial(cards[1029]), 'No. 1030')
   assert.ok(section('function typeset(', 'const glyphs=').includes('write(serial(card),'))
 })
 

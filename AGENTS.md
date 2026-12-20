@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository publishes WORD FLIP! (翻个词) as a self-contained GitHub Pages game. `index.html` contains the interface, styles, JavaScript, embedded fonts, SVG symbols, and pixel artwork. Keep `.nojekyll` at the root. `README.md` documents gameplay, save transfers, and licenses in Chinese. Regression tests live in `tests/`.
+This repository publishes WORD FLIP! (翻个词) as a self-contained GitHub Pages game. `index.html` embeds all game assets. `materials.html` is the standalone material gallery and quiz. Keep `.nojekyll` at the root. `README.md` documents gameplay, save transfers, and licenses in Chinese. Regression tests live in `tests/`.
 
 Find the vocabulary in `const cards=`, painters in `const scenes=`, and exercises in `const lessonBank=`. Use `advanceDrill` to trace turn order and `createQuestStore` to trace saved progress.
 
@@ -16,7 +16,7 @@ Run commands from the repository root. The checked-in page runs directly without
 - `node --test` checks the catalog, practice, arcade rounds, music, review scheduling, and rewards using Node.js built-ins.
 - `git diff --check` flags whitespace errors before staging.
 
-Maintainers with the separate production workspace can run `node random-build.cjs` in `../星夜词典·精绘卡牌/制作/`. Verify the generated `../翻个词.html` relative to the repository root before copying it to `index.html`.
+Maintainers with the separate production workspace can run `node random-build.cjs` in `../星夜词典·精绘卡牌/制作/`. Verify `../翻个词.html` and `../星夜词典·精绘卡牌/材质卡/翻个词·材质卡册.html` before copying them to `index.html` and `materials.html`.
 
 ## Coding Style & Naming Conventions
 

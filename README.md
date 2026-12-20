@@ -2,21 +2,22 @@
 
 [打开游戏](https://yibaoqianlefei.github.io/midnight-lexicon/)
 
-一款用像素卡牌练习英语词汇的网页游戏。词库包含 1017 个不同的单词，每张卡都有动态画面、音标、搭配和三个双语语境。
+一款用像素卡牌练习英语词汇的网页游戏。词库包含 1018 个不同的单词，每张卡都有动态画面、音标、搭配和三个双语语境。
 
 ## 收藏编号
 
-在「卡片库 → 全部词库」中输入四位编号、英文或中文。搜索「色卡」可查看 12 张纯色卡。全库共有 442 张 N、254 张 R、156 张 SR、97 张 SSR、42 张 UR 和 26 张 SP。
+在「卡片库 → 全部词库」中输入四位编号、英文或中文。搜索「色卡」可查看 12 张纯色卡。全库共有 442 张 N、254 张 R、156 张 SR、97 张 SSR、42 张 UR 和 27 张 SP。
 
 - **No. 0001 · China** 为五星红旗 SP，带手写「中國」签名。五星位置参考[国旗制法说明](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html)。
 - **No. 1000 · thousand** 保留黑金千词纪念章。原首卡 `drift` 移至 **No. 1010**，收藏仍按单词识别。700 张和 1000 张成就保留原领奖记录。
+- **[No. 1018 · hello](https://yibaoqianlefei.github.io/midnight-lexicon/#hello)** 是一张以原版 HELLO! 卡背为正面主图的 SP。点卡片可对照正反面，翻回正面能看到漫画爆框、彩色粒子和手写金墨特签。预览不会消耗卡包或改变收藏。
 - 每档各有两张色卡，依次为灰与棕、橙与粉、绿与蓝、红与黄、蓝紫与紫、白与黑。
 
 ## 数字卡
 
 [查看 0 到 12 的全部数字卡](https://yibaoqianlefei.github.io/midnight-lexicon/#numbers)。在词库搜索「数字」也能按数值顺序查看。输入 `1` 查找 `one`，输入 `0001` 或 `#1` 仍会找到首号卡 `China`。
 
-原有六张数字卡保留编号和等级。No. 1011–1017 依次是 zero、six、seven、eight、nine、eleven、twelve。初次练习先看数字选英文，再换句拼写。只预览卡面不会获得卡牌。
+原有六张数字卡保留编号和等级。No. 1011–1017 依次是 zero、six、seven、eight、nine、eleven、twelve。两张 SP 在数字右下方分别带有手写特签 Zero 和 Twelve。初次练习先看数字选英文，再换句拼写。
 
 ## 拆包与收卡
 

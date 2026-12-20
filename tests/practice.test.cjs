@@ -57,7 +57,7 @@ test('all cards have one keyed answer and two separate, translated recall prompt
       assert.equal(answerFits(q, ' ' + c.w + ' '), true)
     }
   }
-  assert.equal(sentences.size, 2020)
+  assert.equal(sentences.size, 2034)
   assert.equal(pairs.size, 204)
 })
 

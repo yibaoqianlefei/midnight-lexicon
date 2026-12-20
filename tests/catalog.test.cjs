@@ -20,13 +20,13 @@ const source = [
   section('const packSize=', 'function initShelf('),
   section('const lessonBank=', 'function readCollection('),
   section('const foilEditions=', 'const daysKey='),
-  'return { scenes, dealEdition, foilEditions, packSize, vocabularyTask, questList, lessonBank }'
+  'return { scenes, dealEdition, foilEditions, packSize, vocabularyTask, questList, lessonBank, digitQuery, numeralPrint }'
 ].join('\n')
 const game = new Function('cards', 'crypto', source)(cards, webcrypto)
 
-test('the release parses and all 1,010 cards have distinct words and artwork entries', () => {
+test('the release parses and all 1,017 cards have distinct words and artwork entries', () => {
   assert.doesNotThrow(() => new Function(section('<script>', '</script>').slice(8)))
-  assert.equal(cards.length, 1010)
+  assert.equal(cards.length, 1017)
   for (const key of ['w', 'num', 'title']) {
     assert.equal(new Set(cards.map(c => String(c[key]).toLowerCase())).size, cards.length, key)
   }
@@ -44,7 +44,7 @@ test('the release parses and all 1,010 cards have distinct words and artwork ent
     if (card.key === -1) assert.equal(typeof game.scenes[card.w], 'function', card.w)
     if (card.key >= 0 && card.key < 6) assert.equal(card.w, originals[card.key])
   }
-  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [442, 254, 155, 95, 40, 24])
+  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [442, 254, 156, 97, 42, 26])
   assert.equal(cards[0].w, 'China')
   assert.equal(cards[0].code, 'SP')
   assert.equal(cards[1009].w, 'drift')
@@ -65,12 +65,32 @@ test('the twelve swatches have different inks and two cards per tier', () => {
   }
 })
 
+test('the number series uses one numeral per card with stable identities and two practice stages', () => {
+  const terms = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ')
+  const series = cards.filter(game.digitQuery('数字')).sort((a, b) => a.digit - b.digit)
+  assert.deepEqual(series.map(c => c.w), terms)
+  assert.deepEqual(series.map(c => c.id + 1), [1011, 481, 518, 554, 537, 724, 1012, 1013, 1014, 1015, 703, 1016, 1017])
+  assert.deepEqual(series.map(c => c.code), ['SP', 'N', 'R', 'R', 'SR', 'N', 'SSR', 'UR', 'SR', 'SSR', 'R', 'UR', 'SP'])
+  for (const [digit, card] of series.entries()) {
+    assert.equal(card.digit, digit)
+    assert.deepEqual(cards.filter(game.digitQuery(String(digit))), [card])
+    assert.equal(game.scenes[card.w], game.numeralPrint)
+    const first = game.vocabularyTask(card)
+    assert.equal(first.mode, 'NUMBER')
+    assert.equal(first.answer, card.w)
+    assert.equal(game.vocabularyTask(card, 'match', 1).mode, 'CLOZE')
+    assert.equal(game.vocabularyTask(card, 'spell').answer, card.w)
+  }
+  for (const serial of ['#1', '0001', 'No. 0012', '1010']) assert.equal(game.digitQuery(serial), null)
+})
+
 test('every face and caption use the same four-digit serial', () => {
   const serial = new Function(section('const serial=', 'function drawWords(') + '\nreturn serial')()
-  assert.equal(new Set(cards.map(serial)).size, 1010)
+  assert.equal(new Set(cards.map(serial)).size, 1017)
   assert.equal(serial(cards[0]), 'No. 0001')
   assert.equal(serial(cards[999]), 'No. 1000')
   assert.equal(serial(cards[1009]), 'No. 1010')
+  assert.equal(serial(cards[1016]), 'No. 1017')
   assert.ok(section('function typeset(', 'const glyphs=').includes('write(serial(card),'))
 })
 

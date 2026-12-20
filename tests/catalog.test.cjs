@@ -15,6 +15,7 @@ function section(start, end) {
 // Exercise the actual release code without running the browser bootstrap.
 const cards = JSON.parse(section('const cards=', ',stock=').slice('const cards='.length))
 const source = [
+  section('const TAU=', 'const bell='),
   section('function cut(', 'const outline='),
   section('const foilInks=', 'function getArt('),
   section('const scenes={"', 'const painters=['),
@@ -23,12 +24,12 @@ const source = [
   section('const foilEditions=', 'const daysKey='),
   'return { scenes, dealEdition, foilEditions, packSize, vocabularyTask, questList, lessonBank, digitQuery, numeralPrint, helloPrint, penScripts, materialPrint }'
 ].join('\n')
-// The material renderer builds one outline at load time. Node only needs its SVG path string here.
+// The gallery renderers build outlines at load time. Node only needs their SVG path strings here.
 const game = new Function('cards', 'crypto', 'Path2D', source)(cards, webcrypto, String)
 
-test('the release parses and all 1,030 cards have distinct words and artwork entries', () => {
+test('the release parses and all 1,042 cards have distinct words and artwork entries', () => {
   assert.doesNotThrow(() => new Function(section('<script>', '</script>').slice(8)))
-  assert.equal(cards.length, 1030)
+  assert.equal(cards.length, 1042)
   for (const key of ['w', 'num', 'title']) {
     assert.equal(new Set(cards.map(c => String(c[key]).toLowerCase())).size, cards.length, key)
   }
@@ -46,7 +47,7 @@ test('the release parses and all 1,030 cards have distinct words and artwork ent
     if (card.key === -1) assert.equal(typeof game.scenes[card.w], 'function', card.w)
     if (card.key >= 0 && card.key < 6) assert.equal(card.w, originals[card.key])
   }
-  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [444, 256, 158, 99, 44, 29])
+  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [446, 259, 159, 102, 46, 30])
   assert.equal(cards[0].w, 'China')
   assert.equal(cards[0].code, 'SP')
   assert.equal(cards[1009].w, 'drift')
@@ -87,20 +88,51 @@ test('material cards keep the appended sequence, two per tier and a texture-only
   }
 })
 
-test('the offline material album matches the game and keeps the quiz separate from saves', () => {
-  const album = readFileSync(join(__dirname, '..', 'materials.html'), 'utf8')
+test('weather preserves twelve identities, adds twelve words and has only one SP', () => {
+  const series = cards.filter(c => c.weather)
+  const old = series.slice(0, 12)
+  assert.deepEqual(old.map(c => c.id + 1), [2, 40, 47, 48, 73, 74, 212, 317, 347, 365, 855, 959])
+  assert.equal(old.map(c => c.w).join(' '), 'wind sky sunrise sunset dawn dusk fog sun dry rain clear climate')
+  assert.equal(old.map(c => c.code).join(' '), 'R R N N SR N SR SR R N N SR')
+  assert.deepEqual(series.slice(12), cards.slice(1030))
+  assert.equal(series.slice(12).map(c => c.w).join(' '), 'cloud breeze mist dew snow hail frost storm rainbow lightning hurricane eclipse')
+  assert.deepEqual(series.filter(c => c.code === 'SP').map(c => c.w), ['eclipse'])
+  for (const card of series) {
+    const task = game.vocabularyTask(card)
+    assert.equal(task.mode, 'WEATHER')
+    assert.equal(task.answer, card.w)
+    assert.ok(task.choices.includes(card.w))
+    assert.equal(new Set(task.choices).size, 4)
+    assert.ok(task.choices.every(w => series.some(c => c.w === w)))
+    assert.equal(game.vocabularyTask(card, 'spell').answer, card.w)
+  }
+})
+
+function checkAlbum(file, expected) {
+  const album = readFileSync(join(__dirname, '..', file), 'utf8')
   const script = album.split('<script>')[1].split('</script>')[0]
   assert.doesNotThrow(() => new Function(script))
   assert.doesNotMatch(script, /\b(localStorage|sessionStorage|indexedDB|fetch)\b/)
   const entries = JSON.parse(script.split('const cards=')[1].split(',recordings=')[0])
   const voices = JSON.parse(script.split(',recordings=')[1].split(',printFrame=')[0])
-  assert.deepEqual(entries, cards.filter(c => c.material))
+  assert.deepEqual(entries, expected)
   assert.deepEqual(Object.keys(voices).sort(), entries.map(c => c.w).sort())
   for (const c of entries) {
     const bytes = Buffer.from(voices[c.w], 'base64')
     assert.ok(bytes.length > 1100 && bytes[0] === 255 && (bytes[1] & 224) === 224, c.w)
   }
+  return script
+}
+
+test('the offline material album matches the game and keeps the quiz separate from saves', () => {
+  const script = checkAlbum('materials.html', cards.filter(c => c.material))
   assert.ok(script.includes(section('const materialKit=', 'const materialPrint=')))
+})
+
+test('the offline weather album shares cards and artwork, includes voices and keeps saves separate', () => {
+  const series = cards.filter(c => c.weather).sort((a, b) => a.i - b.i || a.id - b.id)
+  const script = checkAlbum('weather.html', series)
+  assert.ok(script.includes(section('const weatherKit=', 'function getArt(')))
 })
 
 test('the number series uses one numeral per card with stable identities and two practice stages', () => {
@@ -147,7 +179,7 @@ test('hello reuses the HELLO! reverse and the three signed cards have individual
 
 test('every face and caption use the same four-digit serial', () => {
   const serial = new Function(section('const serial=', 'function drawWords(') + '\nreturn serial')()
-  assert.equal(new Set(cards.map(serial)).size, 1030)
+  assert.equal(new Set(cards.map(serial)).size, 1042)
   assert.equal(serial(cards[0]), 'No. 0001')
   assert.equal(serial(cards[999]), 'No. 1000')
   assert.equal(serial(cards[1009]), 'No. 1010')
@@ -155,6 +187,7 @@ test('every face and caption use the same four-digit serial', () => {
   assert.equal(serial(cards[1017]), 'No. 1018')
   assert.equal(serial(cards[1018]), 'No. 1019')
   assert.equal(serial(cards[1029]), 'No. 1030')
+  assert.equal(serial(cards[1041]), 'No. 1042')
   assert.ok(section('function typeset(', 'const glyphs=').includes('write(serial(card),'))
 })
 

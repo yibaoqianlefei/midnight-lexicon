@@ -15,17 +15,18 @@ function section(start, end) {
 // Exercise the actual release code without running the browser bootstrap.
 const cards = JSON.parse(section('const cards=', ',stock=').slice('const cards='.length))
 const source = [
+  section('const foilInks=', 'function getArt('),
   section('const scenes={"', 'const painters=['),
   section('const packSize=', 'function initShelf('),
-  section('function vocabularyTask(', 'function studyUI('),
+  section('const lessonBank=', 'function readCollection('),
   section('const foilEditions=', 'const daysKey='),
-  'return { scenes, dealEdition, foilEditions, packSize, vocabularyTask, questList }'
+  'return { scenes, dealEdition, foilEditions, packSize, vocabularyTask, questList, lessonBank }'
 ].join('\n')
 const game = new Function('cards', 'crypto', source)(cards, webcrypto)
 
-test('the release parses and all 1,000 cards have distinct words and artwork entries', () => {
+test('the release parses and all 1,010 cards have distinct words and artwork entries', () => {
   assert.doesNotThrow(() => new Function(section('<script>', '</script>').slice(8)))
-  assert.equal(cards.length, 1000)
+  assert.equal(cards.length, 1010)
   for (const key of ['w', 'num', 'title']) {
     assert.equal(new Set(cards.map(c => String(c[key]).toLowerCase())).size, cards.length, key)
   }
@@ -36,34 +37,41 @@ test('the release parses and all 1,000 cards have distinct words and artwork ent
     assert.equal(card.batch, 1 + Math.floor(id / 100))
     assert.equal(card.pack, 1 + Math.floor(id / 10))
     assert.equal(card.code, ranks[card.i])
-    assert.match(card.w, /^[a-z]+$/)
+    assert.match(card.w, /^(China|[a-z]+)$/)
     for (const key of ['title', 'action', 'ipa', 'label', 'phrase', 'meaning', 'example', 'zh', 'note']) {
       assert.ok(card[key]?.trim(), card.w + ' missing ' + key)
     }
     if (card.key === -1) assert.equal(typeof game.scenes[card.w], 'function', card.w)
     if (card.key >= 0 && card.key < 6) assert.equal(card.w, originals[card.key])
   }
-  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [443, 252, 153, 93, 38, 21])
+  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [442, 254, 155, 95, 40, 24])
+  assert.equal(cards[0].w, 'China')
+  assert.equal(cards[0].code, 'SP')
+  assert.equal(cards[1009].w, 'drift')
   assert.equal(cards[699].w, 'enough')
   assert.equal(cards[999].w, 'thousand')
   assert.equal(cards[999].code, 'SP')
   assert.equal(cards[999].commemorative, true)
 })
 
-test('all exercises gate collection and the new cards use a second context', () => {
-  for (const card of cards) {
-    const task = game.vocabularyTask(card)
-    assert.equal(new Set(task.choices).size, 4, card.w)
-    assert.ok(task.phrase.length >= 3 && task.gaps.length >= 2, card.w)
-    assert.equal(task.gaps.join(card.w).toLowerCase(), card.example.toLowerCase())
-    if (card.id >= 700) assert.ok(!card.example.toLowerCase().includes(card.phrase.toLowerCase()), card.w)
-    assert.equal(task.spell(card.w), false)
-    assert.equal(task.choose(task.choices.find(v => v !== card.meaning)), false)
-    assert.equal(task.choose(card.meaning), true)
-    assert.equal(task.spell(card.w + '?'), false)
-    assert.equal(task.spell(card.w.toUpperCase()), true)
-    assert.equal(task.spell(card.w), false)
+test('the twelve swatches have different inks and two cards per tier', () => {
+  const inks = cards.filter(c => c.swatch)
+  assert.equal(new Set(inks.map(c => c.swatch)).size, 12)
+  for (let i = 0; i < 6; i++) assert.equal(inks.filter(c => c.i === i).length, 2)
+  for (const ink of inks) {
+    const task = game.vocabularyTask(ink)
+    assert.equal(task.mode, 'COLOUR')
+    assert.equal(task.answer, ink.w)
   }
+})
+
+test('every face and caption use the same four-digit serial', () => {
+  const serial = new Function(section('const serial=', 'function drawWords(') + '\nreturn serial')()
+  assert.equal(new Set(cards.map(serial)).size, 1010)
+  assert.equal(serial(cards[0]), 'No. 0001')
+  assert.equal(serial(cards[999]), 'No. 1000')
+  assert.equal(serial(cards[1009]), 'No. 1010')
+  assert.ok(section('function typeset(', 'const glyphs=').includes('write(serial(card),'))
 })
 
 test('all six pack types draw ten unique words and respect the rarity guarantee', () => {

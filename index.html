@@ -4644,7 +4644,10 @@ function extraMotion(A,S,record,t,u,v){
    A.alpha(sin(PI*pass)**4,()=>{
     const edge=new Path2D(cut(1,14));edge.addPath(new Path2D(cut(7,12)))
     const x=1020*pass-320
-    A.clip(edge,()=>A.box(0,0,360,504,A.grad(x-64,80,x+46,149,['#e6902200','#ffc14e7c','#fffee4','#f2af4527','#ffce5700'])))
+    A.g.save()
+    A.g.clip(edge,'evenodd')
+    A.box(0,0,360,504,A.grad(x-64,80,x+46,149,['#e6902200','#ffc14e7c','#fffee4','#f2af4527','#ffce5700']))
+    A.g.restore()
    })
    return
  }

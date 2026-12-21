@@ -229,8 +229,9 @@ test('every face and caption use the same four-digit serial', () => {
 test('all six pack types draw ten unique words and respect the rarity guarantee', () => {
   const order = cards.map(c => c.w)
   assert.equal(game.packSize, 10)
-  assert.equal(game.foilEditions.length, 6)
-  for (const [index, { tier }] of game.foilEditions.entries()) {
+  assert.equal(game.foilEditions.length, 11)
+  assert.deepEqual(game.foilEditions.slice(0, 6).map(q => q.tier), [0, 2, 3, 4, 5, 1])
+  for (const [index, { tier }] of game.foilEditions.slice(0, 6).entries()) {
     for (let trial = 0; trial < 100; trial++) {
       const pack = game.dealEdition(index)
       assert.equal(pack.length, 10)

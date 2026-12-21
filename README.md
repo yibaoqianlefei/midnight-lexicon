@@ -1,6 +1,6 @@
 # WORD FLIP! · 翻个词
 
-[打开游戏](https://yibaoqianlefei.github.io/midnight-lexicon/)　[直接进入 PLAY](https://yibaoqianlefei.github.io/midnight-lexicon/#play)　[几何卡册](https://yibaoqianlefei.github.io/midnight-lexicon/geometry.html)　[天气卡册](https://yibaoqianlefei.github.io/midnight-lexicon/weather.html)　[材质卡册](https://yibaoqianlefei.github.io/midnight-lexicon/materials.html)
+[打开游戏](https://yibaoqianlefei.github.io/midnight-lexicon/)　[直接进入 PLAY](https://yibaoqianlefei.github.io/midnight-lexicon/#play)　[几何卡册](https://yibaoqianlefei.github.io/midnight-lexicon/geometry.html)　[系列图鉴](https://yibaoqianlefei.github.io/midnight-lexicon/#series)　[天气卡册](https://yibaoqianlefei.github.io/midnight-lexicon/weather.html)　[材质卡册](https://yibaoqianlefei.github.io/midnight-lexicon/materials.html)
 
 一款用像素卡牌练习英语词汇的网页游戏。词库包含 1054 个不同的单词，每张卡都有动态画面、音标、搭配和三个双语语境。
 
@@ -33,6 +33,24 @@
 - **No. 1000 · thousand** 保留黑金千词纪念章。原首卡 `drift` 移至 **No. 1010**，收藏仍按单词识别。700 张和 1000 张成就保留原领奖记录。
 - **[No. 1018 · hello](https://yibaoqianlefei.github.io/midnight-lexicon/#hello)** 是一张以原版 HELLO! 卡背为正面主图的 SP。点卡片可对照正反面，翻回正面能看到漫画爆框、彩色粒子和手写金墨特签。预览不会消耗卡包或改变收藏。
 - 每档各有两张色卡，依次为灰与棕、橙与粉、绿与蓝、红与黄、蓝紫与紫、白与黑。
+
+## 系列图鉴与系列卡包
+
+[打开图鉴](https://yibaoqianlefei.github.io/midnight-lexicon/#series)　[查看系列包商店](https://yibaoqianlefei.github.io/midnight-lexicon/#series-packs)
+
+卡片库的「系列图鉴」收录 85 张系列卡。点击封面切换系列，手机上可以左右滑动封面栏。进度只计算完成练习的单词。选择「已获得」「待练习」「未遇见」可查看各自的卡片，也可以按等级、编号和单词筛选。到期复习、错词、易混词和连练分别保存本系列进度。
+
+| 系列 | 词卡数 | 固定封面 SP | 价格（金币） |
+| --- | ---: | --- | ---: |
+| [天气](https://yibaoqianlefei.github.io/midnight-lexicon/#series/weather) | 24 | No. 1042 eclipse | 120 |
+| [几何](https://yibaoqianlefei.github.io/midnight-lexicon/#series/geometry) | 24 | No. 1054 sphere | 120 |
+| [材质](https://yibaoqianlefei.github.io/midnight-lexicon/#series/materials) | 12 | No. 1029 silver | 160 |
+| [颜色](https://yibaoqianlefei.github.io/midnight-lexicon/#series/colors) | 12 | No. 0960 black | 160 |
+| [数字](https://yibaoqianlefei.github.io/midnight-lexicon/#series/numbers) | 13 | No. 1017 twelve | 160 |
+
+**每包至少一张指定系列卡。** 先从本系列等概率抽一张，再从其余词库中抽九张，洗牌后翻开。包内单词互不重复，同一包可能开出多张该系列的卡。封面只展示一张 SP，抽取时不保底 SP 或未获得的卡。其他 SP 仍可抽到。
+
+点击商品封面可查看图鉴，点击价格购买。买入后前往「我的卡包 → 系列包」，选择卡包，沿封口向左或向右撕开。未拆封退出不消耗卡包。已开包可在「继续学习」恢复原词序和练习记录。暂停动效和静音分别控制画面与声音。
 
 ## 几何形态
 
@@ -107,9 +125,9 @@
 
 任务中心有 10 项每日任务、12 项每周任务和 28 项长期成就。学完一包需要完成该包全部十张词卡的练习。复习同一张卡不会重复推进同一包。计时只在前台学习时累计，长时间无操作会暂停。
 
-获得新词卡可得 5 枚金币，复习已有词卡可得 2 枚金币。同一个词每天只结算一次。完成任务后可领取卡包和金币。商店仅使用游戏金币，可购买卡包、二选一橡皮、字母灯和双倍星。
+获得新词卡可得 5 枚金币，复习已有词卡可得 2 枚金币。同一个词每天只结算一次。完成任务后可领取卡包和金币。商店仅使用游戏金币，可购买等级包、系列包、二选一橡皮、字母灯和双倍星。
 
-| 卡包 | 价格（金币） | 包内卡片 |
+| 等级包 | 价格（金币） | 包内卡片 |
 | --- | ---: | --- |
 | 普通 | 80 | 从全词库随机抽十张 |
 | 朱红 | 100 | 至少一张 R 或更高等级 |

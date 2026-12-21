@@ -2719,6 +2719,120 @@ body.still :is(.cart,#playButton,.flipSlot){transition:none}
 .reviewSound:hover{background:var(--gold)}
 .reviewSound:disabled{opacity:.4}
 #arcade .reviewSound svg{height:19px;width:19px}
+/* The album is one library view, with its own book rail and collection filters. */
+#seriesShelf{margin:15px 0 11px}
+#seriesBooks,#seriesStates,#seriesLine,#packKind{display:flex;align-items:center;gap:9px}
+#seriesBooks{position:relative;gap:14px;padding:2px 5px 6px 1px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#b6abd6 transparent}
+#seriesBooks .bookEntry{display:grid;grid-template-columns:auto 1fr;align-content:center;flex:1 0 137px;min-width:0;text-align:left;gap:4px 14px;border:2px solid var(--ink);box-shadow:3px 3px var(--ink);padding:11px 16px;background:#fff;font:17px var(--pixel);white-space:nowrap}
+.bookEntry canvas{display:block;grid-row:1/4;transform:rotate(-5deg);box-shadow:2px 2px var(--ink);width:clamp(35px,3vw,51px);height:auto;border:1px solid var(--ink)}
+.bookTitle{font:19px var(--pixel)}
+.bookCount{font:16px var(--pixel)}
+.bookBar{display:block;border:1px solid var(--ink);height:9px;background:#eeedf8}
+.bookBar i{display:block;height:100%;background:var(--gold)}
+#seriesLine{justify-content:space-between;margin:13px 0 4px;flex-wrap:wrap}
+#seriesStates button,#packKind button,#seriesLink{border:2px solid var(--ink);font:16px var(--pixel);gap:7px;min-height:36px;padding:7px 13px}
+#seriesStates b,#setCount{font-weight:normal}
+#seriesBooks .bookEntry:hover,#seriesStates button:hover,#packKind button:hover{background:var(--gold);color:var(--ink)}
+#seriesBooks .bookEntry[aria-pressed=true],#seriesStates button[aria-pressed=true],#packKind button[aria-pressed=true]{color:#fff;background:var(--purple)}
+#shelf.bySeries:not([data-series=colors]) .tile[data-status=unseen] .front{filter:grayscale(.77) opacity(.65)}
+#shelf.bySeries .tile[data-status=unseen]:hover .front{filter:none}
+.unseenNote{font:15px var(--pixel);display:block;color:#645f7b;align-self:center;line-height:31px}
+#shelf.bySeries .ownedCorner{pointer-events:none}
+#packKind{margin:5px 0 14px;gap:8px}
+#packKind button{display:flex;justify-content:center;align-items:center}
+#packKind button[aria-pressed=true]{box-shadow:2px 2px var(--ink)}
+#shop:has(.seriesShop){width:min(94vw,1090px)}
+#shopGoods.seriesShop,#rewardTypes.seriesWallet{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#shopGoods.seriesShop .product{display:flex;flex-direction:column}
+.seriesShop .productArt,.seriesWallet .packSwatch{position:relative;overflow:hidden;display:grid;place-items:center;grid-template-columns:1fr;border:0;border-bottom:2px solid var(--ink);padding:0;background-image:linear-gradient(#50407210 1px,transparent 1px),linear-gradient(90deg,#50407210 1px,transparent 1px);background-size:21px 21px}
+.seriesShop .productArt{height:clamp(160px,30svh,270px)}
+.seriesShop .productInfo{align-self:stretch;padding:12px 3px;gap:5px}
+.seriesShop .price{margin-top:auto}
+.seriesWallet .packSwatch{height:clamp(144px,25svh,232px)}
+#shop .showSeries,#packWallet .showSeries{display:grid;grid-template:100% / 100%;place-items:center;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:none;box-shadow:none;border:0;outline-offset:-3px}
+#shop .showSeries canvas,#packWallet .showSeries canvas{width:auto;max-width:none;height:76%;aspect-ratio:5/8}
+#shop .showSeries canvas{height:78%}
+.seriesWallet .packQty{pointer-events:none}
+.seriesWallet .plainBtn{width:76%;min-height:36px;font:16px var(--pixel);padding:5px 6px}
+#shop .showSeries:hover canvas{transform:rotate(4deg) translateY(-4px)}
+.showSeries::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,#fff6 47%,transparent 55%);pointer-events:none;transform:translateX(-110%)}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) .showSeries:hover::after{animation:seriesGlint .72s ease-out}
+ body:not(.still) .seriesBuy #buyPicture{animation:seriesLift .25s ease-out}
+}
+@keyframes seriesGlint{to{transform:translateX(110%)}}
+@keyframes seriesLift{from{transform:translateY(15px) rotate(-8deg) scale(.88)}}
+#coverNotice{font:16px var(--pixel);margin:10px 0;color:#484559}
+#checkout.seriesBuy #buyPicture{width:min(36vw,19svh,161px)}
+#checkout.seriesBuy{overflow:auto;overscroll-behavior:contain}
+#envelope[data-series] #tearGuide{background:transparent}
+#envelope[data-series] #tearGuide:before{background:linear-gradient(90deg,transparent,var(--seam),transparent);filter:none}
+#envelope[data-series] #tearGuide:after{background:var(--seam)}
+#envelope[data-series] #ripLight{filter:none}
+@media(min-width:1120px){#shelf.bySeries #trays{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:900px){
+ #shopGoods.seriesShop,#rewardTypes.seriesWallet{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #seriesBooks .bookEntry{padding:9px;gap:4px 10px}
+ #seriesBooks{gap:10px}
+ #libraryTabs{gap:6px}
+ #libraryTabs button{padding:0 7px;font-size:15px;gap:5px}
+}
+@media(max-width:740px){
+ #libraryTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ #libraryTabs button,#libraryTabs #inventoryTab{min-width:0;width:100%;height:38px;padding:0 2px;font:14px var(--pixel);gap:4px;white-space:nowrap}
+ #libraryTabs button:not(#inventoryTab) b{display:none}
+ #inventoryTab svg{display:none}
+ #inventoryTab span{font-size:0}
+ #inventoryTab span:after{content:'卡包';font-size:14px}
+ #seriesShelf{margin:9px 0 2px}
+ #seriesBooks{gap:8px}
+ #seriesBooks .bookEntry{flex:1 0 calc((100% - 18px)/3);min-width:104px;padding:6px 8px;gap:2px 8px}
+ .bookTitle,.bookCount{font-size:14px}
+ .bookEntry canvas{width:30px}
+ .bookBar{height:6px}
+ #seriesLine{margin-top:6px;gap:6px}
+ #seriesStates{gap:5px;flex:1 0 auto}
+ #seriesStates button,#seriesLink,#packKind button{font-size:14px;min-height:34px;padding:5px 8px;gap:4px}
+ #seriesStates button{flex:auto}
+ #seriesLink{margin-left:auto}
+ #shopTabs{gap:5px}
+ #shopTabs button{padding:9px 10px;font-size:15px}
+}
+@media(max-width:620px){
+ #shopGoods.seriesShop,#rewardTypes.seriesWallet{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .seriesShop .productArt,.seriesWallet .packSwatch{height:clamp(143px,43vw,206px);min-height:0}
+ .seriesShop .productInfo{padding:8px 2px;gap:3px}
+ #shop .showSeries canvas,#packWallet .showSeries canvas{height:77%}
+ .seriesShop .productInfo h3{font-size:17px}
+ .seriesShop .productInfo .benefit,.seriesWallet .rewardLevel{font-size:14px}
+ .seriesShop .productInfo .itemCount{font-size:14px}
+ #shopTabs button{padding:8px 9px}
+ #shopTabs button:last-child{margin-left:auto}
+ #seriesLine{display:grid;grid-template-columns:1fr auto}
+ #seriesStates button{padding:4px 6px}
+ #seriesStates b{display:none}
+ #seriesLink{font-size:14px;padding-inline:5px;box-shadow:2px 2px var(--ink)}
+ #seriesStates{min-width:0}
+ #seriesBooks{scrollbar-width:none}
+ #seriesBooks::-webkit-scrollbar{display:none}
+}
+@media(max-width:380px){
+ #libraryTabs{grid-template-columns:1fr 1fr 1.18fr 1.18fr .88fr;gap:4px}
+ #libraryTabs button,#libraryTabs #inventoryTab,#inventoryTab span:after{font-size:12px;line-height:1.15}
+ #libraryTabs #inventoryTab b{display:none}
+ #shopTabs{gap:4px}
+ #shopTabs button{font-size:14px;padding-inline:6px}
+ #seriesStates button,#seriesLink{padding-inline:3px;font-size:13px}
+ #seriesStates{gap:3px}
+ #seriesLink{box-shadow:none}
+ .seriesWallet .plainBtn,.seriesWallet .taskBtn{font-size:14px}
+}
+@media(max-height:500px){
+ .seriesShop .productArt,.seriesWallet .packSwatch{height:138px;min-height:0}
+ #shopTabs{margin:9px 0}
+ #checkout.seriesBuy{padding-block:12px}
+ #checkout.seriesBuy #buyPicture{width:74px}
+}
 :is(#detailArt,#prizeCard,#replyArt,#arcade) .geometry .sky.wideInk{width:150%;height:135.714%;inset:-17.857% -25%;mask-image:radial-gradient(ellipse 48% 50%,black 83%,transparent)}
 :is(#wordInfo,#study):has(.geometry){overflow-x:hidden}
 .card.geometry .front{filter:drop-shadow(2px 4px 1px #0002)}
@@ -3239,9 +3353,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <button id="ownedTab" aria-pressed="true">已获得 <b id="ownedTotal">0</b></button>
    <button id="pendingTab" aria-pressed="false">待练习 <b id="pendingTotal">0</b></button>
    <button id="allTab" aria-pressed="false">全部词库 <b id="allTotal"></b></button>
+   <button id="seriesTab" aria-pressed="false">系列图鉴</button>
    <button id="inventoryTab" aria-pressed="false"><svg aria-hidden="true"><use href="#open"/></svg><span>我的卡包</span> <b id="inventoryTotal">3</b></button>
  </div>
  <div class="storageAlert" role="status" hidden>本次进度未写入浏览器</div>
+ <section id="seriesShelf" hidden>
+  <div id="seriesBooks" role="group" aria-label="选择系列"></div>
+  <div id="seriesLine">
+   <div id="seriesStates" role="group" aria-label="系列收藏状态"></div>
+   <button id="seriesLink" class="plainBtn"></button>
+  </div>
+ </section>
  <div id="libraryWallet" hidden></div>
  <div id="drillBar" hidden>
   <button id="dueRun" data-mode="due">到期复习 <b>0</b></button>
@@ -3345,6 +3467,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div id="questRows"></div>
  <div id="packWallet" hidden>
    <div id="supplyLine"><span id="dailyLeft"></span><span id="storedLeft"></span><span id="shopLeft"></span><button id="toTasks">任务 <svg><use href="#rt"/></svg></button><button id="toShop">商店 <svg><use href="#rt"/></svg></button></div>
+   <div id="packKind" role="group" aria-label="卡包分类">
+     <button id="basePacks" aria-pressed="true">等级包</button>
+     <button id="setPacks" aria-pressed="false">系列包 <b id="setCount">0</b></button>
+   </div>
    <div id="rewardTypes"></div>
    <section id="savedPacks">
     <div class="savedHeading"><h3>继续学习</h3><span id="savedTotal"></span></div>
@@ -3397,7 +3523,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <button id="exitShop" class="icon" aria-label="关闭商店"><svg><use href="#cross"/></svg></button>
  </div>
  <div id="shopTabs" role="group" aria-label="商品种类">
-  <button data-category="packs">卡包</button><button data-category="items">道具</button><button data-category="log">金币收支</button>
+  <button data-category="packs">等级包</button><button data-category="series">系列包</button><button data-category="items">道具</button><button data-category="log">金币收支</button>
  </div>
  <div class="storageAlert" role="status" hidden>本次进度未写入浏览器</div>
  <div id="shopGoods"></div>
@@ -3407,7 +3533,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <dialog id="checkout" aria-labelledby="buyTitle">
  <button class="icon" id="closeBuy" aria-label="关闭"><svg><use href="#cross"/></svg></button>
  <div id="buyPicture"></div><h3 id="buyTitle"></h3>
- <div id="buyBenefit"></div><div id="buyBalance"></div>
+ <div id="buyBenefit"></div><div id="coverNotice" hidden>封面 SP 不保底</div><div id="buyBalance"></div>
  <div id="buyStatus" role="status"></div>
  <div class="studyActions"><button id="cancelBuy" class="plainBtn">取消</button><button class="taskBtn" id="buy">确认购买</button></div>
 </dialog>
@@ -5656,7 +5782,14 @@ function createWebFoil(canvas,image){
  gl.uniform1i(u('skin'),0)
  const dyeLocation=u('paperInk'),rot=u('rot'),cut=u('cut'),light=u('light')
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0)
- return {kind:'webgl2',draw(p){
+ let applied=image
+ return {kind:'webgl2',draw(p,texture=image){
+    if(applied!==texture){
+      gl.bindTexture(gl.TEXTURE_2D,tex)
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texture)
+      gl.generateMipmap(gl.TEXTURE_2D)
+      applied=texture
+    }
     gl.viewport(0,0,canvas.width,canvas.height)
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
     gl.uniform3fv(dyeLocation,p.tint||[1,1,1]);gl.uniformMatrix3fv(rot,false,orient(p));gl.uniform3f(cut,p.cut,p.dir,p.toss);gl.uniform1f(light,p.light)
@@ -5679,9 +5812,11 @@ function createCanvasFoil(canvas,texture){
    pixels=new Uint32Array(image.data.buffer);depth=new Float32Array(pixels.length)
    tw=round(canvas.width*.66);th=round(tw*1.6)
    const c=plate(tw,th,1),t=c.getContext('2d',{willReadFrequently:true})
-   t.imageSmoothingQuality='high';t.drawImage(texture,0,0,tw,th);raw=t.getImageData(0,0,tw,th).data
+   t.imageSmoothingQuality='high';t.drawImage(printed,0,0,tw,th);raw=t.getImageData(0,0,tw,th).data
  }
- function draw(p){
+ let printed=texture
+ function draw(p,next=texture){
+   if(printed!==next){printed=next;image=null}
    const w=canvas.width,h=canvas.height,dye=p.tint
    if(!image||image.width!==w||image.height!==h)resize()
    const m=orient(p),r=w/viewW
@@ -5731,7 +5866,12 @@ function createCanvasFoil(canvas,texture){
        const u=floor(tx),v=floor(ty),X=tx-u,Y=ty-v,off=(v*tw+u)*4,q=off+tw*4
        const gray=(raw[off]*(1-X)+raw[off+4]*X)*(1-Y)+(raw[q]*(1-X)+raw[q+4]*X)*Y
        const val=min(255,round(gray*(ra*a[i+5]+rb*a[b+5]+rc*a[c+5])+ra*a[i+6]+rb*a[b+6]+rc*a[c+6]))
-       if(dye){
+       if(printed!==texture){
+         const scale=ra*a[i+5]+rb*a[b+5]+rc*a[c+5],spec=ra*a[i+6]+rb*a[b+6]+rc*a[c+6]
+         const green=(raw[off+1]*(1-X)+raw[off+5]*X)*(1-Y)+(raw[q+1]*(1-X)+raw[q+5]*X)*Y
+         const blue=(raw[off+2]*(1-X)+raw[off+6]*X)*(1-Y)+(raw[q+2]*(1-X)+raw[q+6]*X)*Y
+         pixels[index]=(0xff000000|min(255,blue*scale+spec)<<16|min(255,green*scale+spec)<<8|val)>>>0
+       }else if(dye){
          const base=gray*(ra*a[i+5]+rb*a[b+5]+rc*a[c+5])
          const spec=ra*a[i+6]+rb*a[b+6]+rc*a[c+6]
          pixels[index]=(0xff000000|min(255,dye[2]*base+spec+2)<<16|min(255,dye[1]*base+spec)<<8|min(255,dye[0]*base+spec))>>>0
@@ -44903,7 +45043,8 @@ function drawWords(pool,n){
 function initShelf(){
  const shelf=$('shelf'),choice=$('tierChoice'),query=$('query')
  let page=0,mode='owned'
- const tabs=['owned','pending','all','inventory']
+ const tabs=['owned','pending','all','series','inventory']
+ const books=seriesBrowser((which,keep)=>{if(keep){page=0;show()}else select(which)})
  for(const [code,rank] of stock){
    if(!cards.some(c=>c.code===code))continue
    const opt=create('option','',code+' '+rank);opt.value=code;choice.append(opt)
@@ -44913,7 +45054,11 @@ function initShelf(){
    cleanTiles()
    for(const id of master.keys())if(!batch.some(c=>c.id===id))master.delete(id)
    for(const name of tabs)$(name+'Tab').setAttribute('aria-pressed',name===mode)
-   const inventory=mode==='inventory'
+   const inventory=mode==='inventory',themed=mode==='series'
+   $('seriesShelf').hidden=!themed
+   shelf.classList.toggle('bySeries',themed)
+   if(themed)shelf.dataset.series=books.current.series
+   else delete shelf.dataset.series
    $('drillBar').hidden=true
    $('libraryWallet').hidden=!inventory
    $('trays').hidden=inventory
@@ -44928,18 +45073,24 @@ function initShelf(){
    const q=query.value.trim().toLowerCase()
    const number=q.match(/^(?:no\.?\s*|#)?(\d{1,4})$/)
    const digit=digitQuery(q)
-   const group=study.list(mode).filter(c=>(!choice.value||c.code===choice.value)&&(digit?digit(c):number?c.id+1===Number(number[1]):
+   const exact=seriesQuery(q),pool=themed?books.update():study.list(mode)
+   const group=pool.filter(c=>(!choice.value||c.code===choice.value)&&(exact?exact.words.has(c.w):digit?digit(c):number?c.id+1===Number(number[1]):
      [c.w,c.label,c.phrase,c.meaning,c.geometry?'几何 几何卡 几何形态 几何形态卡 geometry':c.weather?'天气卡 天气 天象 weather':c.swatch?'颜色 色卡 纯色 colour color':c.material?'材质 材料 材质卡 materials material':''].join(' ').toLowerCase().includes(q)))
    const score=c=>c.w.toLowerCase()===q?0:c.w.toLowerCase().startsWith(q)?1:2
    if(digit)group.sort((a,b)=>a.digit-b.digit)
-   else if(q)group.sort((a,b)=>score(a)-score(b))
-   study.shelfTools(mode,group)
-   const size=digit?13:/^(?:几何(?:形态)?卡?|geometry)$/.test(q)?24:/^(?:天气卡?|天象|weather)$/.test(q)?24:/^(?:材质卡?|材料|materials?)$/.test(q)?12:10,pages=Math.ceil(group.length/size)
+   else if(q&&!exact)group.sort((a,b)=>score(a)-score(b))
+   if(themed){
+     const pending=group.filter(c=>books.state(c)==='pending'),owned=group.filter(study.has)
+     const preferPending=books.status==='pending'||(books.status==='all'&&pending.length)
+     if(books.status!=='unseen')study.shelfTools(preferPending?'pending':'owned',preferPending?pending:owned,books.current)
+   }else study.shelfTools(mode,group)
+   const size=digit?13:/^(?:几何(?:形态)?卡?|geometry)$/.test(q)?24:/^(?:天气卡?|天象|weather)$/.test(q)?24:/^(?:材质卡?|材料|materials?)$/.test(q)?12:10,limit=themed?books.current.pool.length:exact?.pool.length||size,pages=Math.ceil(group.length/limit)
    page=clamp(page,0,max(0,pages-1))
    const trays=$('trays'),searching=q||choice.value
-   for(const c of group.slice(size*page,size*page+size)){
+   for(const c of group.slice(limit*page,limit*page+limit)){
      const tile=cardTile(c)
-     if(mode==='pending'||mode==='owned'){
+     if(themed)books.actions(tile,c)
+     else if(mode==='pending'||mode==='owned'){
        const task=create('button','gridTask',study.taskName(c))
        task.setAttribute('aria-label',task.textContent+' '+c.w)
        task.onclick=()=>study.practice(c)
@@ -44950,7 +45101,7 @@ function initShelf(){
      }
      trays.append(tile)
    }
-   $('shelfCaption').textContent=searching?'找到 '+group.length+' 张':mode==='owned'?group.length+' / '+cards.length:mode==='pending'?'待练习 '+group.length+' 张':'全词库 '+group.length+' 张'
+   $('shelfCaption').textContent=themed?books.current.series.toUpperCase()+'　'+group.length+' 张':searching?'找到 '+group.length+' 张':mode==='owned'?group.length+' / '+cards.length:mode==='pending'?'待练习 '+group.length+' 张':'全词库 '+group.length+' 张'
    shelf.querySelector('.shelfFoot').hidden=pages<2
    shelf.querySelector('.displayLine').hidden=!group.length
    if(!group.length){
@@ -44967,7 +45118,11 @@ function initShelf(){
        if(document.body.classList.contains('home'))$('startPack').click()
        else $('hold').focus({preventScroll:true})
      }
-     blank.append(image,create('h3','',searching?'没有匹配的单词':mode==='owned'?'还没有获得卡片':'没有待练习的卡片'),btn)
+     if(themed){
+       btn.textContent=searching?'清除筛选':'查看本系列'
+       btn.onclick=()=>books.choose(books.current)
+     }
+     blank.append(image,create('h3','',themed?'当前筛选没有卡片':searching?'没有匹配的单词':mode==='owned'?'还没有获得卡片':'没有待练习的卡片'),btn)
      trays.append(blank)
    }
    $('less').disabled=page===0;$('moreBtn').disabled=page+1>=pages
@@ -44977,7 +45132,7 @@ function initShelf(){
  function select(which,term=''){
    mode=which;query.value=term;choice.value='';page=0;show()
  }
- for(const name of tabs)$(name+'Tab').onclick=()=>select(name)
+ for(const name of tabs)$(name+'Tab').onclick=()=>name==='series'?books.choose(books.current):select(name)
  choice.onchange=query.oninput=()=>{page=0;show()}
  $('less').onclick=()=>{page--;show()}
  $('moreBtn').onclick=()=>{page++;show()}
@@ -44989,8 +45144,10 @@ function initShelf(){
    if(grip||tween||!['reading','result','sealed'].includes(phase))return
    clearShow()
    if(!shelf.open)shelf.showModal()
-   select(which,term);$('exitShelf').focus({preventScroll:true})
+   if(which==='series')books.choose(seriesBook.get(term)||books.current);else select(which,term)
+   $('exitShelf').focus({preventScroll:true})
  }
+ openSeries=key=>open('series',key)
  study.attach({open,refresh:()=>show(true)})
  shelf.addEventListener('close',()=>{if(!shelf.open)$('drillBar').hidden=true})
  $('homeStock').onclick=()=>open('inventory')
@@ -44999,6 +45156,9 @@ function initShelf(){
  shelf.onclose=()=>{if(!shelf.open)cleanTiles();previous=0;schedule()}
  $('shelfPlay').onclick=()=>run(!playing)
  document.addEventListener('visibilitychange',shelfPlayback)
+ const seriesRoute=location.hash.match(/^#series(?:\/([a-z]+))?$/)
+ if(seriesRoute)openSeries(seriesRoute[1])
+ if(location.hash==='#series-packs')openStore(true)
  if(location.hash==='#numbers')open('all','数字')
  if(location.hash==='#geometry')open('all','几何卡')
  if(location.hash==='#weather')open('all','天气卡')
@@ -45154,6 +45314,50 @@ function makePackScore(ctx,output=ctx.destination){
        bellNote(.38,1046.5,.8,.043)
        break
      case 'enable':bellNote(0,784,.36,.086);bellNote(.078,1174.66,.43,.055);break
+     case 'seriesPick':
+     case 'seriesGrip':
+     case 'seriesTear':
+     case 'seriesBurst':{
+       // The same interval identifies a packet from selection through the final snap.
+       const scale=[
+         [196,293.66,392,587.33,783.99],
+         [261.63,392,523.25,784,1046.5],
+         [440,659.26,880,1318.5,1760],
+         [329.63,392,493.88,659.26,987.77],
+         [293.66,369.99,440,587.33,880]
+       ][level-6]
+       if(!scale)break
+       if(kind==='seriesPick'){
+         paper(0,.22,.074,1400,4600,0,.03)
+         bellNote(0,scale[1],.24,.054,-.12)
+         bellNote(.093,scale[3],.43,.048,.12)
+       }else if(kind==='seriesGrip'){
+         emit(0,.155,.057,scale[1],scale[0],'triangle',pan)
+       }else if(kind==='seriesTear'){
+         const freq=scale[min(4,round(abs(pan)*5)+1)]
+         emit(0,.137,.054,freq*1.5,freq*1.49,level===7?'triangle':'sine',pan)
+       }else{
+         if(level===6){
+           paper(.03,.65,.24,920,126,pan*.4,.092)
+           emit(.004,.71,.145,108,38,'sine',0,.012,1,.53)
+           paper(.136,.44,.089,6400,1100,-pan*.58,.04)
+         }else if(level===7){
+           for(let n=0;n<3;n++){
+             knock(.08*n,.15-.028*n,470-n*77,(n-1)*.36)
+             paper(.08*n,.11,.091,3750,659,pan*.3)
+           }
+         }else if(level===8){
+           for(const ratio of [1,2.01,3.71,5.12]){
+             emit(.018,.81,.067/ratio,scale[1]*ratio,scale[1]*ratio*.997,'sine',.26*pan)
+             emit(.088,.64,.035/ratio,scale[2]*ratio,scale[2]*ratio,'sine',-.3*pan)
+           }
+         }else if(level===9){
+           for(let i=0;i<5;i++)emit(i*.066,.134,.048,scale[i]*.68,scale[i]*2,'sine',pan*(i-2)*.33)
+         }else for(let n=0;n<4;n++)emit(.094*n,.084,.046,scale[n],scale[n]*1.008,'square',.16*(n-1))
+         scale.forEach((hz,j)=>bellNote(.05+j*(level===7?.077:.063),hz,level===8?.65:.34,.054-j*.004,pan*(j-2)*.25))
+       }
+       break
+     }
      case 'grip':paper(0,.14,.15,2200,980,pan);paper(.039,.093,.12,4300,2100,pan);break
      case 'rip':
        paper(0,.091,.23,3300+level*120,1150,pan,.001)
@@ -45393,7 +45597,7 @@ function openingAt(ctx,ms){
  pane.style.transform='translateY('+(-9.4*levitate)+'%) scale('+size+')'
  $('pool').style.opacity=1-.24*arc
  if(t<1){
-   if(t>0)paintFan(t,spread)
+   if(t>0)(seriesWrap?seriesFan(t,spread,seriesWrap,dir):paintFan(t,spread))
    fanOut(spread,join,ctx.narrow)
    const host=$('current')
    host.style.transform='translateY('+(-5*spread)+'%) scale('+(1+.046*spread)+')'
@@ -45405,6 +45609,7 @@ function openingAt(ctx,ms){
  }
  if(ms>=lead){
    cue(ctx,t,0,'snap',0,dir)
+   if(seriesWrap)cue(ctx,t,.058,'seriesBurst',seriesWrap.edition,dir)
    cue(ctx,t,.13,'lift')
    cue(ctx,t,.345,'fan')
    cue(ctx,t,.905,'stack')
@@ -45563,7 +45768,7 @@ function fitFoil(){
  drawPack()
 }
 function drawPack(){
- foil.draw(pose)
+ foil.draw(pose,currentPrint())
  const atBack=cos(pose.yaw)<0
  $('spinBtn').title=atBack?'转到正面':'转到背面'
  $('spinBtn').setAttribute('aria-label',$('spinBtn').title)
@@ -45578,7 +45783,7 @@ function drawPack(){
    guide.style.width=hypot(u-x,v-y)/6+'%'
    guide.style.transform='rotate('+Math.atan2(v-y,u-x)+'rad)'
  }
- seamLight()
+ if(!seriesWrap)seamLight();else seriesSeam(seriesWrap)
 }
 function prepareFoil(){
  const useSoft=()=>{
@@ -45621,6 +45826,7 @@ function bindPack(){
    tween=null
    const here=packPoint(e)
    initSound()
+   if(here.seal&&seriesWrap)signal('seriesGrip',seriesWrap.edition,clamp(here.u-.5,-.5,.5))
    if(here.seal)signal('grip',0,clamp(here.u-.5,-.5,.5))
    grip={id:e.pointerId,x:e.clientX,y:e.clientY,start:{...pose},width:here.box.width,height:here.box.height,
      limit:e.pointerType==='touch'?8:4,tear:here.seal,startU:here.u,back:here.back,moved:false,dir:0,speed:0,px:e.clientX,stamp:e.timeStamp}
@@ -45650,6 +45856,7 @@ function bindPack(){
      pose.cut=clamp(x*h.dir/distance)
      const tooth=floor(pose.cut*23)
      if(tooth>(h.tooth||0)){
+       if(seriesWrap&&floor(tooth/5)>floor((h.tooth||0)/5))signal('seriesTear',seriesWrap.edition,h.dir*(pose.cut-.5)*1.42)
        h.tooth=tooth;signal('rip',tooth%9,h.dir*(pose.cut-.5)*1.42)
      }
      const q=ease(pose.cut)
@@ -45697,7 +45904,7 @@ function resetDeck(first=false){
  viewport.disconnect();entries=[];$('grid').replaceChildren()
  disposeActive();master.clear()
  index=0;batch=[]
- layoutStack(0);pose=defaultPose()
+ layoutStack(0);pose=defaultPose();setPackEdition(0)
  $('bag').removeAttribute('style');$('shade').removeAttribute('style')
  $('pool').removeAttribute('style');$('cardsPane').removeAttribute('style')
  $('current').classList.remove('flying');$('current').removeAttribute('style')
@@ -46427,6 +46634,311 @@ function installMusic(){
 }
 
 ;
+// Series use exactly one SP impression for both sides, checkout, shelf and inventory.
+const seriesPlates=new Map()
+let seriesWrap=null
+function seriesTexture(q){
+ if(!seriesPlates.has(q.series)){
+   const card=q.pool.find(c=>c.w===q.cover&&c.code==='SP')
+   seriesPlates.set(q.series,paperPrint(bagImage,picture(card,1.6),q))
+ }
+ return seriesPlates.get(q.series)
+}
+function currentPrint(){return seriesWrap?seriesTexture(seriesWrap):bagImage}
+function setPackEdition(kind){
+ const q=foilEditions[kind]
+ seriesWrap=seriesBook.get(q.series)||null
+ if(kind&&!seriesWrap)pose.tint=q.rgb
+ else delete pose.tint
+ const host=$('envelope')
+ if(seriesWrap){
+   host.dataset.series=q.series
+   host.style.setProperty('--seam',q.ink)
+   $('heading').textContent=q.series.toUpperCase()+' · '+q.name+'包'
+   $('meta').textContent='至少 1 张'+q.name+'卡'
+   $('hold').setAttribute('aria-label',q.name+'包，横向撕开顶部封口，或按回车拆开')
+ }else{
+   delete host.dataset.series
+   host.style.removeProperty('--seam')
+   $('hold').setAttribute('aria-label','拖动可转动卡包，横向划过封口或按回车拆开')
+ }
+}
+
+function paperPrint(bag,pic,q){
+ const {series:id,cover:art,paper,ink}=q,en=id.toUpperCase()
+ const canvas=plate(600,960,1.6)
+ const g=canvas.getContext('2d');g.scale(1.6,1.6);g.imageSmoothingQuality='high'
+ const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function line(x,y,X,Y,c,w=3){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+ function pixelStar(x,y,w,col){
+   rect(x-w,y-w*.2,2*w,.4*w,col);rect(x-w*.2,y-w,.4*w,2*w,col);rect(x-w*.49,y-w*.48,.98*w,.96*w,col)
+ }
+ function type(txt,x,y,size,col,max=480){
+   g.fillStyle=col;g.textBaseline='middle';g.textAlign='center';g.font=size+'px StarPixel,Arial'
+   g.fillText(txt,x,y,max)
+ }
+ const shape=new Path2D('M22 115H578V811L556 833H44L22 811Z')
+ rect(0,0,600,960,paper)
+ // Foil uses one continuous frame of the chosen card, even on series with two signatures.
+ const crop=({eclipse:[15,66,330,261],sphere:[22,71,316,273],twelve:[16,69,328,284],black:[14,73,332,269],silver:[19,76,322,266]})[art]
+ const [l,t,w,h]=crop
+ const pad=id==='numbers'?37:id==='geometry'?24:0,tw=600-pad*2,dy=id==='numbers'?233:id==='geometry'?223:214
+ g.drawImage(pic,l*1.6,t*1.6,w*1.6,h*1.6,pad,dy,tw,tw*h/w)
+ if(id==='colors'){
+    const spectrum=['#fb666a','#ff9331','#ffdc46','#80e361','#15cda3','#46c9ff','#4875f5','#c791ff']
+    for(let k=0;k<8;k++){
+      const x=103+51*k,y=294+Math.round(22*Math.cos(.87*k))
+      rect(x,y,43,125,spectrum[k]);rect(x,y+132,43,10,spectrum[k])
+    }
+ }
+ rect(0,67,600,143,paper)
+
+ const fade=g.createLinearGradient(0,190,0,724)
+ fade.addColorStop(0,paper);fade.addColorStop(.105,paper+'00');fade.addColorStop(.96,paper+'00');fade.addColorStop(1,paper)
+ rect(0,190,600,534,fade)
+ rect(0,724,600,174,paper)
+ g.strokeStyle=ink;g.lineWidth=4;g.stroke(shape)
+ for(let x of [36,564]){
+   line(x,133,x,806,ink,1.8)
+   for(let y of [188,771])pixelStar(x,y,10,ink)
+ }
+ // Registration marks, die-cut HELLO! mark and a silver crimp above the tear.
+ g.save();g.translate(300,166);g.rotate(-.057);g.scale(.88,.84)
+ const bubble=new Path2D('M-138 -39H134V-33H144V-24H152V27H142V36H-64L-87 53V36H-138V27H-150V-27H-138Z')
+ g.fillStyle=ink;g.fill(bubble);type('HELLO!',0,-2,58,paper,246);g.restore()
+ pixelStar(114,171,17,ink);pixelStar(486,171,17,ink)
+ for(let j=0;j<3;j++){
+   const x=72+j*12
+   line(x,710,x+8,702,ink,4);line(600-x,702,600-x-8,710,ink,4)
+ }
+ line(114,706,486,706,ink,3)
+ type(en,300,764,84,ink,466)
+ type('10 CARDS',300,860,32,ink)
+ for(let j of [-1,1])line(300+j*110,860,300+j*152,860,ink,2)
+ for(let i=0;i<=600;i+=24){
+   const x=i<300?i:600-i
+   if(x>84)continue
+   const film=g.createLinearGradient(i,0,i+23,0)
+   film.addColorStop(0,'#10102012');film.addColorStop(.22,'#ffffff1c');film.addColorStop(1,'#ffffff00')
+   rect(i,72,24,816,film)
+ }
+ // Use the existing crimp and its exact tear height.
+ const seam=bag.height*69/960
+ g.drawImage(bag,0,0,bag.width,seam,0,0,600,69)
+ g.drawImage(bag,0,bag.height-seam,bag.width,seam,0,891,600,69)
+ for(let j=0;j<2;j++){g.save();if(j){g.translate(600,0);g.scale(-1,1)}rect(0,81,24,21,ink);for(let k=0;k<5;k++)rect(22+k*4,81+2*k,5,21-4*k,ink);g.restore()}
+ for(let x=55;x<546;x+=19)rect(x,90,10,3,ink)
+ // Fine side embossing and pressed dots stay clear of the signature.
+ for(const side of [0,1]){
+   g.save()
+   if(side){g.translate(600,0);g.scale(-1,1)}
+   for(let j=0;j<25;j++){
+     const y=278+16*j
+     line(11,y,15+j%3*2,y,ink,2)
+   }
+   for(let j=0;j<3;j++)rect(47+9*j,126,5,5,ink)
+   g.restore()
+ }
+ return canvas
+}
+
+const foilSpectrum=['#ff426c','#ff7928','#ffcb28','#49d679','#00cecc','#2881ff','#5940ea','#d162eb']
+const foilDigits=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001010010010','111101111101111','111101111001111']
+function seriesMark(layer,q,x,y,r,z,i,k){
+ if(k<.03||r<.45)return
+ const {line,dot,star}=layer
+ const ink=q.accent
+ if(q.series==='geometry'){
+   const n=3+i%2
+   for(let j=0;j<n;j++){
+     const a=z+j*TAU/n,b=a+TAU/n
+     line(x+r*cos(a),y+r*sin(a),x+r*cos(b),y+r*sin(b),ink,k)
+   }
+ }else if(q.series==='materials'){
+   const dx=r*cos(z)*.63,dy=r*sin(z),tone=i%2?'#415882':'#91a8d1'
+   for(let j=-1;j<=1;j++)line(x+dx+j,y+dy,x-dx+j,y-dy,j===0?'#fff':tone,k)
+   if(i%4===0)star(x+dx,y+dy,2.4*k,'#e9ffff',k)
+ }else if(q.series==='numbers'){
+   const s=r>5?2:1,bitmap=foilDigits[i%10]
+   for(let j=0;j<15;j++)if(bitmap[j]==='1'){
+     const X=x+(j%3-1)*s,Y=y+(floor(j/3)-2)*s
+     dot(X+1,Y+1,'#7d2516',k,s,s);dot(X,Y,'#ffb129',k,s,s)
+   }
+ }else if(q.series==='colors'){
+   const col=foilSpectrum[i%8],w=max(1,round(abs(cos(z))*r*.9)),h=max(1,round(r*1.4))
+   dot(x-w/2,y-h/2,col,k,w,h)
+   dot(x-w/2,y-h/2,'#fff',k*.7,w,1)
+ }else{
+   star(x,y,r,i%2?'#ffb635':'#fa6639',k)
+   if(i%3===0)line(x,y,x+cos(z)*r*2,y+sin(z)*r*2,'#ffd188',k)
+ }
+}
+// A moving tear tip on either face. Particle age comes from distance behind the user's hand.
+function seriesSeam(q){
+ const p=foilInk
+ p.clear()
+ if(pose.cut<=0||pose.toss>=.64||!playing)return
+ const m=orient(pose),back=cos(pose.yaw)<0,d=pose.dir*(back?-1:1)
+ const f=pose.cut,k=ease(f/.095)*(1-ease(pose.toss/.64))
+ const project=a=>{
+   const u=pose.dir>0?a:1-a
+   const [x,y]=projectFoil((u-.5)*578,ripAt(u)-480,back?-17:25,m)
+   return [x/5,y/5]
+ }
+ let last=project(0)
+ for(let i=1;i<=46;i++){
+   const pt=project(f*i/46),col=q.series==='colors'?foilSpectrum[floor(i*8/47)]:q.accent
+   p.line(...last,...pt,col,k)
+   p.line(last[0],last[1]-1,pt[0],pt[1]-1,'#ffffff',k)
+   if(i%4===0&&q.series!=='geometry')p.glow(...pt,15,col,k*.52,.55)
+   last=pt
+ }
+ const [x,y]=last
+ if(q.series!=='geometry')p.glow(x,y,38,q.accent,.85*k,.62)
+ p.star(x,y,9*k,q.accent,k);p.star(x,y,5*k,'#fff',k)
+ for(const {i,a,b,c,e} of foilBits){
+   const t=(f-a)*2.35+pose.toss
+   if(a>f||t<=0||t>=1)continue
+   const [sx,sy]=project(a),u=sx+d*(b-.46)*32*t,v=sy-t*(20+47*c)+43*t*t
+   const w=sin(t*PI)*k
+   if(i%3===0)seriesMark(p,q,u,v,1+w*(2.4+2*e),t*6+i,i,w)
+   else p.line(u,v,u+e*4*d,v-5*c,i%2?q.ink:q.accent,w)
+ }
+ // Four bold registration clicks mark the point at which release opens the pack.
+ if(f>.47)for(let j=0;j<4;j++){
+   const z=j*PI*.5+f
+   p.line(x+cos(z)*9,y+sin(z)*9,x+cos(z)*16,y+sin(z)*16,q.accent,k)
+ }
+}
+function seriesFan(t,open,q,dir){
+ const b=auraInk,f=dustInk
+ b.clear();f.clear()
+ const k=ease(t/.065)*(1-ease((t-.54)/.41)),h=1-(1-t)**3
+ if(k<.001)return
+ const tone=q.accent
+ const w=94+49*h
+ if(q.series==='weather'){
+   // Eclipse corona, a rim of fire and the moving diamond of sunlight.
+   b.glow(0,-9,174,'#ff7926',.87*k,.92)
+   for(let j=0;j<8;j++)b.loopArc(w-j,97+35*h-j,0,-1.9+t*2,6.27,j<4?'#ff7923':'#ffe1a0',k)
+   const a=-1.8+3.3*h*dir,x=w*cos(a),y=-2+(96+35*h)*sin(a)
+   b.glow(x,y,57,'#ff6612',k);b.star(x,y,15*k,'#fff5a4',k)
+   for(const {i,a,b:r,c} of novaBits){
+     const z=(i+a)*TAU/novaBits.length,u=cos(z),v=sin(z)
+     b.line(w*u,(95+36*h)*v,(w+9+r*49)*u,(111+36*h+26*c)*v,i%2?'#ffb346':'#ec5729',k*(.5+.49*a))
+   }
+ }else if(q.series==='geometry'){
+   for(let i=0;i<5;i++){
+     const r=92+48*h+7*i
+     b.loopArc(r,r*.73,1.34*h+i*PI/4,t*4+i*1.6,5.9,'#09090b',k)
+   }
+   for(const {i,a,b:r,c} of novaBits){
+     const z=(i+a)*TAU/novaBits.length,u=cos(z),v=sin(z)
+     const start=73+r*54,end=start+13+48*c
+     for(let j=0;j<(i%6?1:4);j++)b.line(start*u,start*v,end*u-v*j,end*v+u*j,'#080810',k)
+   }
+ }else if(q.series==='materials'){
+   b.glow(0,-14,174,'#5b7ec1',k*.72)
+   for(let j=0;j<43;j++){
+     const pos=-153+((j*41+dir*h*130+316)%316),width=60+j%11*11
+     const x=(j%2?1:-1)*width
+     b.line(x-52,pos+29,x+48,pos-34,j%3?'#9aacd6':'#263c71',k*.82)
+     if(j%4===0)b.star(x,pos,4*k,'#ffffff',k)
+   }
+ }else if(q.series==='colors'){
+   for(let i=0;i<8;i++){
+     const z=dir*(t*3.4+i*PI/4)
+     for(let m=0;m<9;m++)b.loopArc(122+50*h-m,89+28*h-m,z,.03,.75,foilSpectrum[i],k)
+     b.glow(cos(z)*131,sin(z)*94,58,foilSpectrum[i],k*.6)
+   }
+ }else{
+   b.glow(0,-18,162,'#fc9414',k*.76)
+   for(let i=0;i<12;i++){
+     const z=TAU*i/12-PI/2+dir*(1-h)
+     const x=cos(z)*w,y=sin(z)*(w-22)
+     b.line(x,y,1.4*x,1.4*y,tone,k)
+     seriesMark(b,q,x,y,6,z,i,k)
+   }
+ }
+ // Fragments cross in front of the fan, with parallax and a separate falling phase.
+ for(const {i,a,b:s,c,d,e} of specks){
+   const p=clamp((t-a*.22)/(.59+e*.2))
+   if(p<=0||p>=1)continue
+   const sign=i%2?1:-1,x=sign*(25+(52+95*s)*(1-(1-p)**3))+dir*16*p
+   const y=-52+36*d-(86+126*c)*p+209*p*p
+   const alpha=sin(PI*p)*k
+   if(i%3===1)seriesMark(f,q,x,y,(4+4*c)*alpha,7*p+i,i,alpha)
+   else if(i%3===0)seriesMark(b,q,x,y,(3+5*s)*alpha,4*p+i,i,alpha)
+   else f.line(x,y,x+sign*4,y-10*alpha,q.series==='colors'?foilSpectrum[i%8]:tone,alpha)
+ }
+}
+
+;
+// The same ordered pools drive the album, storefront and draws.
+let openSeries
+function seriesBrowser(select){
+ const host=$('seriesBooks'),states=$('seriesStates'),link=$('seriesLink')
+ const status={all:'全部',owned:'已获得',pending:'待练习',unseen:'未遇见'}
+ let current=seriesBook.get('weather'),mode='all',seen=new Set()
+ const state=c=>study.has(c)?'owned':seen.has(c.w)?'pending':'unseen'
+ for(const q of seriesBook.values()){
+   const b=create('button','bookEntry')
+   b.dataset.series=q.series
+   const bar=create('span','bookBar')
+   bar.append(create('i'))
+   b.append(create('span','bookTitle',q.name),create('span','bookCount'),bar)
+   b.onclick=()=>choose(q)
+   host.append(b)
+ }
+ for(const key in status){
+   const b=create('button','',status[key])
+   b.dataset.status=key;b.append(create('b'))
+   b.onclick=()=>{mode=key;select('series',true);b.focus({preventScroll:true})}
+   states.append(b)
+ }
+ function choose(q){
+   current=q;mode='all';select('series')
+   const el=host.querySelector('[aria-pressed=true]')
+   if(el)host.scrollLeft=el.offsetLeft-(host.clientWidth-el.offsetWidth)/2
+ }
+ function update(){
+   seen=new Set(study.list('pending').map(c=>c.w))
+   for(const b of host.children){
+     const q=seriesBook.get(b.dataset.series),n=q.pool.filter(study.has).length
+     if(!b.querySelector('canvas'))b.prepend(quests.mini(q.edition))
+     b.setAttribute('aria-pressed',q===current)
+     b.setAttribute('aria-label',q.name+'系列，已获得 '+n+' / '+q.pool.length)
+     b.querySelector('.bookCount').textContent=n+' / '+q.pool.length
+     b.querySelector('i').style.width=n/q.pool.length*100+'%'
+   }
+   for(const b of states.children){
+     const key=b.dataset.status
+     b.setAttribute('aria-pressed',key===mode)
+     b.lastChild.textContent=current.pool.filter(c=>key==='all'||key===state(c)).length
+   }
+   const qty=quests.store.ticketList(current.edition).length
+   link.textContent=qty?current.name+'包 × '+qty+' ↗':'去商店 ↗'
+   link.onclick=()=>qty?quests.openWallet(true):openStore(current)
+   return current.pool.filter(c=>mode==='all'||state(c)===mode)
+ }
+ function actions(tile,c){
+   const key=state(c),owned=key==='owned'
+   tile.dataset.status=key
+   if(key==='unseen'){
+     tile.append(create('span','unseenNote',status[key]))
+   }else{
+     const b=create('button','gridTask',study.taskName(c))
+     b.setAttribute('aria-label',b.textContent+' '+c.w)
+     b.classList.toggle('isOwned',owned)
+     b.onclick=()=>study.practice(c)
+     tile.append(b)
+     if(owned)tile.append(create('span','ownedCorner','✓'))
+   }
+ }
+ return {choose,update,actions,state,get current(){return current},get status(){return mode}}
+}
+
+;
 // 题库按单词关联。原句做辨析，独立的 A、B 句轮换默写和跨日复习。
 const byWord=new Map(cards.map(c=>[c.w,c]))
 const writingStyles={storey:'英式拼写',grey:'英式拼写',centre:'英式拼写',behavior:'美式拼写',program:'美式拼写',China:'国名 · 首字母大写'}
@@ -46563,8 +47075,12 @@ function fillGroup(run){
  }
 }
 function validDrill(key,run,names){
- if(!run||!['pack','solo','pending','due','errors','pairs','listen','review','retry'].includes(run.mode))return false
- if(run.mode==='pack'?!/^pack\.(?:day|week|lifetime|open|shop)\.[\w.\-]+$/.test(key):
+ if(typeof key!=='string'||!run||!['pack','solo','pending','due','errors','pairs','listen','review','retry'].includes(run.mode))return false
+ if(key.startsWith('shelf.')&&key!=='shelf.'+run.mode){
+   const series=seriesBook.get(key.split('.')[1])
+   if(!series||['solo','pack'].includes(run.mode)||key!==seriesDrillKey(run.mode,series)||
+     !Array.isArray(run.rows)||!run.rows.every(row=>series.words.has(row?.w)))return false
+ }else if(run.mode==='pack'?!/^pack\.(?:day|week|lifetime|open|shop)\.[\w.\-]+$/.test(key):
     run.mode==='solo'?key!=='solo.'+run.rows?.[0]?.w:key!=='shelf.'+run.mode)return false
  const n=v=>Number.isSafeInteger(v)&&v>=0&&v<100000000
  const {rows,queue,cursor,combo,best}=run
@@ -46905,9 +47421,10 @@ function studyUI(){
    if(box.open)soundTools()
    else if($('shelf').open)syncListening()
  })
- function shelfTools(mode,group){
+ function shelfTools(mode,group,series=null){
    if(mode!=='owned'&&mode!=='pending')return
-   const pending=log.list('pending'),owned=log.list('owned')
+   const scope=c=>!series||series.words.has(c.w)
+   const pending=log.list('pending').filter(scope),owned=log.list('owned').filter(scope)
    if(!pending.length&&!owned.length)return
    const today=daysKey(new Date()),s=quests.store,state=s.read()
    const all=[...pending,...owned],records=new Map(owned.map(c=>[c,timeFor(c)]))
@@ -46916,20 +47433,20 @@ function studyUI(){
    const pairs=all.filter(c=>c.other||lessonBank[c.w][5])
    $('drillBar').hidden=false
    for(const [key,pool] of Object.entries({due,errors,pairs,listen:owned})){
-     const b=$(key+'Run'),saved=s.resumeDrill('shelf.'+key)
+     const b=$(key+'Run'),saved=s.resumeDrill(seriesDrillKey(key,series))
      const n=saved?saved.rows.filter(r=>r.pass!==3).length:pool.length
      const count=b.querySelector('b')
      if(count)count.textContent=n
      b.disabled=!n
      b.classList.toggle('started',!!saved)
      if(key==='listen')b.hidden=!voice()||!sound||!n
-     b.onclick=()=>startSet(key,key==='due'?pool:drawWords(pool,Math.min(10,pool.length)))
+     b.onclick=()=>startSet(key,key==='due'?pool:drawWords(pool,Math.min(10,pool.length)),series)
    }
-   const kind=mode==='owned'?'review':'pending',saved=s.resumeDrill('shelf.'+kind)
+   const kind=mode==='owned'?'review':'pending',saved=s.resumeDrill(seriesDrillKey(kind,series))
    const btn=$('listRun')
    btn.hidden=!saved&&!group.length
    btn.textContent=saved?'继续练习':mode==='owned'?'随机复习':'连练收卡'
-   btn.onclick=()=>startSet(kind,mode==='owned'?drawWords(group,Math.min(group.length,10)):group)
+   btn.onclick=()=>startSet(kind,mode==='owned'?drawWords(group,Math.min(group.length,10)):group,series)
  }
  function beginRun(key,mode,pool,source){
    if(box.open||tween||grip)return
@@ -46950,8 +47467,8 @@ function studyUI(){
  function solo(card,source){
    if(log.available(card))beginRun('solo.'+card.w,'solo',[card],source)
  }
- function startSet(kind,pool){
-   beginRun('shelf.'+kind,kind,pool,'shelf')
+ function startSet(kind,pool,series=null){
+   beginRun(seriesDrillKey(kind,series),kind,pool,'shelf')
  }
  function startPackStudy(source){
    const order=source==='reading'?[...batch.slice(index),...batch.slice(0,index)]:batch
@@ -47301,8 +47818,9 @@ function studyUI(){
    $('redoList').textContent='再练 '+redo.length+' 个易错词'
    $('redoList').onclick=()=>{
      const list=redo.map(r=>byWord.get(r.w))
-     finish('owned')
-     startSet('retry',list)
+     const series=seriesBook.get(lesson.key.split('.')[1])
+     finish(series?undefined:'owned')
+     startSet('retry',list,series)
    }
    $('afterStudy').textContent=source==='shelf'?'返回列表':'查看整包'
    if(source==='shelf')$('viewOwned').hidden=true
@@ -47361,20 +47879,38 @@ function studyUI(){
 const study=studyUI()
 
 ;
-// 所有奖励包沿用 HELLO! 印版，RGB 乘数只改变封膜及预览的纸色。
+// 包装编号是库存票据的一部分。已发行的编号与系列键保持不变。
 const foilEditions=[
  {name:'普通',tier:0,rgb:[1,1,1]},
  {name:'冰蓝',tier:2,rgb:[.31,.78,1]},
  {name:'琥珀',tier:3,rgb:[1,.70,.17]},
  {name:'紫晶',tier:4,rgb:[.70,.46,1]},
  {name:'玫瑰',tier:5,rgb:[1,.39,.65]},
- {name:'朱红',tier:1,rgb:[1,.26,.20]}
+ {name:'朱红',tier:1,rgb:[1,.26,.20]},
+ {series:'weather',field:'weather',name:'天气',cover:'eclipse',price:120,rgb:[.99,.66,.34],paper:'#1d152f',ink:'#ffd583',accent:'#ff983c'},
+ {series:'geometry',field:'geometry',name:'几何',cover:'sphere',price:120,rgb:[.8,.8,.84],paper:'#fafafa',ink:'#111111',accent:'#12121b'},
+ {series:'materials',field:'material',name:'材质',cover:'silver',price:160,rgb:[.59,.74,.98],paper:'#c4d3ed',ink:'#101833',accent:'#526fa2'},
+ {series:'colors',field:'swatch',name:'颜色',cover:'black',price:160,rgb:[.84,.65,1],paper:'#070709',ink:'#fff4bf',accent:'#ed3e64'},
+ {series:'numbers',field:'digit',name:'数字',cover:'twelve',price:160,rgb:[1,.82,.34],paper:'#1c101b',ink:'#ffdf71',accent:'#ee4325'}
 ]
+const seriesOrder=foilEditions.map((q,i)=>q.series?i:null).filter(i=>i!==null)
+const seriesBook=new Map(seriesOrder.map(edition=>{
+ const q=foilEditions[edition],pool=cards.filter(c=>q.field==='digit'?c.digit!==undefined:!!c[q.field])
+ pool.sort(q.field==='digit'?(a,b)=>a.digit-b.digit:(a,b)=>a.i-b.i||a.id-b.id)
+ return [q.series,{...q,edition,pool,words:new Set(pool.map(c=>c.w))}]
+}))
+function seriesQuery(q){
+ return seriesBook.get(q)||seriesBook.get(({天气:'weather',天气卡:'weather',天象:'weather',几何:'geometry',几何卡:'geometry',几何形态:'geometry',几何形态卡:'geometry',材质:'materials',材料:'materials',材质卡:'materials',material:'materials',颜色:'colors',色卡:'colors',颜色卡:'colors',colour:'colors',color:'colors',colours:'colors',数字:'numbers',数字卡:'numbers',digits:'numbers'})[q])
+}
+function seriesDrillKey(mode,series){
+ return 'shelf.'+(series?series.series+'.':'')+mode
+}
 // 历史领奖票用包装编号保存，显示时按最低卡阶排序。
 const shopOrder=[0,5,1,2,3,4]
 const taskGold=[5,15,30,60,120]
 const packCost=[80,100,160,250,450,800]
 const stockItems=[
+ ...seriesOrder.map(i=>({id:'pack'+i,edition:i,name:foilEditions[i].name+'包',price:foilEditions[i].price})),
  ...shopOrder.map(i=>({id:'pack'+i,edition:i,name:foilEditions[i].name+'包',price:packCost[foilEditions[i].tier]})),
  {id:'erase',name:'二选一橡皮',price:4,qty:1,benefit:'排除两个错误选项'},
  {id:'letter',name:'字母灯',price:3,qty:1,benefit:'提示一个字母'},
@@ -47386,11 +47922,12 @@ function goldChip(value){
  chip.append(String(value));chip.setAttribute('aria-label',value+' 金币');return chip
 }
 function dealEdition(edition){
- const minTier=foilEditions[edition].tier
- if(!minTier)return drawWords(cards,packSize)
- const rare=drawWords(cards.filter(card=>card.i>=minTier),1)[0]
- const tail=drawWords(cards.filter(card=>card!==rare),packSize-1)
- return drawWords([rare,...tail],packSize)
+ const {tier,series}=foilEditions[edition]
+ if(!tier&&!series)return drawWords(cards,packSize)
+ const pool=series?seriesBook.get(series).pool:cards.filter(c=>c.i>=tier)
+ const guaranteed=drawWords(pool,1)[0]
+ const tail=drawWords(cards.filter(card=>card!==guaranteed),packSize-1)
+ return drawWords([guaranteed,...tail],packSize)
 }
 // code / 目标 / 统计项 / 数量 / 奖励包种类
 const questList={
@@ -47845,15 +48382,19 @@ function focusClock(store,refresh){
 function initQuests(){
  const store=createQuestStore(),modal=$('questCenter'),tabButtons=[...$('questTabs').children]
  const papers=new Map()
+ let themeWallet=false
  let chosenTicket=null,currentId=null,scope='day',limit=5,available=[],lastMinute=-1
- const label=i=>i?'保底 '+stock[foilEditions[i].tier][0]+(i===4?'':'+'):'随机 10 张'
+ const label=i=>foilEditions[i].series?'至少 1 张'+foilEditions[i].name+'卡':i?'保底 '+stock[foilEditions[i].tier][0]+(i===4?'':'+'):'随机 10 张'
  // 预览与撕开的包装使用相同的 HELLO! 纹理与色值。
  function mini(kind){
    const c=document.createElement('canvas')
    c.width=220;c.height=352;c.setAttribute('aria-hidden','true')
    const g=c.getContext('2d')
    if(!papers.has(kind)){
-     g.drawImage(bagImage,0,0,c.width,c.height)
+     const q=foilEditions[kind]
+     g.imageSmoothingQuality='high'
+     g.drawImage(q.series?seriesTexture(seriesBook.get(q.series)):bagImage,0,0,c.width,c.height)
+     if(q.series){papers.set(kind,c);return c}
      const image=g.getImageData(0,0,c.width,c.height),data=image.data,rgb=foilEditions[kind].rgb
      for(let j=0;j<data.length;j+=4){
        for(let n=0;n<3;n++)data[j+n]*=rgb[n]
@@ -47883,7 +48424,8 @@ function initQuests(){
      $('studyCard').focus({preventScroll:true})
      timer.activity()
    }else{
-     pose.tint=foilEditions[kind].rgb;drawPack()
+     setPackEdition(kind);drawPack()
+     if(seriesWrap)signal('seriesPick',kind)
      $('hold').focus({preventScroll:true})
      $('announce').textContent=foilEditions[kind].name+'卡包　'+label(kind)
    }
@@ -47900,7 +48442,11 @@ function initQuests(){
    $('shopLeft').textContent='购入 '+supply.bought
    const packs=$('rewardTypes')
    packs.replaceChildren()
-   for(const i of shopOrder){
+   $('setCount').textContent=seriesOrder.reduce((n,i)=>n+store.ticketList(i).length,0)
+   $('basePacks').setAttribute('aria-pressed',!themeWallet)
+   $('setPacks').setAttribute('aria-pressed',themeWallet)
+   packs.classList.toggle('seriesWallet',themeWallet)
+   for(const i of themeWallet?seriesOrder:shopOrder){
      const available=store.ticketList(i)
      const amount=i?available.length:supply.ordinary
      const card=create('article','packType'),btn=create('button','taskBtn',amount?'拆卡包':i?'未获得':'已用完')
@@ -47912,6 +48458,18 @@ function initQuests(){
      const swatch=create('div','packSwatch')
      swatch.append(mini(i),create('b','packQty','× '+amount))
      card.append(swatch,create('h3','',foilEditions[i].name+'包'),create('div','rewardLevel',i?label(i):'每日 +3'),btn)
+     if(themeWallet){
+       const q=seriesBook.get(foilEditions[i].series)
+       if(!amount){
+         btn.disabled=false;btn.className='plainBtn'
+         btn.setAttribute('aria-label','购买'+q.name+'包')
+         btn.textContent='去商店';btn.onclick=()=>openStore(q)
+       }
+       const view=create('button','showSeries')
+       view.setAttribute('aria-label','查看'+q.name+'系列图鉴')
+       view.append(swatch.firstChild);swatch.prepend(view)
+       view.onclick=()=>{modal.close();openSeries(q.series)}
+     }
      packs.append(card)
    }
    const saved=store.unfinished()
@@ -48003,6 +48561,12 @@ function initQuests(){
    const elapsed=floor((store.read().days[daysKey(new Date())]?.ms||0)/60000)
    if(changed||elapsed!==lastMinute){lastMinute=elapsed;refresh(changed)}
  })
+ function openWallet(series=false){
+   themeWallet=series
+   $('homeStock').click()
+ }
+ $('basePacks').onclick=()=>{themeWallet=false;wallet()}
+ $('setPacks').onclick=()=>{themeWallet=true;wallet()}
  function show(){
    if(grip||tween||modal.open)return
    if($('shelf').open)$('shelf').close()
@@ -48024,7 +48588,7 @@ function initQuests(){
    const packet=store.begin(chosenTicket)
    chosenTicket=null
    if(!packet){
-     pose=defaultPose();drawPack()
+     pose=defaultPose();setPackEdition(0);drawPack()
      show();choose('packs');return false
    }
    currentId=packet.id;batch=packet.deck
@@ -48049,11 +48613,11 @@ function initQuests(){
    const row=store.read().packs[currentId]
    return row?row.done:(1<<packSize)-1
  }
- function resetChoice(){chosenTicket=null}
+ function resetChoice(){chosenTicket=null;setPackEdition(0)}
  refresh()
  return {begin,reveal,solved,failed:store.failed,doneCount,practiced,resetChoice,displayInventory,stockLabels,canOpenNormal:()=>store.supplies().ordinary>0,
     get currentId(){return currentId},
-    mini,label,store,show,refresh}
+    mini,label,store,show,refresh,openWallet,get inSeriesWallet(){return themeWallet}}
 }
 const quests=initQuests()
 
@@ -48082,6 +48646,7 @@ function startShop(){
    const list=$('shopGoods'),receipts=$('receipts'),bank=store.bank(),history=category==='log'
    receipts.hidden=!history;list.hidden=history
    receipts.replaceChildren();list.replaceChildren()
+   list.classList.toggle('seriesShop',category==='series')
    if(history){
      if(!bank.history.length)receipts.append(create('div','noTrade','暂无收支记录'))
      for(const row of bank.history){
@@ -48094,11 +48659,20 @@ function startShop(){
      }
      return
    }
-   for(const g of stockItems.filter(v=>pack(v)===(category==='packs'))){
+   for(const g of stockItems){
+     const kind=pack(g)?foilEditions[g.edition]:null
+     if(category!==(kind?.series?'series':kind?'packs':'items'))continue
      const tile=create('article','product'),pic=create('div','productArt')
      tile.dataset.sku=g.id
      if(pack(g))pic.style.setProperty('--shopTint',foilEditions[g.edition].rgb.map(v=>round(v*255)).join(' '))
      pic.append(art(g))
+     if(kind?.series){
+       const view=create('button','showSeries')
+       view.setAttribute('aria-label','查看'+kind.name+'系列图鉴')
+       view.append(pic.firstChild)
+       view.onclick=()=>{exit();openSeries(kind.series)}
+       pic.append(view)
+     }
      const qty=pack(g)?g.edition===0?store.supplies().ordinary:store.ticketList(g.edition).length:bank[g.id]
      const info=create('div','productInfo')
      info.append(create('h3','',g.name),create('div','benefit',benefit(g)),create('div','itemCount',pack(g)?'库存 '+qty+' 包':'可用 '+qty+' 次'))
@@ -48123,6 +48697,10 @@ function startShop(){
    $('buyTitle').textContent=g.name
    $('buyBenefit').replaceChildren(create('span','',benefit(g)),goldChip(g.price))
    $('cancelBuy').textContent='取消'
+   const q=foilEditions[g.edition]
+   checkout.classList.toggle('seriesBuy',!!q?.series)
+   $('coverNotice').hidden=!q?.series
+   if(q?.series)$('coverNotice').textContent='10 张　·　封面 SP '+q.cover+' 不保底'
    reviewPrice()
    checkout.showModal()
    $('cancelBuy').focus({preventScroll:true})
@@ -48131,7 +48709,7 @@ function startShop(){
    if(checkout.open)checkout.close()
    if(shop.open)shop.close()
  }
- function wallet(){exit();$('homeStock').click()}
+ function wallet(){exit();quests.openWallet(category==='series')}
  function tasks(){exit();quests.show()}
  function buy(){
    if(!product||!checkout.open)return
@@ -48146,15 +48724,18 @@ function startShop(){
    $('cancelBuy').textContent='返回商店'
    signal('grid');quests.refresh();render()
  }
- function show(){
+ function show(series=null){
    if(grip||tween||shop.open)return
    for(const dialog of [$('questCenter'),$('shelf')])if(dialog.open)dialog.close()
-   clearShow();category='packs';shop.showModal();render();shop.scrollTop=0
+   clearShow();category=series?'series':'packs';shop.showModal();render();shop.scrollTop=0
    $('exitShop').focus({preventScroll:true})
+   const target=series?.edition&&$('shopGoods').querySelector('[data-sku="pack'+series.edition+'"]')
+   if(target){target.scrollIntoView({block:'nearest'});target.querySelector('.price').focus({preventScroll:true})}
  }
  $('buy').onclick=buy
  $('cancelBuy').onclick=$('closeBuy').onclick=()=>checkout.close()
- $('shopButton').onclick=$('toShop').onclick=show
+ $('shopButton').onclick=()=>show()
+ $('toShop').onclick=()=>show(quests.inSeriesWallet?true:null)
  $('exitShop').onclick=exit
  $('shopWallet').onclick=wallet
  $('earnCoins').onclick=tasks
@@ -48165,8 +48746,9 @@ function startShop(){
  window.addEventListener('storage',e=>{
    if((e.key===store.storageKey||!e.key)&&shop.open){render();if(checkout.open)reviewPrice()}
  })
+ return show
 }
-startShop()
+const openStore=startShop()
 
 ;
 function setHomeView(visible){
@@ -48272,6 +48854,8 @@ function initSaveManager(){
    for(const [id,row] of values(packs)){
      ok(isId(id)&&obj(row)&&words(row.words)&&row.words.length===packSize)
      ok(Number.isSafeInteger(row.opened)&&row.opened>0&&number(row.tier)&&row.tier<foilEditions.length)
+     const series=foilEditions[row.tier].series
+     if(series)ok(row.words.some(w=>seriesBook.get(series).words.has(w)))
      ok(number(row.cursor)&&row.cursor<packSize&&number(row.seen)&&row.seen<1024&&number(row.done)&&row.done<1024)
    }
    for(const [id,v] of values(tickets))ok(isId(id)&&(v==='normal'||number(v)&&v<foilEditions.length))

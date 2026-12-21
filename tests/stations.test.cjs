@@ -123,11 +123,12 @@ test('all 24 routes have 192 unique bilingual prompts and a separate spelling fi
   assert.equal(moves.size, 8)
 })
 
-test('Echo has all 1,054 offline cues, gives the same audio for homophones and never grades silence', () => {
+test('Echo has all 1,072 offline cues, gives the same audio for homophones and never grades silence', () => {
   assert.deepEqual(Object.keys(clips).sort(), cards.map(c => c.w).sort())
-  assert.equal(api.peers.size, 41)
+  assert.equal(api.peers.size, 43)
+  assert.deepEqual(api.peers.get('bee'), ['be'])
   assert.deepEqual(api.peers.get('wood'), ['would'])
-  assert.equal(new Set(Object.values(clips)).size, 1033)
+  assert.equal(new Set(Object.values(clips)).size, 1050)
   for (const c of cards) {
     const mp3 = Buffer.from(clips[c.w], 'base64')
     assert.equal(mp3[0], 255)

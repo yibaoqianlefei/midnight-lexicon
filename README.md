@@ -1,8 +1,8 @@
 # WORD FLIP! · 翻个词
 
-[打开游戏](https://yibaoqianlefei.github.io/midnight-lexicon/)　[直接进入 PLAY](https://yibaoqianlefei.github.io/midnight-lexicon/#play)　[几何卡册](https://yibaoqianlefei.github.io/midnight-lexicon/geometry.html)　[系列任务](https://yibaoqianlefei.github.io/midnight-lexicon/#quests/series)　[系列图鉴](https://yibaoqianlefei.github.io/midnight-lexicon/#series)　[天气卡册](https://yibaoqianlefei.github.io/midnight-lexicon/weather.html)　[材质卡册](https://yibaoqianlefei.github.io/midnight-lexicon/materials.html)
+[打开游戏](https://yibaoqianlefei.github.io/midnight-lexicon/)　[直接进入 PLAY](https://yibaoqianlefei.github.io/midnight-lexicon/#play)　[动物邮票卡册](https://yibaoqianlefei.github.io/midnight-lexicon/animals.html)　[几何卡册](https://yibaoqianlefei.github.io/midnight-lexicon/geometry.html)　[系列任务](https://yibaoqianlefei.github.io/midnight-lexicon/#quests/series)　[系列图鉴](https://yibaoqianlefei.github.io/midnight-lexicon/#series)　[天气卡册](https://yibaoqianlefei.github.io/midnight-lexicon/weather.html)　[材质卡册](https://yibaoqianlefei.github.io/midnight-lexicon/materials.html)
 
-一款用像素卡牌练习英语词汇的网页游戏。词库包含 1054 个不同的单词，每张卡都有动态画面、音标、搭配和三个双语语境。
+一款用像素卡牌练习英语词汇的网页游戏。词库包含 1072 个不同的单词，每张卡都有动态画面、音标、搭配和三个双语语境。
 
 ## PLAY · 游戏
 
@@ -23,11 +23,11 @@
 
 独立答对得 100 分，连续答对每次多 20 分，单次最高 200 分。使用提示、看译文、拼字或重试后答对得 50 分。每条完整连线再加 150 分。结算后点词卡回看例句。键盘可用 1–9 选格，接龙可用方向键和英文字母，双面配对可按 A、B、C。按 Enter 确认。双轨调度用 A、B 或方向键扳道。电台输入框为空时按空格重播。点单可用数字键选货和选词，点已放的词块撤回。
 
-电台内置全部 1054 个单词的离线合成报词。20 组同音标单词共用对应读音，配合英文例句区分拼写。播放失败时尝试设备自带的本地英语语音。静音、无可用音频或主动选择文字模式时可读句拼写。使用过文字模式的整局计入文字成绩，点电台右上角问号查看两类最高分。
+电台内置全部 1072 个单词的离线合成报词。21 组同音标单词共用对应读音，配合英文例句区分拼写。播放失败时尝试设备自带的本地英语语音。静音、无可用音频或主动选择文字模式时可读句拼写。使用过文字模式的整局计入文字成绩，点电台右上角问号查看两类最高分。
 
 ## 收藏编号
 
-[全部词库](https://yibaoqianlefei.github.io/midnight-lexicon/#cards) 支持连续向下浏览。搜索和等级筛选固定在顶部，点击「↑ 顶部」可快速返回。卡面在接近屏幕时才绘制，切换分类再回来会恢复浏览位置。可输入四位编号、英文或中文查找。搜索「色卡」「材质卡」「天气卡」或「几何卡」可查看对应系列。全库共有 448 张 N、262 张 R、162 张 SR、104 张 SSR、47 张 UR 和 31 张 SP。
+[全部词库](https://yibaoqianlefei.github.io/midnight-lexicon/#cards) 支持连续向下浏览。搜索和等级筛选固定在顶部，点击「↑ 顶部」可快速返回。卡面在接近屏幕时才绘制，切换分类再回来会恢复浏览位置。可输入四位编号、英文或中文查找。搜索「色卡」「材质卡」「天气卡」「几何卡」或「动物卡」可查看对应系列。全库共有 450 张 N、267 张 R、165 张 SR、108 张 SSR、50 张 UR 和 32 张 SP。
 
 - **No. 0001 · China** 为五星红旗 SP，带手写「中國」签名。五星位置参考[国旗制法说明](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html)。
 - **No. 1000 · thousand** 保留黑金千词纪念章。原首卡 `drift` 移至 **No. 1010**，收藏仍按单词识别。700 张和 1000 张成就保留原领奖记录。
@@ -38,7 +38,7 @@
 
 [打开图鉴](https://yibaoqianlefei.github.io/midnight-lexicon/#series)　[查看系列包商店](https://yibaoqianlefei.github.io/midnight-lexicon/#series-packs)
 
-卡片库的「系列图鉴」收录 85 张系列卡。点击封面切换系列，手机上可以左右滑动封面栏。进度只计算完成练习的单词。选择「已获得」「待练习」「未遇见」可查看各自的卡片，也可以按等级、编号和单词筛选。到期复习、错词、易混词和连练分别保存本系列进度。
+卡片库的「系列图鉴」收录 121 张系列卡。点击封面切换系列，手机上可以左右滑动封面栏。进度只计算完成练习的单词。选择「已获得」「待练习」「未遇见」可查看各自的卡片，也可以按等级、编号和单词筛选。到期复习、错词、易混词和连练分别保存本系列进度。
 
 | 系列 | 词卡数 | 固定封面 SP | 价格（金币） |
 | --- | ---: | --- | ---: |
@@ -47,10 +47,28 @@
 | [材质](https://yibaoqianlefei.github.io/midnight-lexicon/#series/materials) | 12 | No. 1029 silver | 160 |
 | [颜色](https://yibaoqianlefei.github.io/midnight-lexicon/#series/colors) | 12 | No. 0960 black | 160 |
 | [数字](https://yibaoqianlefei.github.io/midnight-lexicon/#series/numbers) | 13 | No. 1017 twelve | 160 |
+| [动物](https://yibaoqianlefei.github.io/midnight-lexicon/#series/animals) | 36 | No. 1072 tiger | 120 |
 
 **每包至少一张指定系列卡。** 先从本系列等概率抽一张，再从其余词库中抽九张，洗牌后翻开。包内单词互不重复，同一包可能开出多张该系列的卡。封面只展示一张 SP，抽取时不保底 SP 或未获得的卡。其他 SP 仍可抽到。
 
 点击商品封面可查看图鉴，点击价格购买。买入后前往「我的卡包 → 系列包」，选择卡包，沿封口向左或向右撕开。未拆封退出不消耗卡包。已开包可在「继续学习」恢复原词序和练习记录。暂停动效和静音分别控制画面与声音。
+
+## 动物邮票
+
+[全套图鉴](https://yibaoqianlefei.github.io/midnight-lexicon/#animals)　[山林与水岸试练](https://yibaoqianlefei.github.io/midnight-lexicon/#quests/series/animals)　[动物群像](https://yibaoqianlefei.github.io/midnight-lexicon/animals.html#animal)　[熊猫特签](https://yibaoqianlefei.github.io/midnight-lexicon/animals.html#panda)　[老虎特签](https://yibaoqianlefei.github.io/midnight-lexicon/animals.html#tiger)　[看图选词](https://yibaoqianlefei.github.io/midnight-lexicon/animals.html#quiz)
+
+动物系列收录 36 张动态齿孔邮票。重绘 18 张原卡，新增 No. 1055–1072。No. 0207 swallow 调为 UR，原编号和学习记录保留。No. 0699 animal 展示草原群像。两张 SP 是 No. 1070 panda 和 No. 1072 tiger，封面只使用老虎。
+
+拖动票面观察光泽和前后景，松手触发该卡的光效。练习图隐藏单词、签名和邮戳。独立卡册内置读音和错题重练，不写入游戏存档。
+
+| 等级 | 重绘 | 新增 |
+| --- | --- | --- |
+| N | coral、butterfly、ant、frog、horse、sheep、animal | bird、fish |
+| R | shark、fox、seal | rabbit、dog、duck、bee、squirrel |
+| SR | whale、crab、insect、bear | snake、cat、monkey |
+| SSR | cattle、deer | turtle、swan、elephant、eagle |
+| UR | swallow、owl | wolf、lion |
+| SP | — | panda、tiger |
 
 ## 几何形态
 
@@ -123,9 +141,9 @@
 
 ## 任务与商店
 
-**[系列任务](https://yibaoqianlefei.github.io/midnight-lexicon/#quests/series)** 按天气、几何、材质、颜色和数字分别记录。每项长期任务奖励本系列卡包 1 个，每项只领一次，五个系列共 15 项。点击「一键领取」只领取当前系列已达标的长期奖励。
+**[系列任务](https://yibaoqianlefei.github.io/midnight-lexicon/#quests/series)** 按天气、几何、材质、颜色、数字和动物分别记录。每项长期任务奖励本系列卡包 1 个，每项只领一次，六个系列共 18 项。点击「一键领取」只领取当前系列已达标的长期奖励。
 
-| 长期目标 | 天气、几何 | 材质、颜色、数字 |
+| 长期目标 | 天气、几何、动物 | 材质、颜色、数字 |
 | --- | ---: | ---: |
 | 试练或已收集的不同词 | 6 | 6 |
 | 正式练习中两关无提示全对的不同词 | 6 | 4 |
@@ -133,7 +151,7 @@
 
 还没有卡也能借词试练。完成辨认和拼写两关即可计入初识任务，错题需要订正。借词不收卡、不发词汇金币、不改变待练习和复习记录。已获得的单词和通过试练的单词去重后合计。旧存档中已有的收藏、独立答对与隔日复习记录也计入进度。
 
-**本周专攻** 按本地时间周一至周日计算。同一系列有 3 天分别复习至少 2 个不同旧词，且这些天合计覆盖至少 4 个不同旧词，即可选择该系列包。旧词须在练习日之前已获得。五个系列每周共用一次领取机会，请在当周选择。已入库的包会保留。领取系列奖励不额外发金币，正式学习的金币规则保持不变。
+**本周专攻** 按本地时间周一至周日计算。同一系列有 3 天分别复习至少 2 个不同旧词，且这些天合计覆盖至少 4 个不同旧词，即可选择该系列包。旧词须在练习日之前已获得。六个系列每周共用一次领取机会，请在当周选择。已入库的包会保留。领取系列奖励不额外发金币，正式学习的金币规则保持不变。
 
 任务中心另有 10 项每日任务、12 项每周任务和 28 项长期成就。学完一包需要完成该包全部十张词卡的练习。复习同一张卡不会重复推进同一包。计时只在前台学习时累计，长时间无操作会暂停。
 

@@ -27,9 +27,9 @@ const source = [
 // The gallery renderers build outlines at load time. Node only needs their SVG path strings here.
 const game = new Function('cards', 'crypto', 'Path2D', source)(cards, webcrypto, String)
 
-test('the release parses and all 1,054 cards have distinct words and artwork entries', () => {
+test('the release parses and all 1,072 cards have distinct words and artwork entries', () => {
   assert.doesNotThrow(() => new Function(section('<script>', '</script>').slice(8)))
-  assert.equal(cards.length, 1054)
+  assert.equal(cards.length, 1072)
   for (const key of ['w', 'num', 'title']) {
     assert.equal(new Set(cards.map(c => String(c[key]).toLowerCase())).size, cards.length, key)
   }
@@ -47,7 +47,7 @@ test('the release parses and all 1,054 cards have distinct words and artwork ent
     if (card.key === -1) assert.equal(typeof game.scenes[card.w], 'function', card.w)
     if (card.key >= 0 && card.key < 6) assert.equal(card.w, originals[card.key])
   }
-  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [448, 262, 162, 104, 47, 31])
+  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [450, 267, 165, 108, 50, 32])
   assert.equal(cards[0].w, 'China')
   assert.equal(cards[0].code, 'SP')
   assert.equal(cards[1009].w, 'drift')
@@ -115,7 +115,7 @@ test('geometry redraws twelve existing cards in place and adds only one SP', () 
   assert.deepEqual(old.map(c => c.id + 1), [131, 141, 142, 143, 149, 150, 159, 243, 312, 343, 546, 589])
   assert.equal(old.map(c => c.w).join(' '), 'arc length width section horizontal vertical dimension curve angle height line point')
   assert.equal(old.map(c => c.code).join(' '), 'N N R UR N R N R UR N SSR N')
-  assert.deepEqual(series.slice(12), cards.slice(1042))
+  assert.deepEqual(series.slice(12), cards.slice(1042, 1054))
   assert.equal(series.slice(12).map(c => c.w).join(' '), 'circle square triangle rectangle oval parallel zigzag cylinder spiral cube pyramid sphere')
   assert.deepEqual(series.filter(c => c.code === 'SP').map(c => c.w), ['sphere'])
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => series.filter(c => c.i === i).length), [8, 6, 3, 3, 3, 1])
@@ -130,6 +130,51 @@ test('geometry redraws twelve existing cards in place and adds only one SP', () 
     assert.equal(game.vocabularyTask(card, 'match', 1).mode, 'WORD PAIR')
     assert.equal(game.vocabularyTask(card, 'spell').answer, card.w)
   }
+})
+
+test('wildlife redraws 18 old cards, adds 18 words, and reserves SP for panda and tiger', () => {
+  const group = cards.filter(c => c.animal)
+  const previous = group.filter(c => c.id < 1054)
+  assert.equal(group.length, 36)
+  assert.deepEqual(previous.map(c => c.id + 1), [81, 94, 117, 119, 196, 200, 202, 207, 209, 211, 213, 215, 232, 252, 298, 319, 366, 699])
+  assert.equal(previous.map(c => c.w).join(' '), 'whale crab shark coral insect butterfly ant swallow bear fox frog owl seal horse sheep cattle deer animal')
+  assert.equal(previous.map(c => c.code).join(' '), 'SR SR R N SR N N UR SR R N UR R N N SSR SSR N')
+  assert.deepEqual(group.slice(18), cards.slice(1054))
+  assert.equal(group.slice(18).map(c => c.w).join(' '), 'bird fish rabbit dog duck bee squirrel snake cat monkey turtle swan elephant eagle wolf panda lion tiger')
+  assert.deepEqual(group.filter(c => c.i === 5).map(c => c.w), ['panda', 'tiger'])
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => group.filter(c => c.i === i).length), [9, 8, 7, 6, 4, 2])
+  for (const c of group) {
+    const q = game.vocabularyTask(c)
+    assert.equal(q.mode, 'ANIMAL')
+    assert.equal(q.cn, '')
+    assert.equal(q.answer, c.w)
+    assert.equal(new Set(q.choices).size, 4)
+    assert.ok(q.choices.includes(c.w))
+    assert.ok(q.choices.every(w => group.some(k => k.w === w)))
+    assert.equal(game.vocabularyTask(c, 'match', 1).mode, 'WORD PAIR')
+    assert.equal(game.vocabularyTask(c, 'spell').answer, c.w)
+  }
+  const montage = cards[698]
+  assert.equal(montage.title, '草原相会')
+  for (const word of ['elephant', 'bird', 'zebra', 'giraffe']) {
+    assert.ok(!game.vocabularyTask(montage).choices.includes(word))
+  }
+  assert.match(cards[206].example, /swallow/i)
+  assert.match(cards[231].label, /海豹/)
+  assert.match(game.vocabularyTask(cards[206], 'spell', 1).cn, /吞咽/)
+  assert.match(game.vocabularyTask(cards[231], 'spell', 0).cn, /封/)
+})
+
+test('animal stamp pages share all 36 drawings and reveal no text or signature in quiz mode', () => {
+  const group = cards.filter(c => c.animal).sort((a, b) => a.i - b.i || a.id - b.id)
+  const stamp = section('const wildlifeKit=', 'const geometryKit=')
+  const script = checkAlbum('animals.html', group)
+  assert.ok(script.includes(stamp))
+  assert.ok(script.includes('wildlifeKit.prompt(sample,'))
+  assert.deepEqual([...stamp.matchAll(/drawer\.(\w+)=/g)].map(m => m[1]).sort(), group.map(c => c.w).sort())
+  const prompt = section('function prompt(ctx,c,time)', 'function motion(A,S,rec,time')
+  assert.match(prompt, /board\(c,time/)
+  assert.doesNotMatch(prompt, /autograph|stockPrint|fillText|serial|signScripts/)
 })
 
 test('the geometry quiz shares the renderer and excludes signatures and captions from prompts', () => {
@@ -213,7 +258,7 @@ test('hello reuses the HELLO! reverse and the three signed cards have individual
 
 test('every face and caption use the same four-digit serial', () => {
   const serial = new Function(section('const serial=', 'function drawWords(') + '\nreturn serial')()
-  assert.equal(new Set(cards.map(serial)).size, 1054)
+  assert.equal(new Set(cards.map(serial)).size, 1072)
   assert.equal(serial(cards[0]), 'No. 0001')
   assert.equal(serial(cards[999]), 'No. 1000')
   assert.equal(serial(cards[1009]), 'No. 1010')
@@ -223,13 +268,14 @@ test('every face and caption use the same four-digit serial', () => {
   assert.equal(serial(cards[1029]), 'No. 1030')
   assert.equal(serial(cards[1041]), 'No. 1042')
   assert.equal(serial(cards[1053]), 'No. 1054')
+  assert.equal(serial(cards[1071]), 'No. 1072')
   assert.ok(section('function typeset(', 'const glyphs=').includes('write(serial(card),'))
 })
 
 test('all six pack types draw ten unique words and respect the rarity guarantee', () => {
   const order = cards.map(c => c.w)
   assert.equal(game.packSize, 10)
-  assert.equal(game.foilEditions.length, 11)
+  assert.equal(game.foilEditions.length, 12)
   assert.deepEqual(game.foilEditions.slice(0, 6).map(q => q.tier), [0, 2, 3, 4, 5, 1])
   for (const [index, { tier }] of game.foilEditions.slice(0, 6).entries()) {
     for (let trial = 0; trial < 100; trial++) {

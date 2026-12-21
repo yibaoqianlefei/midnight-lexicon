@@ -1,6 +1,6 @@
 # WORD FLIP! · 翻个词
 
-[打开游戏](https://yibaoqianlefei.github.io/midnight-lexicon/)　[直接进入 PLAY](https://yibaoqianlefei.github.io/midnight-lexicon/#play)　[几何卡册](https://yibaoqianlefei.github.io/midnight-lexicon/geometry.html)　[系列图鉴](https://yibaoqianlefei.github.io/midnight-lexicon/#series)　[天气卡册](https://yibaoqianlefei.github.io/midnight-lexicon/weather.html)　[材质卡册](https://yibaoqianlefei.github.io/midnight-lexicon/materials.html)
+[打开游戏](https://yibaoqianlefei.github.io/midnight-lexicon/)　[直接进入 PLAY](https://yibaoqianlefei.github.io/midnight-lexicon/#play)　[几何卡册](https://yibaoqianlefei.github.io/midnight-lexicon/geometry.html)　[系列任务](https://yibaoqianlefei.github.io/midnight-lexicon/#quests/series)　[系列图鉴](https://yibaoqianlefei.github.io/midnight-lexicon/#series)　[天气卡册](https://yibaoqianlefei.github.io/midnight-lexicon/weather.html)　[材质卡册](https://yibaoqianlefei.github.io/midnight-lexicon/materials.html)
 
 一款用像素卡牌练习英语词汇的网页游戏。词库包含 1054 个不同的单词，每张卡都有动态画面、音标、搭配和三个双语语境。
 
@@ -27,7 +27,7 @@
 
 ## 收藏编号
 
-在「卡片库 → 全部词库」中输入四位编号、英文或中文。搜索「色卡」「材质卡」「天气卡」或「几何卡」可查看对应系列。全库共有 448 张 N、262 张 R、162 张 SR、104 张 SSR、47 张 UR 和 31 张 SP。
+[全部词库](https://yibaoqianlefei.github.io/midnight-lexicon/#cards) 支持连续向下浏览。搜索和等级筛选固定在顶部，点击「↑ 顶部」可快速返回。卡面在接近屏幕时才绘制，切换分类再回来会恢复浏览位置。可输入四位编号、英文或中文查找。搜索「色卡」「材质卡」「天气卡」或「几何卡」可查看对应系列。全库共有 448 张 N、262 张 R、162 张 SR、104 张 SSR、47 张 UR 和 31 张 SP。
 
 - **No. 0001 · China** 为五星红旗 SP，带手写「中國」签名。五星位置参考[国旗制法说明](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html)。
 - **No. 1000 · thousand** 保留黑金千词纪念章。原首卡 `drift` 移至 **No. 1010**，收藏仍按单词识别。700 张和 1000 张成就保留原领奖记录。
@@ -123,7 +123,19 @@
 
 ## 任务与商店
 
-任务中心有 10 项每日任务、12 项每周任务和 28 项长期成就。学完一包需要完成该包全部十张词卡的练习。复习同一张卡不会重复推进同一包。计时只在前台学习时累计，长时间无操作会暂停。
+**[系列任务](https://yibaoqianlefei.github.io/midnight-lexicon/#quests/series)** 按天气、几何、材质、颜色和数字分别记录。每项长期任务奖励本系列卡包 1 个，每项只领一次，五个系列共 15 项。点击「一键领取」只领取当前系列已达标的长期奖励。
+
+| 长期目标 | 天气、几何 | 材质、颜色、数字 |
+| --- | ---: | ---: |
+| 试练或已收集的不同词 | 6 | 6 |
+| 正式练习中两关无提示全对的不同词 | 6 | 4 |
+| 在收卡日期之后复习的不同词 | 5 | 3 |
+
+还没有卡也能借词试练。完成辨认和拼写两关即可计入初识任务，错题需要订正。借词不收卡、不发词汇金币、不改变待练习和复习记录。已获得的单词和通过试练的单词去重后合计。旧存档中已有的收藏、独立答对与隔日复习记录也计入进度。
+
+**本周专攻** 按本地时间周一至周日计算。同一系列有 3 天分别复习至少 2 个不同旧词，且这些天合计覆盖至少 4 个不同旧词，即可选择该系列包。旧词须在练习日之前已获得。五个系列每周共用一次领取机会，请在当周选择。已入库的包会保留。领取系列奖励不额外发金币，正式学习的金币规则保持不变。
+
+任务中心另有 10 项每日任务、12 项每周任务和 28 项长期成就。学完一包需要完成该包全部十张词卡的练习。复习同一张卡不会重复推进同一包。计时只在前台学习时累计，长时间无操作会暂停。
 
 获得新词卡可得 5 枚金币，复习已有词卡可得 2 枚金币。同一个词每天只结算一次。完成任务后可领取卡包和金币。商店仅使用游戏金币，可购买等级包、系列包、二选一橡皮、字母灯和双倍星。
 

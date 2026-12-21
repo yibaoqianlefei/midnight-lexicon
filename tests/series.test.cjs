@@ -12,17 +12,17 @@ function section(start, end) {
   return html.slice(a, b)
 }
 const cards = JSON.parse(section('const cards=', ',stock=').slice(12))
-function fixture() {
+function fixture(owned = cards.slice(0, 200)) {
   const db = new Map()
   const storage = { getItem: key => db.get(key), setItem: (key, value) => db.set(key, value) }
   const create = new Function('cards', 'crypto', 'localStorage', 'study', [
     'const {min,max,floor,round}=Math',
     section('const packSize=', 'function initShelf('),
-    section('function createDrill(', 'function turnOf('),
+    section('function createDrill(', 'const calendarPlus='),
     section('const foilEditions=', 'function focusClock('),
-    'return {seriesBook, seriesQuery, stockItems, createDrill, validDrill, dealEdition, store:createQuestStore()}'
+    'return {seriesBook, seriesQuery, seriesGoals, questPeriod, stockItems, createDrill, advanceDrill, validDrill, dealEdition, store:createQuestStore()}'
   ].join('\n'))
-  return () => create(cards, webcrypto, storage, { list: () => cards.slice(0, 200) })
+  return () => create(cards, webcrypto, storage, { list: () => owned })
 }
 
 const expected = [
@@ -113,4 +113,104 @@ test('a saved series exercise cannot resume in another series or overwrite a glo
   store.checkpoint('shelf.weather.pending', weather)
   assert.deepEqual(reload().store.resumeDrill('shelf.weather.pending'), weather)
   assert.deepEqual(reload().store.resumeDrill('shelf.pending'), run(['line']))
+})
+
+test('intro trials resume without awarding cards, coins, review credit or other quest progress', () => {
+  const reload = fixture([])
+  const { store, seriesGoals, questPeriod, createDrill, advanceDrill } = reload()
+  const period = questPeriod()
+  const groups = seriesGoals(store.read(), period, [])
+  assert.equal(groups.length, 5)
+  for (const { q, tasks } of groups) {
+    const [intro] = tasks
+    const key = 'shelf.' + q.series + '.intro'
+    const words = intro.pool.map(c => c.w)
+    assert.equal(new Set(words).size, 6)
+    assert(words.every(w => q.words.has(w)))
+    assert.equal(store.claimSeries(q.series, [intro.id]), 0)
+    const run = createDrill(words, 'intro', () => ({ recall: false, version: 0 }))
+    advanceDrill(run, false)
+    store.checkpoint(key, run, { ok: false, w: words[0] })
+    assert.deepEqual(reload().store.resumeDrill(key), run)
+    while (run.queue.length) {
+      const word = run.rows[run.queue[0]].w
+      if (advanceDrill(run, true)) store.trialWord(key, run, word)
+    }
+    assert.equal(reload().store.resumeDrill(key), null)
+    assert.deepEqual(new Set(store.read().seriesTrials[q.series]), new Set(words))
+    assert.equal(store.claimSeries(q.series, [intro.id, intro.id]), 1)
+    assert.equal(reload().store.claimSeries(q.series, [intro.id]), 0)
+    assert.equal(store.ticketList(q.edition).length, 1)
+    const packet = store.begin(intro.id)
+    assert(packet.deck.some(c => q.words.has(c.w)))
+    assert.equal(store.claimSeries(q.series, [intro.id]), 0)
+    assert.equal(store.read().tickets[intro.id], 0)
+    assert.equal(store.bank().coins, 0)
+    assert.equal(store.supplies().free, 3)
+  }
+  assert.deepEqual(store.read().days, {})
+  assert.deepEqual(store.read().mistakes, {})
+  assert.equal(store.read().results, undefined)
+  assert.equal(store.read().memory, undefined)
+})
+
+test('existing collections, borrowed words and past learning days count once per distinct word', () => {
+  const owned = cards.filter(c => c.weather).slice(0, 4)
+  const { store, seriesGoals, questPeriod } = fixture(owned)()
+  const state = store.read()
+  const words = owned.map(c => c.w)
+  const period = questPeriod(new Date(2026, 11, 25))
+  state.days['2026-12-10'] = { perfect: [...words, 'doesnotexist'], spaced: words }
+  state.days['2026-12-11'] = { perfect: words, spaced: words }
+  state.seriesTrials = { weather: [words[0], 'eclipse'] }
+  const g = seriesGoals(state, period, owned)
+  assert.deepEqual(g[0].tasks.map(t => t.count), [5, 4, 4, 0])
+  assert.equal(g[0].tasks[0].pool.length, 1)
+  assert.ok(!words.includes(g[0].tasks[0].pool[0].w))
+  assert.ok(g.slice(1).every(x => x.tasks.every(t => t.count === 0)))
+})
+
+test('15 lifetime rewards backfill separately, while a weekly choice survives reload and consumption', () => {
+  const reload = fixture(cards)
+  const { store, seriesGoals, questPeriod } = reload()
+  const period = questPeriod(new Date(2026, 11, 27))
+  const next = questPeriod(new Date(2027, 0, 1))
+  assert.equal(next.week, '2026-12-28')
+  const words = cards.map(c => c.w)
+  const state = store.read()
+  for (const day of ['21', '22', '23']) state.days['2026-12-' + day] = { perfect: words, spaced: words }
+  const balance = store.bank().coins
+  const groups = seriesGoals(state, period, cards)
+  for (const { q, tasks } of groups) {
+    assert.equal(tasks.length, 4)
+    assert.ok(tasks.every(t => t.ready))
+    assert.equal(store.claimSeries(q.series, tasks.map(t => t.id), period), 3)
+    assert.equal(store.ticketList(q.edition).length, 3)
+    assert.equal(store.claimSeries(q.series, tasks.map(t => t.id), period), 0)
+  }
+  const id = groups[0].tasks[3].id
+  assert.equal(store.claimSeries('numbers', [id], period), 1)
+  assert.equal(reload().store.claimSeries('weather', [id], period), 0)
+  const pack = store.begin(id)
+  assert.ok(pack.deck.some(c => c.digit !== undefined))
+  assert.equal(reload().store.claimSeries('geometry', [id], period), 0)
+  assert(seriesGoals(store.read(), period, cards).every(g => g.tasks[3].chosen === 10))
+  assert(seriesGoals(store.read(), next, cards).every(g => !g.tasks[3].claimed && !g.tasks[3].ready))
+  assert.equal(store.claimSeries('weather', [id], next), 0)
+  assert.equal(store.bank().coins, balance)
+})
+
+test('weekly progress requires three eligible days and four distinct previously earned words', () => {
+  const { store, seriesGoals, questPeriod } = fixture(cards)()
+  const state = store.read()
+  const period = questPeriod(new Date(2026, 11, 25))
+  const row = () => seriesGoals(state, period, cards)[0].tasks[3]
+  for (const day of [21, 22, 23]) state.days['2026-12-' + day] = { spaced: ['rain', 'wind'] }
+  state.days['2026-12-24'] = { spaced: ['fog', 'fog', 'point'] }
+  assert.equal(row().count, 3)
+  assert.equal(row().words, 2)
+  assert.equal(row().ready, false)
+  state.days['2026-12-24'].spaced.push('sky')
+  assert.equal(row().ready, true)
+  assert.equal(row().words, 4)
 })

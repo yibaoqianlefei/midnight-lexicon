@@ -2833,6 +2833,89 @@ body.still :is(.cart,#playButton,.flipSlot){transition:none}
  #checkout.seriesBuy{padding-block:12px}
  #checkout.seriesBuy #buyPicture{width:74px}
 }
+/* Keep the header available while artwork enters and leaves the viewport. */
+#shelf{height:96svh;scroll-padding-top:112px}
+#shelf .shelfTop{position:sticky;inset-block-start:0;z-index:60;background:white;box-shadow:0 0 0 1px white}
+#shelf .shelfTop:before{content:'';position:absolute;z-index:-1;background:white;inset:0;box-shadow:-44px 0 white,44px 0 white;border-bottom:1px solid #dedcea}
+#libraryTabs{position:sticky;top:var(--head-height,70px);background:white;z-index:56;padding:7px 0 10px;margin:0 0 4px}
+#libraryTabs:before{content:'';position:absolute;z-index:-1;background:white;inset:0;box-shadow:-44px 0 white,44px 0 white}
+#shelf{scroll-padding-top:calc(var(--head-height,70px) + 58px)}
+#scrollStart{font:15px var(--pixel);border:2px solid var(--ink);background:var(--gold);padding:6px 10px;white-space:nowrap}
+#trays .tile .stub{flex:none;width:100%;aspect-ratio:5/7;border:2px solid #c9c6d8;background:#f4f3fa;font:clamp(14px,2vw,22px) var(--pixel);color:#514a76;overflow-wrap:anywhere}
+#shelf #trays .tile .card{flex:none}
+@media(max-width:980px){.shelfBrand:has(#scrollStart:not([hidden])) h2 span{display:none}}
+@media(max-width:800px){#shelf{height:100svh}#scrollStart{font-size:13px;padding:5px 6px}}
+@media(max-width:580px){.shelfBrand:has(#scrollStart:not([hidden])) h2{display:none}}
+@media(max-width:359px){#shelf .shelfBrand h2{font-size:14px}}
+/* Series missions share the regular task window and its storage notifications. */
+#questCenter .questHead [data-scope=packs]{margin-left:auto;margin-right:15px;gap:8px;font:16px var(--pixel);box-shadow:2px 2px var(--ink);border:2px solid var(--ink);padding:6px 10px;position:relative}
+#questCenter .questHead [data-scope=packs][aria-pressed=true]{background:var(--purple);color:white}
+#packTotal{background:var(--purple);color:white;font-weight:400;padding:1px 5px}
+[aria-pressed=true] #packTotal{background:white;color:var(--purple)}
+#questTabs button:last-child{margin-left:0}
+#missionPanel{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;padding:15px 4px 4px 0}
+#missionRail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:2px 3px 5px 0}
+#missionRail .missionBook{display:grid;position:relative;grid-template-columns:auto 1fr;gap:3px 10px;padding:9px 10px;border:2px solid var(--ink);text-align:left;font:17px var(--pixel);box-shadow:2px 3px var(--ink)}
+#missionRail .missionBook[aria-pressed=true]{background:var(--purple);color:white}
+#missionRail .missionBook:hover{background:var(--gold);color:var(--ink)}
+#missionRail canvas,.missionReward canvas,.weekWon canvas{width:33px;height:auto;border:1px solid var(--ink);grid-row:span 2;transform:rotate(-5deg);box-shadow:2px 2px var(--ink)}
+.missionScore{font-size:15px}
+.missionHead,.missionWeek,.weekWon,.missionReward,#missionWin{display:flex;align-items:center;gap:10px}
+.missionHead{min-height:62px}
+#missionName{margin:0;font:22px var(--pixel);color:var(--purple)}
+#missionProgress{font:16px var(--pixel)}
+#claimSeries{margin-left:auto;min-height:34px;padding:5px 14px;font-size:16px;box-shadow:2px 2px var(--ink)}
+.missionRow{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 140px 90px;gap:20px;padding:14px 4px 15px 0;border-top:1px solid #dcdbea;min-height:86px}
+.missionRow>.taskDesc,.missionRow>.questClaim{grid-area:auto}
+.missionRow .countLine{margin-top:8px}
+.missionRow .questClaim{background:white}
+.missionRow[data-status=ready] .questClaim{background:var(--gold)}
+.missionRow .questClaim:enabled:hover{background:var(--purple);color:white}
+.missionRow .questClaim:disabled{background:#f1f0f6}
+.missionReward{justify-content:center;font:16px var(--pixel)}
+.missionReward b{font-weight:normal}
+.missionWeek{justify-content:space-between;border-top:2px solid var(--ink);padding-top:13px;color:var(--purple);font:17px var(--pixel)}
+.missionWeek b{font-weight:400}
+#weekChoice .missionRow{border:0}
+.weekWon{padding:13px 0 6px 4px}
+.progressFor{font-size:15px}
+#missionWin{background:#f2efff;border:2px solid var(--ink);padding:9px 14px;justify-content:space-between;position:sticky;bottom:0;font:17px var(--pixel);z-index:1}
+#missionWin button{font:16px var(--pixel);min-height:33px;padding:4px 9px}
+@media(prefers-reduced-motion:no-preference){body:not(.still) #missionWin:not([hidden]){animation:seriesLift .22s ease-out}}
+@media(max-width:740px){
+ #questCenter .questHead [data-scope=packs]{font-size:14px;padding:6px;gap:4px;margin-right:10px}
+ #questTabs{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:5px}
+ #questTabs button{padding:9px 1px;font-size:15px}
+ #missionPanel{padding-top:11px}
+ #missionRail{gap:7px}
+ #missionRail .missionBook{display:flex;flex-direction:column;gap:6px;padding:7px 1px;font-size:15px}
+ #missionRail canvas{width:29px}
+ .missionScore{display:none}
+ .missionHead{min-height:54px;gap:6px}
+ #missionName{font-size:18px}
+ #missionProgress,#claimSeries{font-size:14px}
+ #claimSeries{padding:4px 9px}
+ .missionRow{grid-template-columns:minmax(0,1fr) 58px 64px;min-height:79px;gap:8px;padding:11px 3px 13px 0}
+ .missionRow h3{font-size:15px}
+ .missionReward{flex-direction:column;gap:4px;font-size:13px}
+ .missionReward b{display:none}
+ .missionReward canvas{width:23px}
+ .missionRow .questClaim{font:14px var(--pixel);padding:6px 3px;min-height:34px}
+ .missionRow .goalCount{font-size:13px;min-width:37px}
+ .progressFor{font-size:13px}
+ .missionRow .countLine{gap:6px}
+ .missionWeek,#missionWin,.weekWon{font-size:15px}
+ #missionWin{padding:7px}
+}
+@media(max-width:370px){
+ .questHead h2 span{display:none}
+ .missionRow{gap:5px;grid-template-columns:minmax(0,1fr) 49px 61px}
+ .missionWeek{gap:3px;font-size:14px}
+ #missionName{font-size:15px}
+ #missionProgress{font-size:13px}
+ #missionWin,#missionWin button{font-size:14px}
+}
+@media(max-height:500px){#missionPanel{padding-top:6px}#questTabs button{padding-block:6px}.questHead h2 span{display:none}}
 :is(#detailArt,#prizeCard,#replyArt,#arcade) .geometry .sky.wideInk{width:150%;height:135.714%;inset:-17.857% -25%;mask-image:radial-gradient(ellipse 48% 50%,black 83%,transparent)}
 :is(#wordInfo,#study):has(.geometry){overflow-x:hidden}
 .card.geometry .front{filter:drop-shadow(2px 4px 1px #0002)}
@@ -3343,7 +3426,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </dialog>
 <dialog id="shelf" aria-labelledby="shelfTitle">
  <div class="shelfTop">
-  <div class="shelfBrand"><svg aria-hidden="true"><use href="#librarySymbol"/></svg><h2 id="shelfTitle">MY CARDS<span>卡片库</span></h2><button id="saveBtn" title="导入或导出学习存档">存档</button></div>
+  <div class="shelfBrand"><svg aria-hidden="true"><use href="#librarySymbol"/></svg><h2 id="shelfTitle">MY CARDS<span>卡片库</span></h2><button type="button" id="scrollStart" hidden title="返回顶部">↑ 顶部</button><button id="saveBtn" title="导入或导出学习存档">存档</button></div>
   <div class="search"><input id="query" type="search" placeholder="搜单词、中文、搭配或编号" aria-label="搜索当前分类" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14 14L21 21"/></svg></div>
   <select id="tierChoice" aria-label="等级"><option value="">全部等级</option></select>
   <button id="shelfSound" class="icon" aria-label="关闭音效" aria-pressed="true"><svg><use href="#audio"/></svg></button>
@@ -3374,7 +3457,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </div>
  <div class="displayLine"><span id="shelfCaption" role="status"></span><button id="shelfPlay" aria-pressed="true"><svg><use href="#pause"/></svg><span>暂停动效</span></button><button id="cover" aria-pressed="false">隐藏释义</button></div>
  <div id="trays"></div>
- <div class="shelfFoot"><button id="less"><svg><use href="#lt"/></svg> 上一页</button><span id="pagination"></span><button id="moreBtn">下一页 <svg><use href="#rt"/></svg></button></div>
 </dialog>
 <dialog id="study" aria-labelledby="studyTitle">
  <div class="studyBar">
@@ -3456,6 +3538,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div id="questTabs" role="group" aria-label="任务分类">
    <button data-scope="day" aria-pressed="true">每日</button>
    <button data-scope="week" aria-pressed="false">每周</button>
+   <button data-scope="series" aria-pressed="false">系列</button>
    <button data-scope="lifetime" aria-pressed="false">长期成就</button>
    <button data-scope="packs" aria-pressed="false">我的卡包 <b id="packTotal">0</b></button>
  </div>
@@ -3465,6 +3548,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <button id="claimAll" class="taskBtn">一键领取</button>
  </div>
  <div id="questRows"></div>
+ <section id="missionPanel" hidden>
+   <div id="missionRail" role="group" aria-label="任务系列"></div>
+   <div class="missionHead"><h3 id="missionName"></h3><span id="missionProgress"></span><button id="claimSeries" class="taskBtn" hidden>一键领取</button></div>
+   <div id="missionList"></div>
+   <div class="missionWeek"><b>WEEKLY 本周专攻</b><span>五选一 · 每周 1 包</span></div>
+   <div id="weekChoice"></div>
+   <div id="missionWin" role="status" hidden></div>
+ </section>
  <div id="packWallet" hidden>
    <div id="supplyLine"><span id="dailyLeft"></span><span id="storedLeft"></span><span id="shopLeft"></span><button id="toTasks">任务 <svg><use href="#rt"/></svg></button><button id="toShop">商店 <svg><use href="#rt"/></svg></button></div>
    <div id="packKind" role="group" aria-label="卡包分类">
@@ -44977,12 +45068,13 @@ function shelfFrame(ms){
  rafShelf=requestAnimationFrame(shelfFrame)
 }
 function cleanTiles(){
+ stopStream()
  shown.disconnect();cancelAnimationFrame(rafShelf);rafShelf=lastFrame=0
  for(const node of tiles){stopEase(node);node.slot.node=null}
  tiles=[];$('trays').replaceChildren()
 }
-function cardTile(c){
- const b=create('div','tile'),node=createCard(c,false,true),el=node.slot
+function cardTile(c,b=create('div','tile')){
+ const node=createCard(c,false,true),el=node.slot
  node.time=printFrame[c.w]??5.22;node.visible=true
  tiles.push(node);el.node=node;shown.observe(el)
  b.dataset.id=c.id;el.setAttribute('aria-label','查看 '+c.w+'　'+serial(c))
@@ -45021,8 +45113,78 @@ function cardTile(c){
  el.onpointerup=el.onpointercancel=reset
  el.onpointerleave=()=>{if(!held)reset()}
  el.onclick=e=>{if(moved&&e.detail){moved=false;return}wordHelp(c)}
+ if(b.stub)return el
  label.onclick=()=>wordHelp(c)
  b.append(el,label);return b
+}
+
+// Keep lightweight slots in order and recycle only the drawing surfaces.
+const warmQueue=new Set(),inFrame=new Set()
+let prep=0
+function mountFace(tile){
+ if(!tile.isConnected||!tile.stub)return
+ const c=cards[Number(tile.dataset.id)],face=cardTile(c,tile)
+ const old=tile.stub,focus=old===document.activeElement
+ old.replaceWith(face);tile.stub=null;face.node.visible=inFrame.has(tile)
+ if(focus)face.focus({preventScroll:true})
+}
+function unmount(tile){
+ warmQueue.delete(tile);inFrame.delete(tile)
+ if(!tile.isConnected||tile.stub||!tile.firstChild?.node)return
+ const el=tile.firstChild,node=el.node
+ if(el===document.activeElement)el.blur()
+ shown.unobserve(el);stopEase(node);el.node=null
+ const i=tiles.indexOf(node);if(i>=0)tiles.splice(i,1)
+ const stub=slot(tile,cards[node.card.id])
+ el.replaceWith(stub)
+}
+function flushQueue(){
+ prep=0
+ if(!document.getElementById('shelf').open||!warmQueue.size||document.hidden)return
+ const start=performance.now()
+ do{
+   const tile=[...warmQueue].find(b=>inFrame.has(b))||warmQueue.values().next().value
+   warmQueue.delete(tile)
+   mountFace(tile)
+ }while(warmQueue.size&&performance.now()-start<10)
+ if(warmQueue.size)prep=requestAnimationFrame(flushQueue)
+}
+function queueWork(){if(warmQueue.size&&!prep)prep=requestAnimationFrame(flushQueue)}
+document.addEventListener('visibilitychange',queueWork)
+const facesNear=new IntersectionObserver(entries=>{
+ for(const e of entries){
+   const b=e.target
+   if(!b.isConnected)continue
+   if(e.isIntersecting){if(b.stub)warmQueue.add(b)}
+   else unmount(b)
+ }
+ queueWork()
+},{root:document.getElementById('shelf'),rootMargin:'380px 0px'})
+const facesVisible=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.target.isConnected){
+   if(e.isIntersecting)inFrame.add(e.target)
+   else inFrame.delete(e.target)
+ }
+},{root:document.getElementById('shelf')})
+function slot(tile,c){
+ const el=create('button','stub',c.w)
+ el.type='button';el.setAttribute('aria-label','查看 '+c.w+' '+serial(c))
+ el.onclick=()=>wordHelp(c)
+ tile.stub=el;return el
+}
+function streamTile(c){
+ const tile=create('div','tile'),label=create('button','tileNote')
+ tile.dataset.id=c.id
+ label.type='button';label.setAttribute('aria-label',c.w+' 的释义')
+ label.append(create('b','number',serial(c)),create('span','cn',c.label))
+ label.onclick=()=>wordHelp(c)
+ tile.append(slot(tile,c),label)
+ facesVisible.observe(tile);facesNear.observe(tile)
+ return tile
+}
+function stopStream(){
+ facesVisible.disconnect();facesNear.disconnect()
+ cancelAnimationFrame(prep);prep=0;warmQueue.clear();inFrame.clear()
 }
 
 // 生产序号是词卡身份。抽取不读取批次、页码、等级或搜索结果。
@@ -45042,9 +45204,15 @@ function drawWords(pool,n){
 }
 function initShelf(){
  const shelf=$('shelf'),choice=$('tierChoice'),query=$('query')
- let page=0,mode='owned'
+ let mode='owned'
+ const header=shelf.querySelector('.shelfTop')
+ new ResizeObserver(()=>{if(shelf.open)shelf.style.setProperty('--head-height',header.offsetHeight+'px')}).observe(header)
+ const remembered=new Map(),toTop=$('scrollStart')
+ const updateTop=()=>{toTop.hidden=shelf.scrollTop<100}
+ toTop.onclick=()=>{shelf.scrollTop=0;query.focus({preventScroll:true})}
+ shelf.addEventListener('scroll',updateTop,{passive:true})
  const tabs=['owned','pending','all','series','inventory']
- const books=seriesBrowser((which,keep)=>{if(keep){page=0;show()}else select(which)})
+ const books=seriesBrowser((which,keep)=>{if(keep){show()}else select(which)})
  for(const [code,rank] of stock){
    if(!cards.some(c=>c.code===code))continue
    const opt=create('option','',code+' '+rank);opt.value=code;choice.append(opt)
@@ -45064,7 +45232,7 @@ function initShelf(){
    $('trays').hidden=inventory
    shelf.classList.toggle('inventory',inventory)
    if(inventory){
-     shelf.querySelector('.shelfFoot').hidden=true
+
      shelf.querySelector('.displayLine').hidden=true
      quests.displayInventory()
      shelf.scrollTop=0
@@ -45084,11 +45252,9 @@ function initShelf(){
      const preferPending=books.status==='pending'||(books.status==='all'&&pending.length)
      if(books.status!=='unseen')study.shelfTools(preferPending?'pending':'owned',preferPending?pending:owned,books.current)
    }else study.shelfTools(mode,group)
-   const size=digit?13:/^(?:几何(?:形态)?卡?|geometry)$/.test(q)?24:/^(?:天气卡?|天象|weather)$/.test(q)?24:/^(?:材质卡?|材料|materials?)$/.test(q)?12:10,limit=themed?books.current.pool.length:exact?.pool.length||size,pages=Math.ceil(group.length/limit)
-   page=clamp(page,0,max(0,pages-1))
    const trays=$('trays'),searching=q||choice.value
-   for(const c of group.slice(limit*page,limit*page+limit)){
-     const tile=cardTile(c)
+   for(const c of group){
+     const tile=streamTile(c)
      if(themed)books.actions(tile,c)
      else if(mode==='pending'||mode==='owned'){
        const task=create('button','gridTask',study.taskName(c))
@@ -45102,7 +45268,7 @@ function initShelf(){
      trays.append(tile)
    }
    $('shelfCaption').textContent=themed?books.current.series.toUpperCase()+'　'+group.length+' 张':searching?'找到 '+group.length+' 张':mode==='owned'?group.length+' / '+cards.length:mode==='pending'?'待练习 '+group.length+' 张':'全词库 '+group.length+' 张'
-   shelf.querySelector('.shelfFoot').hidden=pages<2
+
    shelf.querySelector('.displayLine').hidden=!group.length
    if(!group.length){
      const blank=create('div','emptyShelf'),image=document.createElementNS('http://www.w3.org/2000/svg','svg')
@@ -45125,17 +45291,26 @@ function initShelf(){
      blank.append(image,create('h3','',themed?'当前筛选没有卡片':searching?'没有匹配的单词':mode==='owned'?'还没有获得卡片':'没有待练习的卡片'),btn)
      trays.append(blank)
    }
-   $('less').disabled=page===0;$('moreBtn').disabled=page+1>=pages
-   $('pagination').textContent=pages?'第 '+(page+1)+' / '+pages+' 页':''
-   shelf.scrollTop=keepPosition?scroll:0;shelfPlayback()
+   shelf.scrollTop=keepPosition?scroll:0;updateTop();shelfPlayback()
  }
  function select(which,term=''){
-   mode=which;query.value=term;choice.value='';page=0;show()
+   mode=which;query.value=term;choice.value='';show()
  }
- for(const name of tabs)$(name+'Tab').onclick=()=>name==='series'?books.choose(books.current):select(name)
- choice.onchange=query.oninput=()=>{page=0;show()}
- $('less').onclick=()=>{page--;show()}
- $('moreBtn').onclick=()=>{page++;show()}
+ for(const name of tabs)$(name+'Tab').onclick=()=>{
+   if(mode!==name&&mode!=='inventory'){
+     const y=$('libraryTabs').getBoundingClientRect().bottom
+     const tile=[...inFrame].filter(el=>el.isConnected&&el.getBoundingClientRect().bottom>y)
+       .sort((a,b)=>a.offsetTop-b.offsetTop||a.offsetLeft-b.offsetLeft)[0]
+     remembered.set(mode,{q:query.value,tier:choice.value,top:shelf.scrollTop,id:tile?.dataset.id,delta:(tile?.getBoundingClientRect().top||0)-y})
+   }
+   const last=mode!==name&&remembered.get(name)
+   if(!last){if(name==='series')books.choose(books.current);else select(name);return}
+   mode=name;query.value=last.q;choice.value=last.tier;show()
+   const found=$('trays').querySelector('[data-id="'+last.id+'"]')
+   shelf.scrollTop=last.top>100&&found?found.getBoundingClientRect().top-$('libraryTabs').getBoundingClientRect().bottom-last.delta:last.top
+   updateTop()
+ }
+ choice.onchange=query.oninput=()=>{show()}
  $('cover').onclick=()=>{
    const hide=shelf.classList.toggle('covered')
    $('cover').setAttribute('aria-pressed',hide);$('cover').textContent=hide?'显示释义':'隐藏释义'
@@ -45143,7 +45318,7 @@ function initShelf(){
  function open(which='owned',term=''){
    if(grip||tween||!['reading','result','sealed'].includes(phase))return
    clearShow()
-   if(!shelf.open)shelf.showModal()
+   if(!shelf.open){remembered.clear();shelf.showModal()}
    if(which==='series')books.choose(seriesBook.get(term)||books.current);else select(which,term)
    $('exitShelf').focus({preventScroll:true})
  }
@@ -45159,6 +45334,9 @@ function initShelf(){
  const seriesRoute=location.hash.match(/^#series(?:\/([a-z]+))?$/)
  if(seriesRoute)openSeries(seriesRoute[1])
  if(location.hash==='#series-packs')openStore(true)
+ if(location.hash==='#cards')open('all')
+ const missionRoute=location.hash.match(/^#quests\/series(?:\/([a-z]+))?$/)
+ if(missionRoute)quests.showSeries(missionRoute[1]||'weather')
  if(location.hash==='#numbers')open('all','数字')
  if(location.hash==='#geometry')open('all','几何卡')
  if(location.hash==='#weather')open('all','天气卡')
@@ -47075,7 +47253,9 @@ function fillGroup(run){
  }
 }
 function validDrill(key,run,names){
- if(typeof key!=='string'||!run||!['pack','solo','pending','due','errors','pairs','listen','review','retry'].includes(run.mode))return false
+ if(typeof key!=='string'||!run||!['pack','solo','pending','due','errors','pairs','listen','review','retry','intro','independent','spaced','weekly'].includes(run.mode))return false
+ if(['intro','independent','spaced','weekly'].includes(run.mode)&&(!key.startsWith('shelf.')||key.split('.').length!==3))return false
+ if(run.mode==='intro'&&run.rows?.length>6)return false
  if(key.startsWith('shelf.')&&key!=='shelf.'+run.mode){
    const series=seriesBook.get(key.split('.')[1])
    if(!series||['solo','pack'].includes(run.mode)||key!==seriesDrillKey(run.mode,series)||
@@ -47451,17 +47631,19 @@ function studyUI(){
  function beginRun(key,mode,pool,source){
    if(box.open||tween||grip)return
    let run=quests.store.resumeDrill(key)
-   if(run&&run.rows.some(r=>mode==='pack'?!batch.includes(byWord.get(r.w)):!log.available(byWord.get(r.w))))run=null
+   if(mode!=='intro'&&run&&run.rows.some(r=>mode==='pack'?!batch.includes(byWord.get(r.w)):!log.available(byWord.get(r.w))))run=null
    if(!run){
-     const group=pool.filter(c=>mode==='pack'?batch.includes(c):log.available(c)).slice(0,10)
+     const group=pool.filter(c=>mode==='intro'||(mode==='pack'?batch.includes(c):log.available(c))).slice(0,10)
      if(!group.length)return
      run=createDrill(group.map(c=>c.w),mode,w=>{
+       if(mode==='intro')return {recall:false,version:0}
        const card=byWord.get(w),p=timeFor(card)
        return {recall:mode==='listen'||!!(p&&!p.rough&&!quests.store.read().mistakes[w]&&mode!=='pairs'&&mode!=='retry'),version:p?.version||0}
      })
    }
    clearShow();stopArt()
    lesson={run,key,source,opener:document.activeElement}
+   box.dataset.mode=mode
    box.showModal();shelfPlayback();nextTurn()
  }
  function solo(card,source){
@@ -47532,19 +47714,19 @@ function studyUI(){
      if(j<0){finish();return}
      log.observe(card);quests.reveal(false,j)
    }
-   if(!log.available(card)){finish();return}
+   if(run.mode!=='intro'&&!log.available(card)){finish();return}
    const version=step==='match'?trial+(row.first===2&&['due','review','errors'].includes(run.mode)&&!card.swatch?1:0):row.version+trial
    const task=vocabularyTask(card,step,version,run.mode==='pairs')
    Object.assign(lesson,{card,row,task,bit,trial,version,started:performance.now(),listenOnly:step==='spell'&&run.mode==='listen'&&sound&&!!voice()})
    stage(step,lesson.listenOnly?'LISTEN':task.mode)
-   $('taskCue').textContent=lesson.listenOnly?'听音默写':task.cue
+   $('taskCue').textContent=run.mode==='intro'?'借词试练 · '+task.cue:lesson.listenOnly?'听音默写':task.cue
    $('turnTag').textContent=trial?'再挑战':row.pass?'第 2 关':'第 1 关'
    $('turnTag').classList.toggle('retry',!!trial)
    const bank=quests.store.bank(),match=step==='match'
    $('checkSpell').hidden=match
-   $('useErase').hidden=!(match&&bank.erase&&task.choices.length===4&&!(row.hints&1))
+   $('useErase').hidden=run.mode==='intro'||!(match&&bank.erase&&task.choices.length===4&&!(row.hints&1))
    $('useErase').replaceChildren(toolIcon('erase'),'二选一 × '+bank.erase)
-   $('useLetter').hidden=match||!bank.letter||card.w.length===1||!!(row.hints&2)
+   $('useLetter').hidden=run.mode==='intro'||match||!bank.letter||card.w.length===1||!!(row.hints&2)
    $('useLetter').replaceChildren(toolIcon('letter'),'字母灯 × '+bank.letter)
    const parts=task.parts.map((v,i)=>i%2===0?v:v==='_'?create('span','blankWord','_____'):create('mark','',v))
    if(match){
@@ -47717,7 +47899,7 @@ function studyUI(){
  function submit(value){
    if(!box.open||answerLock||!lesson)return
    const {card,task,run,key,row,bit,trial}=lesson
-   if(!log.available(card)||turnOf(run)?.row!==row)return
+   if((run.mode!=='intro'&&!log.available(card))||turnOf(run)?.row!==row)return
    answerLock=true;stopVoice()
    const ok=answerFits(task,value)
    if(value===null)row.hints|=8
@@ -47725,12 +47907,18 @@ function studyUI(){
    const attempt={w:card.w,first:!trial,cold:!row.pass,ok,spelling:bit===2,assist:assistance,
      choice:task.choices.indexOf(value),ms:Math.min(60000,Math.max(0,Math.round(performance.now()-lesson.started)))}
    const passed=advanceDrill(run,ok)
+   if(passed&&run.mode==='intro'){
+     quests.store.trialWord(key,run,card.w)
+     quests.refresh(false)
+     reward(card,false,{trial:true,coins:0})
+     return
+   }
    if(passed){
      // 唯一收卡入口。当前词已开出，独立通过辨义与拼写，两个关卡的顺序可以互换。
      const prior=log.earnedAt(card),fresh=log.earn(card)
      const version=(row.version+row.tries[1]-1)%2
      const result=quests.solved(card,{fresh,prior,clean:!row.miss&&!row.hints&&!lesson.listenOnly&&run.mode!=='listen',
-       fromLibrary:lesson.source==='shelf',session:{key,run,row,attempt,version}})
+       fromLibrary:lesson.source==='shelf'||lesson.source==='mission',session:{key,run,row,attempt,version}})
      sync()
      reward(card,fresh,result)
      return
@@ -47775,16 +47963,17 @@ function studyUI(){
    focus($('nextTurn'))
    if(box.scrollHeight>box.clientHeight)box.scrollTop=box.scrollHeight
  }
- function reward(card,fresh,{closed,coins,bonus,memory}){
+ function reward(card,fresh,{closed,coins,bonus,memory,trial=false}){
    const {source,run}=lesson
-   stage('done',closed?'PACK CLEAR':fresh?'COLLECTED!':'WELL DONE!')
+   stage('done',trial?'TRIAL':closed?'PACK CLEAR':fresh?'COLLECTED!':'WELL DONE!')
    burst()
-   $('prizeTitle').textContent=fresh?'已收入卡片库':'复习完成'
+   $('prizeTitle').textContent=trial?'试练通过':fresh?'已收入卡片库':'复习完成'
    $('prizeLabel').textContent=card.w+'　·　'+card.label
    $('earnedGold').replaceChildren()
    if(coins)$('earnedGold').append(goldChip('+'+coins),bonus?'双倍星':'')
    const today=daysKey(new Date())
-   $('nextVisit').textContent=memory.due===calendarPlus(today,1)?'明天复习':'复习 '+memory.due.slice(5)
+   $('nextVisit').textContent=trial?'借词试练 · 不收卡':memory.due===calendarPlus(today,1)?'明天复习':'复习 '+memory.due.slice(5)
+   $('viewOwned').hidden=source==='mission'
    $('afterStudy').textContent=run.mode!=='solo'?(run.queue.length?'NEXT 继续':'查看成绩'):source==='reading'?(index===packSize-1?'查看整包':'下一张'):source==='grid'?'返回整包':'返回列表'
    renderArt($('prizeCard'),card)
    signal(fresh?'earned':'grid',card.i)
@@ -47796,7 +47985,7 @@ function studyUI(){
    const {run,source}=lesson,{rows}=run
    answerLock=true
    stage('recap',run.mode==='pack'?'PACK CLEAR!':'ROUND CLEAR!')
-   $('recapTitle').textContent='完成 '+rows.length+' 词　·　新卡 '+rows.filter(r=>r.fresh).length+' 张'
+   $('recapTitle').textContent=run.mode==='intro'?'借词试练完成　·　'+rows.length+' 词':'完成 '+rows.length+' 词　·　新卡 '+rows.filter(r=>r.fresh).length+' 张'
    const deck=$('recapCards')
    deck.replaceChildren()
    for(const r of rows){
@@ -47814,7 +48003,7 @@ function studyUI(){
      cell.append(create('b','',value),title);stats.append(cell)
    }
    const redo=rows.filter(r=>r.miss||r.hints)
-   $('redoList').hidden=!redo.length
+   $('redoList').hidden=source==='mission'||!redo.length
    $('redoList').textContent='再练 '+redo.length+' 个易错词'
    $('redoList').onclick=()=>{
      const list=redo.map(r=>byWord.get(r.w))
@@ -47822,13 +48011,13 @@ function studyUI(){
      finish(series?undefined:'owned')
      startSet('retry',list,series)
    }
-   $('afterStudy').textContent=source==='shelf'?'返回列表':'查看整包'
+   $('afterStudy').textContent=source==='mission'?'返回系列任务':source==='shelf'?'返回列表':'查看整包'
    if(source==='shelf')$('viewOwned').hidden=true
    focus($('afterStudy'));signal('grid')
  }
  function finish(where){
    if(!box.open)return
-   const {source,run,opener}=lesson
+   const {source,run,opener,key}=lesson
    const current=turnOf(run)?.row.w
    wipe();lesson=null;box.close();$('viewOwned').hidden=false;box.style.removeProperty('--visibleStudy');box.style.removeProperty('margin-top')
    if(source!=='shelf'&&phase==='reading'&&run.mode==='pack'){
@@ -47836,7 +48025,8 @@ function studyUI(){
      else showGrid()
    }
    sync()
-   if(where==='owned')library.open('owned')
+   if(source==='mission')quests.showSeries(key.split('.')[1])
+   else if(where==='owned')library.open('owned')
    else if(where==='next'&&source==='reading'&&run.mode==='solo')nextWord()
    else if($('shelf').open){library.refresh();focus($('exitShelf'))}
    else if(phase==='reading')focus($('studyCard'))
@@ -47874,6 +48064,7 @@ function studyUI(){
  })
  counts()
  return {reveal,grid,inspect,has:log.has,list:log.list,earnedAt:log.earnedAt,attach:v=>library=v,
+   mission:(q,t,pool)=>beginRun(seriesDrillKey(t.mode,q),t.mode,pool,'mission'),
    taskName,shelfTools,practice:card=>solo(card,'shelf')}
 }
 const study=studyUI()
@@ -47928,6 +48119,60 @@ function dealEdition(edition){
  const guaranteed=drawWords(pool,1)[0]
  const tail=drawWords(cards.filter(card=>card!==guaranteed),packSize-1)
  return drawWords([guaranteed,...tail],packSize)
+}
+// Only completed catalogue words count towards mastery. Trials count solely towards the introduction.
+const introLessons={
+ weather:['晨昏与风雨','sunrise sunset dawn dusk breeze storm'],
+ geometry:['从点到体','point line triangle cube cylinder sphere'],
+ materials:['辨认纹理','wood stone steel silver gold silk'],
+ colors:['辨认色块','red green blue grey black white'],
+ numbers:['数字辨认','zero one three seven ten twelve']
+}
+function seriesGoals(state,period,collection){
+ const owned=new Set(collection.map(c=>c.w))
+ const perfect=new Set(),spaced=new Set(),week=[]
+ for(const [date,row] of Object.entries(state.days)){
+   if(date>period.day)continue
+   for(const w of row.perfect||[])if(owned.has(w))perfect.add(w)
+   for(const w of row.spaced||[])if(owned.has(w))spaced.add(w)
+   if(date>=period.week)week.push(new Set((row.spaced||[]).filter(w=>owned.has(w))))
+ }
+ const weeklyId='week.'+period.week+'.series-choice'
+ const weeklyClaimed=Object.hasOwn(state.tickets,weeklyId)
+ const chosen=weeklyClaimed?(state.tickets[weeklyId]||state.lastSeriesWeek?.edition):null
+ const groups=[]
+ for(const q of seriesBook.values()){
+   const name=q.series,[theme,words]=introLessons[name]
+   const borrowed=new Set(state.seriesTrials?.[name]||[])
+   const done=new Set(q.pool.filter(c=>owned.has(c.w)||borrowed.has(c.w)).map(c=>c.w))
+   const first=words.split(' '),left=q.pool.filter(c=>!done.has(c.w))
+   const initial=first.map(w=>left.find(c=>c.w===w)).filter(Boolean)
+   const starter=[...new Set([...initial,...left])].slice(0,Math.max(0,6-done.size))
+   const target=q.pool.length>=20?[6,5]:[4,3]
+   const tasks=[]
+   function add(mode,title,count,goal,pool){
+     const id='lifetime.forever.series-'+name+'-'+mode
+     tasks.push({mode,id,title,count:Math.min(count,goal),goal,ready:count>=goal,claimed:Object.hasOwn(state.tickets,id),pool})
+   }
+   add('intro',theme+' · 试练 6 词',done.size,6,starter)
+   const unseenPerfect=q.pool.filter(c=>!perfect.has(c.w)),notSpaced=q.pool.filter(c=>!spaced.has(c.w))
+   add('independent','无提示全对 '+target[0]+' 个不同的词',q.pool.length-unseenPerfect.length,target[0],unseenPerfect)
+   add('spaced','隔日复习 '+target[1]+' 个不同的词',q.pool.length-notSpaced.length,target[1],notSpaced)
+   let days=0
+   const distinct=new Set()
+   for(const row of week){
+     const matches=[...row].filter(w=>q.words.has(w))
+     if(matches.length<2)continue
+     days++
+     for(const word of matches)distinct.add(word)
+   }
+   const today=new Set(state.days[period.day]?.spaced||[])
+   const pool=q.pool.filter(c=>!today.has(c.w)).sort((a,b)=>Number(distinct.has(a.w))-Number(distinct.has(b.w)))
+   tasks.push({mode:'weekly',id:weeklyId,title:'每天复习至少 2 个不同旧词',count:Math.min(days,3),goal:3,
+     words:Math.min(distinct.size,4),ready:days>=3&&distinct.size>=4,claimed:weeklyClaimed,chosen,pool})
+   groups.push({q,tasks,ready:tasks.some(t=>t.ready&&!t.claimed)})
+ }
+ return groups
 }
 // code / 目标 / 统计项 / 数量 / 奖励包种类
 const questList={
@@ -48099,7 +48344,7 @@ function createQuestStore(){
      for(const id of Object.keys(state.tickets)){
        const [scope,,slug]=id.split('.')
        const task=questList[scope]?.find(t=>t[0]===slug)
-       if(task)grants+=taskGold[task[4]]
+       if(task)grants+=taskGold[task[4]]??0
      }
      if(grants)entry(state.bank,'已完成任务补发',grants)
      commit()
@@ -48122,6 +48367,33 @@ function createQuestStore(){
    const money=bank()
    if(!['letter','erase'].includes(id)||!(money[id]>0))return false
    money[id]--;commit();return true
+ }
+ // Series claims share the ticket ledger but never touch the coin balance.
+ function claimSeries(name,identifiers,period=questPeriod()){
+   const state=read(),group=seriesGoals(state,period,study.list('owned')).find(g=>g.q.series===name)
+   if(!group)return 0
+   let n=0
+   for(const t of group.tasks){
+     if(!t.ready||t.claimed||!identifiers.includes(t.id))continue
+     if(t.mode==='weekly'){
+       if(identifiers.length!==1)continue
+       state.lastSeriesWeek={week:period.week,edition:group.q.edition}
+     }
+     state.tickets[t.id]=group.q.edition
+     n++
+   }
+   if(n)commit()
+   return n
+ }
+ function trialWord(key,run,word){
+   const series=seriesBook.get(key.split('.')[1])
+   if(!series||key!==seriesDrillKey('intro',series)||run.mode!=='intro'||!series.words.has(word)||
+      !run.rows.some(r=>r.w===word&&r.pass===3))return
+   const state=read()
+   state.seriesTrials??={}
+   const done=state.seriesTrials[series.series]??=[]
+   if(!done.includes(word))done.push(word)
+   checkpoint(key,run)
  }
  function claim(identifiers){
    const money=bank(),state=read(),tasks=Object.values(milestones(state,questPeriod(),study.list('owned'))).flat()
@@ -48209,7 +48481,7 @@ function createQuestStore(){
    state.drills??={}
    if(run?.queue.length)state.drills[key]=JSON.parse(JSON.stringify(run))
    else delete state.drills[key]
-   if(attempt){
+   if(attempt&&run?.mode!=='intro'){
      // 只保留汇总和纠错标记，不保存用户键入的原文。
      const {w,ok,first,spelling,assist,ms,choice}=attempt
      if(!ok){
@@ -48335,14 +48607,14 @@ function createQuestStore(){
    state.arcade=JSON.parse(JSON.stringify(data))
    commit()
  }
- return {storageKey,read,claim,begin,reveal,failed,solved,resume,progress,ticketList,unfinished,elapsed,supplies,bank,purchase,useTool,recall,resumeDrill,checkpoint,writeArcade,finishArcade}
+ return {storageKey,read,claim,claimSeries,trialWord,begin,reveal,failed,solved,resume,progress,ticketList,unfinished,elapsed,supplies,bank,purchase,useTool,recall,resumeDrill,checkpoint,writeArcade,finishArcade}
 }
 // 只在前台翻词卡、看用法、练习和复习时累计。关页、切到后台、长时间无操作都暂停。
 function focusClock(store,refresh){
  let last=performance.now(),lastAction=-Infinity,period=questPeriod(),carry=0,focused=false
  function learning(){
    if(document.hidden||!document.hasFocus()||$('questCenter').open||$('shop').open||$('saveManager').open)return false
-   if($('study').open)return $('study').dataset.step!=='done'
+   if($('study').open)return $('study').dataset.mode!=='intro'&&$('study').dataset.step!=='done'
    if($('wordInfo').open)return true
    if($('shelf').open)return !!tiles.length
    return !document.body.classList.contains('home')&&(phase==='reading'&&!active?.back||phase==='result')
@@ -48404,7 +48676,108 @@ function initQuests(){
    }else g.drawImage(papers.get(kind),0,0)
    return c
  }
+ let selectedSeries='weather',win=null
+ const packTab=tabButtons.find(b=>b.dataset.scope==='packs')
+ modal.querySelector('.questHead').insertBefore(packTab,$('closeQuests'))
+ function showSeries(name){
+   if(!seriesBook.has(name))return
+   selectedSeries=name
+   if(!modal.open)show('series')
+   else choose('series')
+ }
+ async function redeem(q,ids){
+   const award=()=>store.claimSeries(q.series,ids)
+   const n=navigator.locks?.request?await navigator.locks.request('wordflip-series-claim',award):award()
+   if(n){
+     themeWallet=true
+     win={q,n}
+     signal('grid')
+     $('questNotice').textContent='已领取 '+q.name+'包 × '+n
+   }
+   refresh(true)
+   if(n&&modal.open&&scope==='series'){
+     $('missionWin').scrollIntoView({block:'nearest'})
+     $('missionWin').querySelector('button').focus({preventScroll:true})
+   }
+ }
+ function taskPool(q,t,period){
+   if(t.mode==='intro')return t.pool
+   const pending=new Set(study.list('pending').map(c=>c.w))
+   const old=c=>study.has(c)&&daysKey(new Date(study.earnedAt(c)))<period.day
+   const eligible=t.pool.filter(c=>t.mode==='independent'?study.has(c)||pending.has(c.w):old(c))
+   if(t.mode==='weekly')return eligible.slice(0,Math.max(2,4-t.words))
+   return eligible.slice(0,t.goal-t.count)
+ }
+ function renderMissions(groups,period){
+   const chosen=groups.find(g=>g.q.series===selectedSeries)
+   const {q,tasks}=chosen
+   const rail=$('missionRail'),content=$('missionList'),week=$('weekChoice')
+   rail.replaceChildren();content.replaceChildren();week.replaceChildren()
+   for(const g of groups){
+     const b=create('button','missionBook')
+     b.dataset.series=g.q.series;b.classList.toggle('canClaim',g.ready)
+     b.setAttribute('aria-pressed',g===chosen)
+     b.append(mini(g.q.edition),create('span','',g.q.name),create('span','missionScore',g.tasks.slice(0,3).filter(t=>t.claimed).length+' / 3'))
+     b.onclick=()=>showSeries(g.q.series)
+     rail.append(b)
+   }
+   const ongoing=tasks.slice(0,3),pending=ongoing.filter(t=>t.ready&&!t.claimed)
+   $('missionName').textContent=q.series.toUpperCase()
+   $('missionProgress').textContent='长期 已领 '+ongoing.filter(t=>t.claimed).length+' / 3'
+   $('claimSeries').hidden=!pending.length
+   $('claimSeries').onclick=()=>redeem(q,pending.map(t=>t.id))
+   const meter=(n,goal,label)=>{
+     const line=create('div','countLine'),bar=create('div','questMeter'),fill=create('span','fill')
+     fill.style.width=(100*n/goal)+'%';bar.append(fill)
+     if(label)line.append(create('span','progressFor',label))
+     line.append(bar,create('span','goalCount',n+' / '+goal))
+     return line
+   }
+   for(const t of tasks){
+     const weekly=t.mode==='weekly'
+     if(weekly&&t.claimed){
+       const taken=foilEditions[t.chosen],summary=create('div','weekWon')
+       if(taken)summary.append(mini(t.chosen))
+       summary.append(create('span','','本周已领取'+(taken?'　'+taken.name+'包 × 1':'')))
+       week.append(summary);continue
+     }
+     const row=create('article','missionRow'),desc=create('div','taskDesc'),reward=create('div','missionReward')
+     row.dataset.mission=t.mode
+     row.dataset.status=t.claimed?'claimed':t.ready?'ready':'todo'
+     const heading=create('h3','',t.title)
+     desc.append(heading,meter(t.count,t.goal,weekly?'达标天数':''))
+     if(weekly)desc.append(meter(t.words,4,'不同旧词'))
+     reward.append(mini(q.edition),create('span','',q.name+'包'),create('b','','×1'))
+     const go=create('button','questClaim')
+     if(t.claimed){
+        go.textContent='已领取';go.disabled=true
+     }else if(t.ready){
+        go.textContent=weekly?'选这包':'领取'
+        go.setAttribute('aria-label',weekly?'本周选择'+q.name+'包，限领一次':'领取'+q.name+'包，'+t.title)
+        go.onclick=()=>redeem(q,[t.id])
+     }else{
+        const saved=store.resumeDrill(seriesDrillKey(t.mode,q)),pool=taskPool(q,t,period)
+        const canBegin=!!saved||pool.length>0
+        go.textContent=saved?'继续':t.mode==='intro'?'去试练':canBegin?'去学习':'去图鉴'
+        go.onclick=()=>{
+           modal.close()
+           if(canBegin)study.mission(q,t,pool)
+           else openSeries(q.series)
+        }
+     }
+     row.append(desc,reward,go)
+     ;(weekly?week:content).append(row)
+   }
+   const notice=$('missionWin')
+   notice.hidden=!win
+   if(win){
+     const btn=create('button','plainBtn','查看卡包')
+     btn.onclick=()=>choose('packs')
+     notice.replaceChildren(create('span','',win.q.name+'包 × '+win.n+' 已入库'),btn)
+   }
+ }
  function choose(which){
+   win=null;$('missionPanel').scrollTop=0
    scope=which;limit=5;refresh(true)
    $('questRows').scrollTop=$('packWallet').scrollTop=0
  }
@@ -48487,15 +48860,19 @@ function initQuests(){
    }
    $('showMorePacks').hidden=saved.length<=limit
  }
- function renderTasks(all,period,total){
+ function renderTasks(all,period,total,groups){
    const top=$('questRows').scrollTop
    const rows=all[scope]||[]
    const isWallet=scope==='packs'
    for(const btn of tabButtons){
      btn.setAttribute('aria-pressed',btn.dataset.scope===scope)
-     btn.classList.toggle('canClaim',!!all[btn.dataset.scope]?.some(q=>q.ready&&!q.claimed))
+     btn.classList.toggle('canClaim',btn.dataset.scope==='series'?groups.some(g=>g.ready):!!all[btn.dataset.scope]?.some(q=>q.ready&&!q.claimed))
    }
-   $('questRows').hidden=isWallet;$('packWallet').hidden=!isWallet
+   const missions=scope==='series'
+   $('questRows').hidden=isWallet||missions;$('packWallet').hidden=!isWallet
+   modal.querySelector('.questSummary').hidden=missions
+   $('missionPanel').hidden=!missions
+   if(missions){renderMissions(groups,period);return}
    const pending=rows.filter(t=>t.ready&&!t.claimed)
    $('claimAll').hidden=!pending.length
    $('claimAll').onclick=()=>claim(pending.map(t=>t.id))
@@ -48549,12 +48926,15 @@ function initQuests(){
  }
  function refresh(paint=false){
    const state=store.read(),period=questPeriod()
-   const all=milestones(state,period,study.list('owned'))
+   const owned=study.list('owned')
+   const all=milestones(state,period,owned),groups=seriesGoals(state,period,owned)
    available=Object.values(all).flat().filter(t=>t.ready&&!t.claimed)
+   const seriesAwards=new Set(groups.flatMap(g=>g.tasks.filter(t=>t.ready&&!t.claimed).map(t=>t.id)))
+   available.push(...seriesAwards)
    const total=stockLabels()
    $('questsButton').classList.toggle('hasGift',available.length>0)
    $('questsButton').setAttribute('aria-label','任务中心，'+available.length+' 个奖励可领取，'+total+' 个未拆卡包')
-   if(modal.open&&paint)renderTasks(all,period,total)
+   if(modal.open&&paint)renderTasks(all,period,total,groups)
    else if(paint&&$('shelf').open&&!$('libraryWallet').hidden)wallet()
  }
  const timer=focusClock(store,changed=>{
@@ -48567,19 +48947,21 @@ function initQuests(){
  }
  $('basePacks').onclick=()=>{themeWallet=false;wallet()}
  $('setPacks').onclick=()=>{themeWallet=true;wallet()}
- function show(){
+ function show(requested){
    if(grip||tween||modal.open)return
    if($('shelf').open)$('shelf').close()
    modal.insertBefore($('packWallet'),$('questNotice'))
    timer.sync();clearShow();modal.showModal()
    const state=store.read(),all=milestones(state,questPeriod(),study.list('owned'))
    const ready=Object.keys(all).find(key=>all[key].some(t=>t.ready&&!t.claimed))
-   choose(ready||'day')
+   const seriesReady=seriesGoals(state,questPeriod(),study.list('owned')).find(g=>g.ready)
+   if(!requested&&seriesReady)selectedSeries=seriesReady.q.series
+   choose(requested||ready||(seriesReady?'series':'day'))
    $('closeQuests').focus({preventScroll:true})
  }
  for(const b of tabButtons)b.onclick=()=>choose(b.dataset.scope)
  $('showMorePacks').onclick=()=>{limit+=10;wallet()}
- $('questsButton').onclick=show
+ $('questsButton').onclick=()=>show()
  $('toTasks').onclick=()=>{if(modal.open)choose('day');else show()}
  $('closeQuests').onclick=()=>modal.close()
  modal.onclose=()=>{previous=0;timer.activity();schedule()}
@@ -48617,7 +48999,7 @@ function initQuests(){
  refresh()
  return {begin,reveal,solved,failed:store.failed,doneCount,practiced,resetChoice,displayInventory,stockLabels,canOpenNormal:()=>store.supplies().ordinary>0,
     get currentId(){return currentId},
-    mini,label,store,show,refresh,openWallet,get inSeriesWallet(){return themeWallet}}
+    mini,label,store,show,showSeries,refresh,openWallet,get inSeriesWallet(){return themeWallet}}
 }
 const quests=initQuests()
 
@@ -48830,6 +49212,12 @@ function initSaveManager(){
    ok(obj(data)&&data.format==='wordflip-1'&&obj(data.progress))
    for(const [key,value] of values(data.entries))ok(matchKey(key)&&typeof value==='string'&&/^\d{1,15}$/.test(value)&&+value>0)
    const {days,packs,tickets,mistakes,allowance,bank,memory,drills,results}=data.progress
+   const {seriesTrials,lastSeriesWeek}=data.progress
+   if(seriesTrials!==undefined)for(const [name,done] of values(seriesTrials)){
+     const series=seriesBook.get(name)
+     ok(series&&words(done)&&done.every(w=>series.words.has(w)))
+   }
+   if(lastSeriesWeek!==undefined)ok(obj(lastSeriesWeek)&&date(lastSeriesWeek.week)&&seriesOrder.includes(lastSeriesWeek.edition))
    if(data.progress.arcade!==undefined)ok(arcadeCore.valid(data.progress.arcade))
    if(memory!==undefined)for(const [w,v] of values(memory)){
      ok(names.has(w)&&obj(v)&&date(v.due)&&date(v.last)&&number(v.step)&&v.step<=5&&[0,1].includes(v.version)&&typeof v.rough==='boolean')

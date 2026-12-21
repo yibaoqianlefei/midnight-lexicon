@@ -27,9 +27,9 @@ const source = [
 // The gallery renderers build outlines at load time. Node only needs their SVG path strings here.
 const game = new Function('cards', 'crypto', 'Path2D', source)(cards, webcrypto, String)
 
-test('the release parses and all 1,042 cards have distinct words and artwork entries', () => {
+test('the release parses and all 1,054 cards have distinct words and artwork entries', () => {
   assert.doesNotThrow(() => new Function(section('<script>', '</script>').slice(8)))
-  assert.equal(cards.length, 1042)
+  assert.equal(cards.length, 1054)
   for (const key of ['w', 'num', 'title']) {
     assert.equal(new Set(cards.map(c => String(c[key]).toLowerCase())).size, cards.length, key)
   }
@@ -47,7 +47,7 @@ test('the release parses and all 1,042 cards have distinct words and artwork ent
     if (card.key === -1) assert.equal(typeof game.scenes[card.w], 'function', card.w)
     if (card.key >= 0 && card.key < 6) assert.equal(card.w, originals[card.key])
   }
-  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [446, 259, 159, 102, 46, 30])
+  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [448, 262, 162, 104, 47, 31])
   assert.equal(cards[0].w, 'China')
   assert.equal(cards[0].code, 'SP')
   assert.equal(cards[1009].w, 'drift')
@@ -94,7 +94,7 @@ test('weather preserves twelve identities, adds twelve words and has only one SP
   assert.deepEqual(old.map(c => c.id + 1), [2, 40, 47, 48, 73, 74, 212, 317, 347, 365, 855, 959])
   assert.equal(old.map(c => c.w).join(' '), 'wind sky sunrise sunset dawn dusk fog sun dry rain clear climate')
   assert.equal(old.map(c => c.code).join(' '), 'R R N N SR N SR SR R N N SR')
-  assert.deepEqual(series.slice(12), cards.slice(1030))
+  assert.deepEqual(series.slice(12), cards.slice(1030, 1042))
   assert.equal(series.slice(12).map(c => c.w).join(' '), 'cloud breeze mist dew snow hail frost storm rainbow lightning hurricane eclipse')
   assert.deepEqual(series.filter(c => c.code === 'SP').map(c => c.w), ['eclipse'])
   for (const card of series) {
@@ -106,6 +106,40 @@ test('weather preserves twelve identities, adds twelve words and has only one SP
     assert.ok(task.choices.every(w => series.some(c => c.w === w)))
     assert.equal(game.vocabularyTask(card, 'spell').answer, card.w)
   }
+})
+
+test('geometry redraws twelve existing cards in place and adds only one SP', () => {
+  const series = cards.filter(c => c.geometry)
+  assert.equal(series.length, 24)
+  const old = series.slice(0, 12)
+  assert.deepEqual(old.map(c => c.id + 1), [131, 141, 142, 143, 149, 150, 159, 243, 312, 343, 546, 589])
+  assert.equal(old.map(c => c.w).join(' '), 'arc length width section horizontal vertical dimension curve angle height line point')
+  assert.equal(old.map(c => c.code).join(' '), 'N N R UR N R N R UR N SSR N')
+  assert.deepEqual(series.slice(12), cards.slice(1042))
+  assert.equal(series.slice(12).map(c => c.w).join(' '), 'circle square triangle rectangle oval parallel zigzag cylinder spiral cube pyramid sphere')
+  assert.deepEqual(series.filter(c => c.code === 'SP').map(c => c.w), ['sphere'])
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => series.filter(c => c.i === i).length), [8, 6, 3, 3, 3, 1])
+  for (const card of series) {
+    const task = game.vocabularyTask(card)
+    assert.equal(task.mode, 'GEOMETRY')
+    assert.equal(task.answer, card.w)
+    assert.equal(task.cn, '')
+    assert.ok(task.choices.includes(card.w))
+    assert.equal(new Set(task.choices).size, 4)
+    assert.ok(task.choices.every(w => series.some(c => c.w === w)))
+    assert.equal(game.vocabularyTask(card, 'match', 1).mode, 'WORD PAIR')
+    assert.equal(game.vocabularyTask(card, 'spell').answer, card.w)
+  }
+})
+
+test('the geometry quiz shares the renderer and excludes signatures and captions from prompts', () => {
+  const series = cards.filter(c => c.geometry).sort((a, b) => a.i - b.i || a.id - b.id)
+  const script = checkAlbum('geometry.html', series)
+  assert.ok(script.includes(section('const geometryKit=', 'const weatherKit=')))
+  assert.ok(script.includes('geometryKit.prompt(sample,'))
+  const prompt = section('function prompt(g,c,t)', 'function enter(')
+  assert.match(prompt, /action\(g,c.w,c.i/)
+  assert.doesNotMatch(prompt, /autograph|chrome\(|fillText|drawImage/)
 })
 
 function checkAlbum(file, expected) {
@@ -179,7 +213,7 @@ test('hello reuses the HELLO! reverse and the three signed cards have individual
 
 test('every face and caption use the same four-digit serial', () => {
   const serial = new Function(section('const serial=', 'function drawWords(') + '\nreturn serial')()
-  assert.equal(new Set(cards.map(serial)).size, 1042)
+  assert.equal(new Set(cards.map(serial)).size, 1054)
   assert.equal(serial(cards[0]), 'No. 0001')
   assert.equal(serial(cards[999]), 'No. 1000')
   assert.equal(serial(cards[1009]), 'No. 1010')
@@ -188,6 +222,7 @@ test('every face and caption use the same four-digit serial', () => {
   assert.equal(serial(cards[1018]), 'No. 1019')
   assert.equal(serial(cards[1029]), 'No. 1030')
   assert.equal(serial(cards[1041]), 'No. 1042')
+  assert.equal(serial(cards[1053]), 'No. 1054')
   assert.ok(section('function typeset(', 'const glyphs=').includes('write(serial(card),'))
 })
 

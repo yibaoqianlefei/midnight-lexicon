@@ -1,8 +1,8 @@
 # WORD FLIP! · 翻个词
 
-[打开游戏](https://yibaoqianlefei.github.io/midnight-lexicon/)　[直接进入 PLAY](https://yibaoqianlefei.github.io/midnight-lexicon/#play)　[天气卡册](https://yibaoqianlefei.github.io/midnight-lexicon/weather.html)　[材质卡册](https://yibaoqianlefei.github.io/midnight-lexicon/materials.html)
+[打开游戏](https://yibaoqianlefei.github.io/midnight-lexicon/)　[直接进入 PLAY](https://yibaoqianlefei.github.io/midnight-lexicon/#play)　[几何卡册](https://yibaoqianlefei.github.io/midnight-lexicon/geometry.html)　[天气卡册](https://yibaoqianlefei.github.io/midnight-lexicon/weather.html)　[材质卡册](https://yibaoqianlefei.github.io/midnight-lexicon/materials.html)
 
-一款用像素卡牌练习英语词汇的网页游戏。词库包含 1042 个不同的单词，每张卡都有动态画面、音标、搭配和三个双语语境。
+一款用像素卡牌练习英语词汇的网页游戏。词库包含 1054 个不同的单词，每张卡都有动态画面、音标、搭配和三个双语语境。
 
 ## PLAY · 游戏
 
@@ -23,16 +23,33 @@
 
 独立答对得 100 分，连续答对每次多 20 分，单次最高 200 分。使用提示、看译文、拼字或重试后答对得 50 分。每条完整连线再加 150 分。结算后点词卡回看例句。键盘可用 1–9 选格，接龙可用方向键和英文字母，双面配对可按 A、B、C。按 Enter 确认。双轨调度用 A、B 或方向键扳道。电台输入框为空时按空格重播。点单可用数字键选货和选词，点已放的词块撤回。
 
-电台内置全部 1042 个单词的离线合成报词。20 组同音标单词共用对应读音，配合英文例句区分拼写。播放失败时尝试设备自带的本地英语语音。静音、无可用音频或主动选择文字模式时可读句拼写。使用过文字模式的整局计入文字成绩，点电台右上角问号查看两类最高分。
+电台内置全部 1054 个单词的离线合成报词。20 组同音标单词共用对应读音，配合英文例句区分拼写。播放失败时尝试设备自带的本地英语语音。静音、无可用音频或主动选择文字模式时可读句拼写。使用过文字模式的整局计入文字成绩，点电台右上角问号查看两类最高分。
 
 ## 收藏编号
 
-在「卡片库 → 全部词库」中输入四位编号、英文或中文。搜索「色卡」「材质卡」或「天气卡」可查看对应系列。全库共有 446 张 N、259 张 R、159 张 SR、102 张 SSR、46 张 UR 和 30 张 SP。
+在「卡片库 → 全部词库」中输入四位编号、英文或中文。搜索「色卡」「材质卡」「天气卡」或「几何卡」可查看对应系列。全库共有 448 张 N、262 张 R、162 张 SR、104 张 SSR、47 张 UR 和 31 张 SP。
 
 - **No. 0001 · China** 为五星红旗 SP，带手写「中國」签名。五星位置参考[国旗制法说明](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html)。
 - **No. 1000 · thousand** 保留黑金千词纪念章。原首卡 `drift` 移至 **No. 1010**，收藏仍按单词识别。700 张和 1000 张成就保留原领奖记录。
 - **[No. 1018 · hello](https://yibaoqianlefei.github.io/midnight-lexicon/#hello)** 是一张以原版 HELLO! 卡背为正面主图的 SP。点卡片可对照正反面，翻回正面能看到漫画爆框、彩色粒子和手写金墨特签。预览不会消耗卡包或改变收藏。
 - 每档各有两张色卡，依次为灰与棕、橙与粉、绿与蓝、红与黄、蓝紫与紫、白与黑。
+
+## 几何形态
+
+[在游戏中看 24 张几何卡](https://yibaoqianlefei.github.io/midnight-lexicon/#geometry)　[球体特签](https://yibaoqianlefei.github.io/midnight-lexicon/geometry.html#sphere)　[看图形选词](https://yibaoqianlefei.github.io/midnight-lexicon/geometry.html#quiz)
+
+全套使用白底黑线。12 张重绘卡保留原编号、等级和学习记录。新增 No. 1043–1054，球体 sphere 是本系列唯一的 SP。拖动卡片可操控图形，松手触发冲击效果。主游戏中先看图形选词，再换句默写收卡。
+
+| 等级 | 重绘 | 新增 |
+| --- | --- | --- |
+| N | arc、length、horizontal、dimension、height、point | circle、square |
+| R | width、vertical、curve | triangle、rectangle、oval |
+| SR | — | parallel、zigzag、cylinder |
+| SSR | line | spiral、cube |
+| UR | section、angle | pyramid |
+| SP | — | sphere |
+
+下载 `geometry.html` 可离线听读音、重播开卡或练习辨认图形。独立卡册不读写主游戏存档。
 
 ## 天气卡
 

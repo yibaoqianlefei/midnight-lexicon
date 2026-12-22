@@ -94,7 +94,7 @@ test('a miss defers a cell, changes the sentence, and cannot deadlock the last t
 })
 
 test('Word Shift never offers a dead end or a repeated card and ends with full recall in a different sentence', () => {
-  assert.equal(core.starts.length, 229)
+  assert.equal(core.starts.length, 233)
   let branches = 0
   function walk(path, limit) {
     if (path.length === limit) return

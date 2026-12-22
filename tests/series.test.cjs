@@ -31,20 +31,23 @@ const expected = [
   ['materials', 8, 12, 'silver', 160],
   ['colors', 9, 12, 'black', 160],
   ['numbers', 10, 13, 'twelve', 160],
-  ['animals', 11, 36, 'tiger', 120]
+  ['animals', 11, 36, 'tiger', 120],
+  ['landforms', 12, 24, 'volcano', 120]
 ]
 
-test('six series have one stable SP cover each, without excluding other SP cards', () => {
+test('seven series have one stable SP cover each, without excluding other SP cards', () => {
   const { seriesBook, seriesQuery, stockItems } = fixture()()
   assert.deepEqual([...seriesBook.values()].map(q => [q.series, q.edition, q.pool.length, q.cover, q.price]), expected)
-  assert.deepEqual([...seriesBook.values()].map(q => q.pool.filter(c => c.code === 'SP').length), [1, 1, 2, 2, 2, 2])
+  assert.deepEqual([...seriesBook.values()].map(q => q.pool.filter(c => c.code === 'SP').length), [1, 1, 2, 2, 2, 2, 1])
   const words = new Set()
   for (const q of seriesBook.values()) {
     assert.equal(q.pool.filter(c => c.w === q.cover && c.code === 'SP').length, 1)
     assert.equal(stockItems.find(v => v.edition === q.edition).price, q.price)
     for (const w of q.words) words.add(w)
   }
-  assert.equal(words.size, 121)
+  assert.equal(words.size, 145)
+  assert.equal(seriesQuery('地貌卡').pool.length, 24)
+  assert.equal(seriesQuery('山川地貌').cover, 'volcano')
   assert.equal(seriesQuery('动物').pool.length, 36)
   assert.equal(seriesQuery('动物邮票').cover, 'tiger')
   assert.equal(seriesQuery('天气').words.has('bad'), false)
@@ -85,7 +88,7 @@ test('buying stores a ticket, opening debits it once and resuming retains all te
     assert.equal(store.bank().coins, coins - price)
     assert.equal(store.ticketList(id).length, 1)
   }
-  assert.equal(reload().store.supplies().total, 9)
+  assert.equal(reload().store.supplies().total, 10)
   assert.equal(store.purchase('pack4'), false)
   for (const [, id] of expected) {
     const ticket = store.ticketList(id)[0]
@@ -97,7 +100,7 @@ test('buying stores a ticket, opening debits it once and resuming retains all te
   }
   assert.equal(store.supplies().total, 3)
   assert.equal(store.supplies().ordinary, 3)
-  assert.equal(store.bank().coins, 160)
+  assert.equal(store.bank().coins, 40)
   assert.equal(store.begin().deck.length, 10)
   assert.equal(store.supplies().free, 2)
 })
@@ -123,7 +126,7 @@ test('intro trials resume without awarding cards, coins, review credit or other 
   const { store, seriesGoals, questPeriod, createDrill, advanceDrill } = reload()
   const period = questPeriod()
   const groups = seriesGoals(store.read(), period, [])
-  assert.equal(groups.length, 6)
+  assert.equal(groups.length, 7)
   for (const { q, tasks } of groups) {
     const [intro] = tasks
     const key = 'shelf.' + q.series + '.intro'
@@ -173,7 +176,7 @@ test('existing collections, borrowed words and past learning days count once per
   assert.ok(g.slice(1).every(x => x.tasks.every(t => t.count === 0)))
 })
 
-test('18 lifetime rewards backfill separately, while a weekly choice survives reload and consumption', () => {
+test('21 lifetime rewards backfill separately, while a weekly choice survives reload and consumption', () => {
   const reload = fixture(cards)
   const { store, seriesGoals, questPeriod } = reload()
   const period = questPeriod(new Date(2026, 11, 27))

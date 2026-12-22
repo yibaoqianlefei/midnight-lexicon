@@ -39,7 +39,7 @@ test('all cards have one keyed answer and two separate, translated recall prompt
         assert.ok(token.test(question.parts.join('')))
         assert.ok(!question.cn)
         assert.ok(!question.choices.some(x => /[()（）]/.test(x)))
-      } else if (['MATERIAL', 'WEATHER', 'GEOMETRY', 'ANIMAL'].includes(question.mode)) {
+      } else if (['MATERIAL', 'WEATHER', 'GEOMETRY', 'ANIMAL', 'LANDFORM'].includes(question.mode)) {
         assert.equal(c[question.mode.toLowerCase()], true)
         assert.equal(question.cn, '')
         assert.ok(!token.test(question.parts.join(' ')), c.w)
@@ -68,7 +68,7 @@ test('all cards have one keyed answer and two separate, translated recall prompt
 
 test('contrast drills use a specific foil, not an unrelated random translation', () => {
   const group = cards.filter(c => c.other || lessonBank[c.w][5])
-  assert.equal(group.length, 938)
+  assert.equal(group.length, 955)
   for (const card of group) {
     const foil = card.other || lessonBank[card.w][5]
     const question = vocabularyTask(card, 'match', 0, true)

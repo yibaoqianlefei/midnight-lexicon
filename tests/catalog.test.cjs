@@ -27,9 +27,9 @@ const source = [
 // The gallery renderers build outlines at load time. Node only needs their SVG path strings here.
 const game = new Function('cards', 'crypto', 'Path2D', source)(cards, webcrypto, String)
 
-test('the release parses and all 1,072 cards have distinct words and artwork entries', () => {
+test('the release parses and all 1,089 cards have distinct words and artwork entries', () => {
   assert.doesNotThrow(() => new Function(section('<script>', '</script>').slice(8)))
-  assert.equal(cards.length, 1072)
+  assert.equal(cards.length, 1089)
   for (const key of ['w', 'num', 'title']) {
     assert.equal(new Set(cards.map(c => String(c[key]).toLowerCase())).size, cards.length, key)
   }
@@ -47,7 +47,7 @@ test('the release parses and all 1,072 cards have distinct words and artwork ent
     if (card.key === -1) assert.equal(typeof game.scenes[card.w], 'function', card.w)
     if (card.key >= 0 && card.key < 6) assert.equal(card.w, originals[card.key])
   }
-  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [450, 267, 165, 108, 50, 32])
+  assert.deepEqual(ranks.map(code => cards.filter(c => c.code === code).length), [453, 270, 169, 112, 52, 33])
   assert.equal(cards[0].w, 'China')
   assert.equal(cards[0].code, 'SP')
   assert.equal(cards[1009].w, 'drift')
@@ -139,7 +139,7 @@ test('wildlife redraws 18 old cards, adds 18 words, and reserves SP for panda an
   assert.deepEqual(previous.map(c => c.id + 1), [81, 94, 117, 119, 196, 200, 202, 207, 209, 211, 213, 215, 232, 252, 298, 319, 366, 699])
   assert.equal(previous.map(c => c.w).join(' '), 'whale crab shark coral insect butterfly ant swallow bear fox frog owl seal horse sheep cattle deer animal')
   assert.equal(previous.map(c => c.code).join(' '), 'SR SR R N SR N N UR SR R N UR R N N SSR SSR N')
-  assert.deepEqual(group.slice(18), cards.slice(1054))
+  assert.deepEqual(group.slice(18), cards.slice(1054, 1072))
   assert.equal(group.slice(18).map(c => c.w).join(' '), 'bird fish rabbit dog duck bee squirrel snake cat monkey turtle swan elephant eagle wolf panda lion tiger')
   assert.deepEqual(group.filter(c => c.i === 5).map(c => c.w), ['panda', 'tiger'])
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => group.filter(c => c.i === i).length), [9, 8, 7, 6, 4, 2])
@@ -163,6 +163,49 @@ test('wildlife redraws 18 old cards, adds 18 words, and reserves SP for panda an
   assert.match(cards[231].label, /海豹/)
   assert.match(game.vocabularyTask(cards[206], 'spell', 1).cn, /吞咽/)
   assert.match(game.vocabularyTask(cards[231], 'spell', 0).cn, /封/)
+})
+
+test('landform reliefs preserve the seven original slots and have just one SP', () => {
+  const group = cards.filter(c => c.landform)
+  assert.equal(group.length, 24)
+  const previous = group.filter(c => c.id < 1072)
+  assert.deepEqual(previous.map(c => [c.id + 1, c.w, c.code]), [
+    [113, 'bay', 'N'], [122, 'lake', 'SR'], [217, 'river', 'R'], [288, 'stream', 'UR'],
+    [308, 'coast', 'N'], [313, 'island', 'N'], [396, 'desert', 'R']
+  ])
+  assert.deepEqual(group.slice(7), cards.slice(1072))
+  assert.equal(group.slice(7).map(c => c.w).join(' '), 'hill pond slope valley swamp peninsula mountain cave plateau basin ridge cliff peak ocean glacier waterfall volcano')
+  assert.deepEqual(group.filter(c => c.i === 5).map(c => c.w), ['volcano'])
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => group.filter(c => c.i === i).length), [6, 5, 5, 4, 3, 1])
+  for (const c of group) {
+    const question = game.vocabularyTask(c)
+    assert.equal(question.mode, 'LANDFORM')
+    assert.equal(question.answer, c.w)
+    assert.equal(new Set(question.choices).size, 4)
+    assert.ok(question.choices.includes(c.w))
+    assert.ok(question.choices.every(w => group.some(k => k.w === w)))
+    assert.equal(game.vocabularyTask(c, 'match', 1).mode, 'WORD PAIR')
+    assert.equal(game.vocabularyTask(c, 'spell').answer, c.w)
+  }
+})
+
+test('landform album and game share 24 height fields, offline plates and unlabelled prompts', () => {
+  const group = cards.filter(c => c.landform).sort((a, b) => a.i - b.i || a.id - b.id)
+  const art = section('const landformKit=', 'const wildlifeKit=')
+  const script = checkAlbum('landforms.html', group)
+  assert.ok(script.includes(art))
+  assert.ok(script.includes('landformKit.prompt(sample,'))
+  const fields = [...art.matchAll(/site\('(\w+)'/g)].map(m => m[1]).sort()
+  assert.deepEqual(fields, group.map(c => c.w).sort())
+  const baked = JSON.parse(art.split('const prints=')[1].split('\n')[0])
+  assert.deepEqual(Object.keys(baked).sort(), fields)
+  for (const name of fields) {
+    const bytes = Buffer.from(baked[name][0], 'base64')
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+  }
+  const prompt = art.slice(art.indexOf('function prompt(ctx,c,t)'), art.indexOf('function enter(c,b,f,q,k)'))
+  assert.match(prompt, /render\(specimen\(c\),t\)/)
+  assert.doesNotMatch(prompt, /signature|bezel|fillText|serial/)
 })
 
 test('animal stamp pages share all 36 drawings and reveal no text or signature in quiz mode', () => {
@@ -258,7 +301,7 @@ test('hello reuses the HELLO! reverse and the three signed cards have individual
 
 test('every face and caption use the same four-digit serial', () => {
   const serial = new Function(section('const serial=', 'function drawWords(') + '\nreturn serial')()
-  assert.equal(new Set(cards.map(serial)).size, 1072)
+  assert.equal(new Set(cards.map(serial)).size, 1089)
   assert.equal(serial(cards[0]), 'No. 0001')
   assert.equal(serial(cards[999]), 'No. 1000')
   assert.equal(serial(cards[1009]), 'No. 1010')
@@ -269,13 +312,14 @@ test('every face and caption use the same four-digit serial', () => {
   assert.equal(serial(cards[1041]), 'No. 1042')
   assert.equal(serial(cards[1053]), 'No. 1054')
   assert.equal(serial(cards[1071]), 'No. 1072')
+  assert.equal(serial(cards[1088]), 'No. 1089')
   assert.ok(section('function typeset(', 'const glyphs=').includes('write(serial(card),'))
 })
 
 test('all six pack types draw ten unique words and respect the rarity guarantee', () => {
   const order = cards.map(c => c.w)
   assert.equal(game.packSize, 10)
-  assert.equal(game.foilEditions.length, 12)
+  assert.equal(game.foilEditions.length, 13)
   assert.deepEqual(game.foilEditions.slice(0, 6).map(q => q.tier), [0, 2, 3, 4, 5, 1])
   for (const [index, { tier }] of game.foilEditions.slice(0, 6).entries()) {
     for (let trial = 0; trial < 100; trial++) {

@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-`index.html` embeds WORD FLIP! (翻个词) and its assets for GitHub Pages. `materials.html`, `weather.html`, and `geometry.html` are standalone galleries with quizzes. Keep `.nojekyll` at the root. `README.md` documents gameplay, save transfers, and licenses in Chinese.
+`index.html` embeds WORD FLIP! (翻个词) and its assets for GitHub Pages. `materials.html`, `weather.html`, `geometry.html`, `animals.html`, and `landforms.html` are standalone galleries with quizzes. Keep `.nojekyll` at the root. `README.md` documents gameplay, save transfers, and licenses in Chinese.
 
 Find the vocabulary in `const cards=`, painters in `const scenes=`, and exercises in `const lessonBank=`. Use `advanceDrill` to trace turn order and `createQuestStore` to trace saved progress.
 
@@ -16,13 +16,13 @@ Run from the repository root. No build or package installation is required.
 - `node --test` runs the Node.js regression suite for cards, packs, practice, music and rewards.
 - `git diff --check` flags whitespace errors before staging.
 
-Maintainers with the separate production workspace can run `node random-build.cjs` in `../星夜词典·精绘卡牌/制作/`. Verify `../翻个词.html` and the galleries in `../星夜词典·精绘卡牌/{材质卡,天气卡,几何卡}/` before copying them to `index.html`, `materials.html`, `weather.html`, and `geometry.html`.
+After changing terrain, run `node press.cjs` in `../星夜词典·精绘卡牌/地貌卡/制作/` to refresh the offline reliefs. Maintainers with the separate production workspace can run `node random-build.cjs` in `../星夜词典·精绘卡牌/制作/`. Verify `../翻个词.html` and the galleries in `../星夜词典·精绘卡牌/{材质卡,天气卡,几何卡,动物卡,地貌卡}/` before copying them to `index.html`, `materials.html`, `weather.html`, `geometry.html`, `animals.html`, and `landforms.html`.
 
 ## Coding Style & Naming Conventions
 
 Use UTF-8, spaces, and the surrounding indentation. Use two spaces in test files. Prefer `const`, camelCase identifiers such as `startPack`, and single-quoted JavaScript strings. The repository has no configured formatter or linter. Keep edits local and avoid reformatting the embedded catalog or font data.
 
-Share `geometryKit` across pages. Omit signatures and captions from quiz prompts.
+Share `geometryKit`, `wildlifeKit`, and `landformKit` across pages. Omit signatures and captions from quiz prompts.
 
 Preserve `foilEditions` indices. Use one SP cover per series and share `seriesBook` across draws, filters and practice. Test WebGL and Canvas wrappers, cancellations and ordinary-pack resets.
 
